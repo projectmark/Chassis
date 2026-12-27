@@ -61,6 +61,8 @@ if (-not $changelogPath -or -not (Test-Path $changelogPath)) {
             $currentCount = @($cl.releases | Where-Object { $_.isCurrent -eq $true }).Count
             if ($currentCount -ne 1) {
                 Add-Error "changelog.json moet precies één release met isCurrent=true hebben (gevonden: $currentCount)."
+            } elseif ($cl.releases[0].isCurrent -ne $true) {
+                Add-Error "changelog.json moet de bovenste release als isCurrent=true hebben."
             }
 
             $allowedTags = @('Toegevoegd', 'Gewijzigd', 'Opgelost')
@@ -103,7 +105,16 @@ if (-not $faqPath -or -not (Test-Path $faqPath)) {
         } elseif ($faq.categories[0] -ne 'Alle') {
             Add-Warn "Eerste categorie in faq.json is bij voorkeur 'Alle'."
         }
+        $seenIds = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)
         foreach ($art in $faq.articles) {
+            if ([string]::IsNullOrWhiteSpace($art.id)) {
+                Add-Error "Een artikel in faq.json mist een geldig 'id'."
+            } elseif (-not $seenIds.Add($art.id)) {
+                Add-Error "Dubbel artikel-id in faq.json: '$($art.id)'"
+            }
+            if ([string]::IsNullOrWhiteSpace($art.summary)) {
+                Add-Warn "Artikel '$($art.id)' in faq.json mist een korte 'summary'."
+            }
             if ([string]::IsNullOrWhiteSpace($art.title) -or [string]::IsNullOrWhiteSpace($art.body)) {
                 Add-Error "Artikel '$($art.id)' in faq.json mist title of body."
             }
@@ -116,7 +127,27 @@ if (-not $faqPath -or -not (Test-Path $faqPath)) {
     }
 }
 
-# 5. Controleer .csproj (WinUI 3, .NET 10, AV-veiligheid)
+# 5. Controleer Directory.Build.props SemVer-synchronisatie
+$propsPath = Join-Path $root 'Directory.Build.props'
+if ($chassis -and (Test-Path $propsPath)) {
+    try {
+        [xml]$propsXml = Get-Content -Raw -Encoding UTF8 $propsPath
+        $prefix = ($propsXml.Project.PropertyGroup.VersionPrefix | Where-Object { $_ } | Select-Object -First 1)
+        $suffix = ($propsXml.Project.PropertyGroup.VersionSuffix | Where-Object { $null -ne $_ } | Select-Object -First 1)
+        if ($prefix) {
+            $prefix = $prefix.Trim()
+            $suffix = if ($suffix) { $suffix.Trim() } else { '' }
+            $propsVersion = if ($suffix) { "$prefix-$suffix" } else { $prefix }
+            if ($propsVersion -ne $chassis.version) {
+                Add-Warn "Directory.Build.props versie ($propsVersion) komt niet overeen met .chassis.json ($($chassis.version))."
+            }
+        }
+    } catch {
+        Add-Warn "Kon Directory.Build.props niet lezen: $($_.Exception.Message)"
+    }
+}
+
+# 6. Controleer .csproj (WinUI 3, .NET 10, AV-veiligheid)
 $csprojFiles = Get-ChildItem -Path $root -Filter '*.csproj' -Recurse -ErrorAction SilentlyContinue
 if ($csprojFiles.Count -eq 0) {
     Add-Error "Geen .csproj-bestand gevonden in $root"

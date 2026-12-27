@@ -1,50 +1,25 @@
 ---
 name: chassis-update-readme
-description: >-
-  Use this skill when the user invokes /chassis-update-readme or wants to create
-  or rewrite a project's README.md in the hybrid Chassis layout: centered header
-  with logo/badges/anchor links, intro + mandatory AI development disclaimer,
-  Highlights, Overview + Authors, Usage, Installation, Feedback & Contributing,
-  and GPLv3 License.
+description: Create or rewrite README.md in the hybrid Chassis layout (centered header, AI disclaimer, Highlights, Overview, Usage, Installation, Feedback, GPLv3).
 ---
 
 # Chassis — README bijwerken (`/chassis-update-readme`)
 
 `<plugin-root>` is twee mappen boven dit `SKILL.md`-bestand.
 
-## 1. Verzamel projectgegevens (token-efficiënt)
-- Lees eerst `AGENTS.md`, de huidige `README.md` (als die bestaat) en projectmetadata:
-  - Chassis-app: `.chassis.json`, `Directory.Build.props`, `Data/changelog.json` (huidige release) en `Data/faq.json` (hoofdfuncties/sneltoetsen).
-  - Plugin/tooling-repo: `plugin.json` en `git remote get-url origin` (voor GitHub-links naar Issues, Discussions en auteur).
-- Bepaal het juiste logopad (bijv. `assets/logo.png` of `src/<AppName>/Assets/AppLogo.png`).
-- Verzin geen versienummers, links, repo-URL's of auteursgegevens die niet in het project staan. Vraag alleen kort door als de repo-URL of licentie echt ontbreekt.
+## 1. Verzamel metadata (token-efficiënt)
+- Lees `AGENTS.md`, bestaande `README.md` en projectmetadata:
+  - Chassis-app: `.chassis.json`, `Directory.Build.props`, `Data/changelog.json`, `Data/faq.json`.
+  - Plugin/tooling: `plugin.json` en `git remote get-url origin`.
+- Bepaal het juiste logopad (`assets/logo.png` of `src/<AppName>/Assets/AppLogo.png`). Verzin geen URL's, versies of auteurs; vraag alleen kort door als iets essentieels ontbreekt.
 
-## 2. Schrijf `README.md` in de hybride Chassis-layout
-Hanteer de volgende opbouw in helder, beknopt en natuurlijk Nederlands (geen jargon of code-uitleg voor eindgebruikers):
+## 2. Richtlijnen
+- Helder, beknopt Nederlands voor eindgebruikers (geen jargon of dev-/build-instructies onder *Installatie*).
+- Behoud altijd de gecentreerde header en de `> [!IMPORTANT]` **AI-ontwikkeling Disclaimer**.
+- Gebruik alleen GitHub-links (*Discussions*, *Issues*, *Auteurs*) als de remote bekend is; verwijs naar `CONTRIBUTING.md` alleen als die bestaat.
+- Controleer vóór het committen alle ankerlinks (GitHub stript emoji's uit ankers), relatieve paden en versienummer-badges. Commit als `docs(readme): werk README bij in hybride Chassis-layout`.
 
-1. **Gecentreerde header** (zoals de standaard Chassis-README):
-   - Logo (`108×108`, `<img src="..." alt="..." width="108" height="108" />`)
-   - `# <DisplayName>`
-   - Korte tagline (1–2 zinnen met vetgedrukte kernwoorden)
-   - `flat-square` Shields.io-badges (versie, Windows 11, WinUI 3 / .NET 10 LTS, Fluent 2, GPLv3 — pas aan als het project een andere stack heeft)
-   - Compacte ankerlinks (`Highlights · Overzicht · Gebruik · Installatie · Licentie`)
-2. **Korte intro-alinea** — 1–2 zinnen over wat het project doet.
-3. **Verplichte AI-disclaimer (`> [!IMPORTANT]`)** — behoud altijd de disclosure over AI-ontwikkeling (**Antigravity**): mogelijke fouten/bugs/beveiligingsrisico's, eerst testen in een veilige omgeving vóór productiegebruik, en geen aansprakelijkheid voor systeeminstabiliteit of gegevensverlies.
-4. **Hybride secties:**
-   - **`## 🌟 Highlights`** — 3–6 korte bullets met de belangrijkste voordelen voor de eindgebruiker.
-   - **`## ℹ️ Overzicht`** — korte alinea over wat het project is, waarom het gemaakt is en voor wie.
-     - **`### ✍️ Auteurs`** — maker(s) met link naar GitHub-profiel of website.
-   - **`## 🚀 Gebruik`** — beknopt praktijkvoorbeeld (bij voorkeur één-liners of korte start-/gebruiksstappen zonder diepe API-details).
-   - **`## ⬇️ Installatie`** — eenvoudige installatiestappen voor eindgebruikers + minimale systeemvereisten (bijv. Windows 11, x64). Zet hier **geen** uitgebreide ontwikkel- of build-instructies.
-   - **`## 💭 Feedback en bijdragen`** — links naar GitHub **Discussions** en **Issues** (alleen als de remote bekend is) voor vragen, bugs en ideeën, plus uitnodiging om bij te dragen (verwijs naar `CONTRIBUTING.md` of `DEVELOPMENT.md` als die bestaan).
-   - **`## Licentie`** — korte verwijzing naar `[LICENSE](LICENSE)` (**GNU GPLv3**).
-
-## 3. Controleer & commit
-- Controleer dat alle interne ankerlinks en relatieve bestandspaden (logo, `LICENSE`, evt. `CONTRIBUTING.md`) kloppen en dat het versienummer in de badge overeenkomt met `.chassis.json` / `plugin.json`.
-- Maak een gerichte Conventional Commit (bijv. `docs(readme): werk README bij in hybride Chassis-layout`).
-
-## Sjabloon
-
+## 3. Sjabloon
 ```markdown
 <div align="center">
 
@@ -53,7 +28,7 @@ Hanteer de volgende opbouw in helder, beknopt en natuurlijk Nederlands (geen jar
 # <DisplayName>
 
 **<Korte pakkende tagline.>**  
-<Optionele tweede regel met kernstack, bijv. Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2**.>
+<Kernstack, bijv. Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2**.>
 
 <p>
   <img src="https://img.shields.io/badge/versie-<VERSIE>-0078D4?style=flat-square" alt="Versie <VERSIE>" />
@@ -75,16 +50,16 @@ Hanteer de volgende opbouw in helder, beknopt en natuurlijk Nederlands (geen jar
 
 ---
 
-<Korte intro van 1–2 zinnen over het doel en gebruik van het project.>
+<Korte intro van 1–2 zinnen over het doel van het project.>
 
 > [!IMPORTANT]
 > **AI-ontwikkeling Disclaimer:** <DisplayName> wordt hoofdzakelijk ontwikkeld met behulp van AI (**Antigravity**). AI-gegenereerde code kan onvoorziene fouten, logische bugs of beveiligingsrisico's bevatten. Test alle functionaliteit altijd eerst zorgvuldig in een veilige omgeving voordat je deze in productie gebruikt. De ontwikkelaar aanvaardt geen aansprakelijkheid voor eventuele systeeminstabiliteit of gegevensverlies door het gebruik van deze software.
 
 ## 🌟 Highlights
 
-- <Belangrijkste voordeel 1>
-- <Belangrijkste voordeel 2>
-- <Belangrijkste voordeel 3>
+- <Voordeel 1>
+- <Voordeel 2>
+- <Voordeel 3>
 
 ## ℹ️ Overzicht
 
@@ -104,19 +79,17 @@ Hanteer de volgende opbouw in helder, beknopt en natuurlijk Nederlands (geen jar
 
 ## ⬇️ Installatie
 
-<Eenvoudige installatiestappen voor eindgebruikers.>
+<Eenvoudige installatiestappen voor eindgebruikers — geen build-instructies.>
 
 ```powershell
 <installatiecommando>
 ```
 
-**Systeemvereisten:** Windows 11 (x64) <en evt. andere minimale vereisten>.
+**Systeemvereisten:** Windows 11 (x64) <en evt. minimale vereisten>.
 
 ## 💭 Feedback en bijdragen
 
-Vragen, ideeën of een bug gevonden? Deel ze via [Discussions](<repo-URL>/discussions) of open een ticket in [Issues](<repo-URL>/issues).
-
-Bijdragen zijn welkom — open gerust een pull request of neem eerst even contact op via Discussions.
+Vragen, ideeën of een bug? Deel ze via [Discussions](<repo-URL>/discussions) of open een ticket in [Issues](<repo-URL>/issues). Bijdragen zijn welkom via een pull request.
 
 ## Licentie
 

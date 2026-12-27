@@ -58,7 +58,7 @@ Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2** met **
 
 ### PowerShell-scripts (`scripts/`)
 - **`new-chassis-app.ps1`** — Scaffolder voor nieuwe apps.
-- **`validate-chassis.ps1`** — Valideert `.chassis.json`, `changelog.json`, `faq.json`, `LICENSE` en AV-veilige `.csproj`-instellingen.
+- **`validate-chassis.ps1`** — Valideert `.chassis.json`, `Directory.Build.props` (SemVer-sync), `changelog.json`, `faq.json`, `LICENSE` en AV-veilige `.csproj`-instellingen.
 - **`install-plugin.ps1`** — Installeert of synchroniseert deze plugin naar `%USERPROFILE%\.gemini\config\plugins\chassis`.
 
 ## Installeren in Antigravity

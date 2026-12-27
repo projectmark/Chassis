@@ -21,6 +21,25 @@ if ([string]::IsNullOrWhiteSpace($manifest.name)) {
     throw "plugin.json mist een geldig 'name'-veld."
 }
 
+# Valideer alle skills: aanwezige SKILL.md en frontmatter name gelijk aan mapnaam
+$skillsRoot = Join-Path $sourceRoot 'skills'
+if (Test-Path $skillsRoot) {
+    Get-ChildItem -Path $skillsRoot -Directory | ForEach-Object {
+        $skillFile = Join-Path $_.FullName 'SKILL.md'
+        if (-not (Test-Path $skillFile)) {
+            throw "Ontbrekende SKILL.md in skill-map: $($_.Name)"
+        }
+        $content = Get-Content -Raw -Encoding UTF8 $skillFile
+        if ($content -notmatch '(?m)^name:\s*([^\r\n]+)') {
+            throw "SKILL.md in '$($_.Name)' mist een 'name:'-veld in de frontmatter."
+        }
+        $declaredName = $Matches[1].Trim()
+        if ($declaredName -ne $_.Name) {
+            throw "Frontmatter name '$declaredName' komt niet overeen met mapnaam '$($_.Name)'."
+        }
+    }
+}
+
 $includeItems = @(
     'plugin.json',
     'README.md',

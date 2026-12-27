@@ -1,10 +1,6 @@
 ---
 name: chassis-recipes
-description: >-
-  Use this skill when the user invokes /chassis-recipes or wants to browse and add
-  optional anti-bloat Windows 11 capabilities (recipes) to a Chassis WinUI 3 app,
-  such as system tray icon, start with Windows, MSIX / Microsoft Store upgrade,
-  antivirus-safe publishing, or any custom recipe added in references/.
+description: Browse and add optional Windows 11 recipes (tray icon, startup, MSIX/Store, AV-safe release) to a Chassis app.
 ---
 
 # Chassis — Optionele Windows 11 Recipes (`/chassis-recipes`)
