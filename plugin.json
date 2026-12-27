@@ -2,7 +2,7 @@
   "name": "chassis",
   "displayName": "Chassis",
   "description": "Windows 11 WinUI 3 (.NET 10 LTS) app-blauwdruk met Fluent Design 2 (Mica Alt), compacte 2-laags topbar, Kennisbank & Changelog, GPLv3, SemVer en AV-veilige build-standaard.",
-  "version": "0.1.0-beta",
+  "version": "0.2.0",
   "author": "Mark Tapking",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

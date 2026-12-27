@@ -18,7 +18,7 @@ Gebruik deze procedure om een nieuw, direct compileerbaar WinUI 3 (.NET 10 LTS) 
    - `DisplayName`: weergavenaam voor de gebruiker (bijv. `Focus Timer`).
    - `TargetDir`: doelmap voor het nieuwe project.
    - `Description`: korte Nederlandse omschrijving van 1 zin voor PE-metadata en de startpagina.
-   - Optioneel: `Author` (standaard `Mark Tapking`), `Version` (standaard `0.1.0-beta`).
+   - Optioneel: `Author` (standaard `Mark Tapking`), `Version` (standaard `0.1.0`).
 
 2. **Voer het scaffolder-script uit** vanuit deze plugin-map:
    ```powershell
@@ -28,7 +28,7 @@ Gebruik deze procedure om een nieuw, direct compileerbaar WinUI 3 (.NET 10 LTS) 
      -TargetDir "<TargetDir>" `
      -Description "<Description>" `
      -Author "Mark Tapking" `
-     -Version "0.1.0-beta"
+     -Version "0.1.0"
    ```
    Het script:
    - Kopieert de volledige starter-template uit `templates/winui3-app/`.

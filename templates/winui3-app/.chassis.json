@@ -4,7 +4,7 @@
   "displayName": "__DISPLAY_NAME__",
   "version": "__APP_VERSION__",
   "license": "GPL-3.0-or-later",
-  "blueprintVersion": "0.1.0-beta",
+  "blueprintVersion": "0.2.0",
   "packaging": "unpackaged",
   "language": "nl-NL",
   "dataFiles": {
