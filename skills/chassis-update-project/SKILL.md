@@ -45,12 +45,13 @@ Gebruik deze procedure bij elke functionele wijziging, bugfix, nieuwe Kennisbank
 - Zorg dat elke `article.category` voorkomt in de `categories`-lijst (met `"Alle"` altijd op positie 0).
 - Vul `referenceLabel` + `referenceValue` alleen in wanneer de gebruiker daadwerkelijk een pad, sneltoetsreeks, commando of endpoint wil kunnen kopiëren. Laat beide anders `null`.
 
-## 3. SemVer-release bumpen
+## 3. SemVer-release bumpen & sessie-overdracht bijwerken
 
-Werk bij een nieuwe versie altijd **drie plekken synchroon** bij:
+Werk bij een nieuwe versie of afgeronde wijzigingsronde altijd **vier plekken synchroon** bij:
 1. `Directory.Build.props` (`VersionPrefix`, `VersionSuffix`, `AssemblyVersion`, `FileVersion`).
 2. `.chassis.json` (`version`).
 3. `src/<AppName>/Data/changelog.json` (zet vorige release op `"isCurrent": false`, voeg nieuwe release bovenaan toe met `"isCurrent": true`).
+4. `AGENTS.md` in de projectroot: werk de huidige versie en de korte sectie *Laatste status & recente wijzigingen* (max. 5 bullets) bij zodat een volgende sessie of andere computer direct zonder onnodig tokenverbruik verder kan.
 
 ## 4. Validatie & Commit
 

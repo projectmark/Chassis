@@ -9,6 +9,7 @@
   - Geïntegreerd **Kennisbank & Changelog**-scherm met wisselknop, verticale release-tijdlijn (*Toegevoegd*, *Gewijzigd*, *Opgelost*), zoekveld, categoriefilter, master-detail kaart en kopieerbare referentie-/endpointvelden.
   - **Instellingen**-scherm met direct synchroon thema (*Systeem*, *Licht*, *Donker* — inclusief titelbalkknoppen, zonder flitsen), vensterpositie/-grootte onthouden, lokale `settings.json` en Over/Licentie-kaart.
   - **AV-veilige standaard:** Unpackaged `.exe` (`WindowsPackageType=None`), zonder single-file packers of obfuscatie, met volledige PE-metadata en `app.manifest`, en volledig voorbereid op latere **MSIX / Microsoft Store**-distributie.
+  - **Token-efficiënte sessie-overdracht (`AGENTS.md`):** Elk project krijgt een compacte `AGENTS.md` met doel, projectkaart, standaard en laatste wijzigingen zodat een nieuwe sessie of andere computer direct zonder onnodig scannen verder kan.
 - **Scoped Antigravity Rules (`rules/AGENTS.md`):** Geldt automatisch in Chassis/WinUI 3-projecten (herkenbaar aan `.chassis.json` of WinUI `.csproj`) zonder andere projecttypen te beïnvloeden.
 - **3 gerichte Skills (`skills/`):**
   - `chassis-new-app` — Nieuw Windows 11-project opzetten inclusief Git-repo, GPLv3 `LICENSE`, basis-`changelog.json` / `faq.json` en initiële commit.

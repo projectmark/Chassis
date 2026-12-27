@@ -31,7 +31,7 @@ if (-not (Test-Path $chassisPath)) {
     }
 }
 
-# 2. Controleer LICENSE (GPLv3)
+# 2. Controleer LICENSE (GPLv3) en project-AGENTS.md
 $licensePath = Join-Path $root 'LICENSE'
 if (-not (Test-Path $licensePath)) {
     Add-Error "Ontbrekend bestand: LICENSE (GPLv3 vereist)"
@@ -40,6 +40,11 @@ if (-not (Test-Path $licensePath)) {
     if ($licText -notmatch 'GNU GENERAL PUBLIC LICENSE' -and $licText -notmatch 'GPLv3' -and $licText -notmatch 'GPL-3\.0') {
         Add-Warn "LICENSE lijkt geen GNU GPLv3-licentie te bevatten."
     }
+}
+
+$projectAgentsPath = Join-Path $root 'AGENTS.md'
+if (-not (Test-Path $projectAgentsPath)) {
+    Add-Warn "Ontbrekend bestand: AGENTS.md in projectroot (aanbevolen voor token-efficiënte sessie-overdracht)."
 }
 
 # 3. Controleer changelog.json

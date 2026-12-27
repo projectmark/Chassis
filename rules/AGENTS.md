@@ -40,7 +40,8 @@ Volg bij elk scherm, dialoog en component de officiële **Fluent Design 2**-stan
 3. **Instellingen-scherm:** Minimaal Thema (Systeem/Licht/Donker), vensterpositie/-grootte onthouden, lokale instellingenmap en Over/Licentie-kaart.
 
 ## Werkwijze & Guardrails
-- **Nieuw project:** Gebruik de `chassis-new-app` skill (via `scripts/new-chassis-app.ps1`) zodat direct een Git-repository wordt geïnitialiseerd met `.gitignore`, `LICENSE` (GPLv3), `.chassis.json`, basis-`changelog.json` en `faq.json`, gevolgd door een initiële commit.
+- **Sessie-overdracht & token-efficiëntie:** Lees bij de start van een sessie eerst de root `AGENTS.md` van het project (en zo nodig `git log -n 5 --oneline`) in plaats van de hele repository te scannen. Werk de sectie *Laatste status & recente wijzigingen* (en de huidige versie) in die `AGENTS.md` kort bij na elke afgeronde feature of release.
+- **Nieuw project:** Gebruik de `chassis-new-app` skill (via `scripts/new-chassis-app.ps1`) zodat direct een Git-repository wordt geïnitialiseerd met `.gitignore`, `LICENSE` (GPLv3), `.chassis.json`, een eigen `AGENTS.md`, basis-`changelog.json` en `faq.json`, gevolgd door een initiële commit.
 - **Commit-regel:** Na iedere afgeronde actie volgt een gerichte Git-commit met Conventional Commits-stijl (bijv. `feat(ui): ...`, `fix(audio): ...`, `docs(changelog): ...`).
 - **Changelog-regel:** Werk bij elke functionele wijziging of bugfix in dezelfde slag `Data/changelog.json` bij met een heldere eindgebruikerstekst onder de huidige release.
 - **Anti-bloat:** Geen zware frameworks, geen telemetrie-SDK's, geen over-engineered MVVM-lagen als strakke code-behind of een simpele service volstaat. Gebruik `System.Text.Json` source generation voor configuratie en data.
