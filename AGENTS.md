@@ -22,7 +22,7 @@ Git-bronrepository van **Chassis** (`v0.2.0`): de Windows 11 WinUI 3 (.NET 10 LT
 
 ## Recente wijzigingen
 - **Plugin-audit & token-optimalisatie:** `rules/AGENTS.md` onder 4 KB gebracht, alle 7 `SKILL.md` frontmatters & bodies sterk ingekort, validatie aangescherpt (`Directory.Build.props`-sync, top-release, FAQ-id's, skill-frontmatter) en template-consistentie hersteld (`faq.json`-typefout, `SettingsPage.xaml` 4 px-grid + `AutomationProperties.Name`).
-- **Nieuw slash command (`/chassis-update-readme`):** Genereert of werkt `README.md` bij in de hybride Chassis-layout (gecentreerde header, verplichte AI-disclaimer, Highlights, Overzicht & Auteurs, Gebruik, Installatie en Feedback).
+- **Nieuw slash command (`/chassis-update-readme`):** Genereert of werkt `README.md` bij in de Chassis-layout (gecentreerde header, verplichte AI-disclaimer, Highlights, Overzicht & Auteurs, Gebruik, Installatie en Feedback).
 - **Nieuwe slash commands:** `/chassis-update-kb`, `/chassis-update-changelog` (met optionele automatische SemVer-bump via keuzemenu) en `/chassis-review-settings` toegevoegd.
 - **0.2.0 (token-optimalisatie):** Overlap tussen `rules/AGENTS.md`, project-`AGENTS.md` en skills geschrapt (~50% minder always-on tokens met behoud van alle strikte richtlijnen) en plugin-padresolutie direct in skills verankerd.
 - **0.2.0:** Versie gebumpt naar `0.2.0` zonder `-beta` (nieuwe apps starten op `0.1.0`) en `AGENTS.md` sessie-overdracht toegevoegd aan Chassis en starter-template.

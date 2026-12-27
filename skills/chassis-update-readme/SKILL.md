@@ -1,6 +1,6 @@
 ---
 name: chassis-update-readme
-description: Create or rewrite README.md in the hybrid Chassis layout (centered header, AI disclaimer, Highlights, Overview, Usage, Installation, Feedback, GPLv3).
+description: Create or rewrite README.md in the Chassis layout (centered header, AI disclaimer, Highlights, Overview, Usage, Installation, Feedback, GPLv3).
 ---
 
 # Chassis — README bijwerken (`/chassis-update-readme`)
@@ -17,7 +17,7 @@ description: Create or rewrite README.md in the hybrid Chassis layout (centered 
 - Helder, beknopt Nederlands voor eindgebruikers (geen jargon of dev-/build-instructies onder *Installatie*).
 - Behoud altijd de gecentreerde header en de `> [!IMPORTANT]` **AI-ontwikkeling Disclaimer**.
 - Gebruik alleen GitHub-links (*Discussions*, *Issues*, *Auteurs*) als de remote bekend is; verwijs naar `CONTRIBUTING.md` alleen als die bestaat.
-- Controleer vóór het committen alle ankerlinks (GitHub stript emoji's uit ankers), relatieve paden en versienummer-badges. Commit als `docs(readme): werk README bij in hybride Chassis-layout`.
+- Controleer vóór het committen alle ankerlinks (GitHub stript emoji's uit ankers), relatieve paden en versienummer-badges. Commit als `docs(readme): werk README bij in Chassis-layout`.
 
 ## 3. Sjabloon
 ```markdown

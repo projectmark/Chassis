@@ -50,7 +50,7 @@ Wie een nette native Windows 11-app wil bouwen, verliest vaak veel tijd aan proj
 | **`/chassis-update-project`** | Volledige release-update: SemVer-bump, `changelog.json`, `faq.json`, `AGENTS.md` en validatie. |
 | **`/chassis-update-kb`** | Analyseert aanwezige app-functies en werkt `faq.json` bij in leesbaar, doorzoekbaar Nederlands. |
 | **`/chassis-update-changelog`** | Werkt `changelog.json` bij en vraagt vooraf of de SemVer-versie automatisch mee gebumpt moet worden. |
-| **`/chassis-update-readme`** | Schrijft of werkt `README.md` bij in de hybride Chassis-layout met header en AI-disclaimer. |
+| **`/chassis-update-readme`** | Schrijft of werkt `README.md` bij in de Chassis-layout met header en AI-disclaimer. |
 | **`/chassis-review-settings`** | Loopt `SettingsPage.xaml` na op categorieën, 4 px-grid uitlijning, toegankelijkheid en Fluent 2. |
 | **`/chassis-recipes`** | Keuzemenu voor optionele bouwblokken (tray-icoon, opstarten met Windows, MSIX/Store, AV-veilig publiceren). |
 
