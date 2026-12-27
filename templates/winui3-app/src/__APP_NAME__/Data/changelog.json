@@ -1,0 +1,23 @@
+{
+  "releases": [
+    {
+      "version": "__APP_VERSION__",
+      "date": "__RELEASE_DATE__",
+      "isCurrent": true,
+      "items": [
+        {
+          "category": "Toegevoegd",
+          "text": "Eerste opzet van __DISPLAY_NAME__ met Fluent 2 Mica Alt-interface, compacte navigatiebalk en ondersteuning voor licht en donker thema."
+        },
+        {
+          "category": "Toegevoegd",
+          "text": "Geïntegreerde Kennisbank & Changelog zodat hulp, sneltoetsen en versiegeschiedenis altijd binnen één klik beschikbaar zijn."
+        },
+        {
+          "category": "Toegevoegd",
+          "text": "Instellingen voor themaweergave en het automatisch onthouden van vensterpositie en -grootte."
+        }
+      ]
+    }
+  ]
+}

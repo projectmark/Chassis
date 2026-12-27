@@ -1,0 +1,46 @@
+{
+  "categories": [
+    "Alle",
+    "Algemeen",
+    "Weergave",
+    "Gegevens & Privacy"
+  ],
+  "articles": [
+    {
+      "id": "eerste-stappen",
+      "title": "Aan de slag met __DISPLAY_NAME__",
+      "category": "Algemeen",
+      "summary": "Een kort overzicht van de indeling en de belangrijkste knoppen in de app.",
+      "body": "__DISPLAY_NAME__ is ontworpen voor Windows 11 met een rustige, compacte bovenbalk.\n\n• Links bovenin zie je de naam en actuele versie van de app.\n• In de navigatiebalk schakel je direct tussen de hoofonderdelen en Instellingen.\n• Met de knop '?' rechts bovenin (of met F1) open je op elk moment deze Kennisbank & Changelog.",
+      "referenceLabel": null,
+      "referenceValue": null
+    },
+    {
+      "id": "sneltoetsen",
+      "title": "Handige sneltoetsen",
+      "category": "Algemeen",
+      "summary": "Navigeer sneller zonder je muis te gebruiken.",
+      "body": "Gebruik de volgende sneltoetsen op elk scherm:\n\n• F1 — Open Kennisbank & Changelog\n• Ctrl + , — Open Instellingen\n• Alt + 1 — Ga naar het hoofdscherm",
+      "referenceLabel": null,
+      "referenceValue": null
+    },
+    {
+      "id": "licht-en-donker-thema",
+      "title": "Licht en donker thema instellen",
+      "category": "Weergave",
+      "summary": "Volg automatisch Windows 11 of kies handmatig voor licht of donker.",
+      "body": "Ga naar Instellingen → Weergave om te kiezen tussen Systeem, Licht of Donker.\n\nHet gekozen thema wordt direct toegepast op het hele venster — inclusief de titelbalk en vensterknoppen — en automatisch bewaard voor de volgende keer dat je de app start.",
+      "referenceLabel": null,
+      "referenceValue": null
+    },
+    {
+      "id": "lokale-instellingen",
+      "title": "Waar worden mijn instellingen opgeslagen?",
+      "category": "Gegevens & Privacy",
+      "summary": "Alle voorkeuren blijven lokaal op je eigen computer zonder tracking of telemetrie.",
+      "body": "__DISPLAY_NAME__ verzamelt geen telemetrie en verstuurt geen gebruiksgegevens. Je voorkeuren en vensterpositie worden lokaal bewaard in een eenvoudig JSON-bestand in je gebruikersmap.",
+      "referenceLabel": "Map met lokale instellingen",
+      "referenceValue": "%LOCALAPPDATA%\\__APP_NAME__"
+    }
+  ]
+}

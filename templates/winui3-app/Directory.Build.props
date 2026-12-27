@@ -1,0 +1,24 @@
+<Project>
+  <PropertyGroup>
+    <!-- Centrale SemVer-versie (synchroniseer met Data/changelog.json) -->
+    <VersionPrefix>__APP_VERSION_CORE__</VersionPrefix>
+    <VersionSuffix>__APP_VERSION_SUFFIX__</VersionSuffix>
+    <AssemblyVersion>__APP_VERSION_CORE__.0</AssemblyVersion>
+    <FileVersion>__APP_VERSION_CORE__.0</FileVersion>
+
+    <!-- Volledige PE-metadata voorkomt AV/Defender false positives op unpackaged .exe -->
+    <Product>__DISPLAY_NAME__</Product>
+    <AssemblyTitle>__DISPLAY_NAME__</AssemblyTitle>
+    <Description>__APP_DESCRIPTION__</Description>
+    <Authors>__AUTHOR__</Authors>
+    <Company>__AUTHOR__</Company>
+    <Copyright>Copyright (c) __YEAR__ __AUTHOR__ — GPL-3.0-or-later</Copyright>
+
+    <!-- C# & .NET 10 LTS standaard -->
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

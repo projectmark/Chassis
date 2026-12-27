@@ -1,0 +1,60 @@
+---
+name: chassis-changelog-faq
+description: >-
+  Use this skill when updating the end-user changelog (changelog.json), adding or
+  editing Knowledge Base / FAQ articles (faq.json), bumping SemVer versions, or
+  validating Chassis project metadata in a Windows 11 Chassis app.
+---
+
+# Chassis — Kennisbank, Changelog & SemVer
+
+Gebruik deze procedure bij elke functionele wijziging, bugfix, nieuwe Kennisbank-uitleg of SemVer-versiesprong in een Chassis-project.
+
+## 1. Eindgebruikers-changelog (`Data/changelog.json`)
+
+- Schrijf **altijd voor eindgebruikers** in helder, natuurlijk Nederlands.
+- **Verboden in changelog-teksten:** stacktraces, PR-/issue-nummers, commit-hashes, interne klassennamen, bestandsnamen of ontwikkelaarsjargon.
+- Gebruik uitsluitend de 3 categorie-tags:
+  - `Toegevoegd` — nieuwe zichtbare functionaliteit of instelling.
+  - `Gewijzigd` — verbeterde werking, verfijnd ontwerp of aangepaste standaardwaarde.
+  - `Opgelost` — zichtbare bugfix of stabiliteitsverbetering.
+- Datumformaat: `dd-MM-yyyy` (bijv. `27-12-2026`).
+- Precies **één** release bovenaan heeft `"isCurrent": true`.
+
+### Schema-voorbeeld
+```json
+{
+  "releases": [
+    {
+      "version": "0.2.0-beta",
+      "date": "27-12-2026",
+      "isCurrent": true,
+      "items": [
+        { "category": "Toegevoegd", "text": "Snelkoppeling toegevoegd om direct een nieuw profiel aan te maken." },
+        { "category": "Opgelost", "text": "Vensterpositie blijft nu behouden na het wisselen van beeldscherm." }
+      ]
+    }
+  ]
+}
+```
+
+## 2. Kennisbank (`Data/faq.json`)
+
+- Houd artikelen scanbaar met een korte `summary` (1 zin) en heldere `body` (gebruik `\n\n` voor alinea's en `•` voor korte opsommingen).
+- Zorg dat elke `article.category` voorkomt in de `categories`-lijst (met `"Alle"` altijd op positie 0).
+- Vul `referenceLabel` + `referenceValue` alleen in wanneer de gebruiker daadwerkelijk een pad, sneltoetsreeks, commando of endpoint wil kunnen kopiëren. Laat beide anders `null`.
+
+## 3. SemVer-release bumpen
+
+Werk bij een nieuwe versie altijd **drie plekken synchroon** bij:
+1. `Directory.Build.props` (`VersionPrefix`, `VersionSuffix`, `AssemblyVersion`, `FileVersion`).
+2. `.chassis.json` (`version`).
+3. `src/<AppName>/Data/changelog.json` (zet vorige release op `"isCurrent": false`, voeg nieuwe release bovenaan toe met `"isCurrent": true`).
+
+## 4. Validatie & Commit
+
+1. Draai het validatiescript vanuit de Chassis-plugin:
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\validate-chassis.ps1" -ProjectDir "<ProjectDir>"
+   ```
+2. Maak een gerichte Git-commit (bijv. `docs(changelog): werk changelog bij voor v0.2.0-beta` of samen met de feature-commit).

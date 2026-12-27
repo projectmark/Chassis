@@ -1,0 +1,38 @@
+# .NET / WinUI 3 build output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+publish/
+artifacts/
+
+# Visual Studio / VS Code / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.rsuser
+
+# NuGet / Packages
+*.nupkg
+*.snupkg
+packages/
+
+# MSIX / AppPackages (for future Store builds)
+AppPackages/
+BundleArtifacts/
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.appxupload
+*.pfx
+
+# OS & Temp
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp

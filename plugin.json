@@ -1,0 +1,13 @@
+{
+  "name": "chassis",
+  "displayName": "Chassis",
+  "description": "Windows 11 WinUI 3 (.NET 10 LTS) app-blauwdruk met Fluent Design 2 (Mica Alt), compacte Dial-topbar, Kennisbank & Changelog, GPLv3, SemVer en AV-veilige build-standaard.",
+  "version": "0.1.0-beta",
+  "author": "Mark Tapking",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Maak een nieuwe Windows 11 desktopapp met Chassis in deze map",
+    "Werk de eindgebruikers-changelog en Kennisbank bij voor onze laatste wijziging",
+    "Voeg een lichtgewicht systeemvak-icoon toe aan deze Chassis-app"
+  ]
+}

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="__APP_NAME__.Views.KnowledgeChangelogPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:__APP_NAME__.Models">
+
+    <Grid RowDefinitions="Auto,*" Padding="36,24,36,24" MaxWidth="1120">
+        <!-- Header met wisselknop tussen Kennisbank en Changelog (Dial-patroon) -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock
+                    Text="Kennisbank &amp; Changelog"
+                    FontSize="24"
+                    FontWeight="SemiBold" />
+                <TextBlock
+                    Text="Informatie over __DISPLAY_NAME__, sneltoetsen en releasegeschiedenis."
+                    FontSize="13"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button
+                    x:Name="KnowledgeTabButton"
+                    Style="{StaticResource ChassisSegmentButtonStyle}"
+                    Content="Kennisbank"
+                    Click="OnKnowledgeTabClick" />
+                <Button
+                    x:Name="ChangelogTabButton"
+                    Style="{StaticResource ChassisSegmentButtonStyle}"
+                    Content="Changelog"
+                    Click="OnChangelogTabClick" />
+            </StackPanel>
+        </Grid>
+
+        <!-- WEERGAVE 1: Kennisbank (zoekveld, categoriefilter, master-lijst links, artikelkaart rechts) -->
+        <Grid x:Name="KnowledgeView" Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="16">
+            <StackPanel Grid.Row="0" Spacing="10">
+                <TextBox
+                    x:Name="FaqSearchBox"
+                    PlaceholderText="Zoek in de kennisbank (bijv. sneltoetsen, thema, privacy)..."
+                    TextChanged="OnSearchTextChanged"
+                    MaxWidth="460"
+                    HorizontalAlignment="Left" />
+
+                <StackPanel
+                    x:Name="CategoryFilterPanel"
+                    Orientation="Horizontal"
+                    Spacing="8" />
+            </StackPanel>
+
+            <Grid Grid.Row="1" ColumnDefinitions="320,*" ColumnSpacing="18">
+                <!-- Master-lijst links -->
+                <Border
+                    Grid.Column="0"
+                    Background="{ThemeResource ChassisCardBackgroundBrush}"
+                    BorderBrush="{ThemeResource ChassisCardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="8">
+                    <Grid>
+                        <ListView
+                            x:Name="ArticlesListView"
+                            SelectionMode="Single"
+                            SelectionChanged="OnArticleSelectionChanged">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:FaqArticle">
+                                    <StackPanel Padding="8,8" Spacing="3">
+                                        <TextBlock
+                                            Text="{x:Bind Title}"
+                                            FontSize="13.5"
+                                            FontWeight="SemiBold"
+                                            TextWrapping="Wrap" />
+                                        <TextBlock
+                                            Text="{x:Bind Category}"
+                                            FontSize="11.5"
+                                            Foreground="{ThemeResource ChassisAccentBrush}" />
+                                        <TextBlock
+                                            Text="{x:Bind Summary}"
+                                            FontSize="12"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            MaxLines="2"
+                                            TextTrimming="CharacterEllipsis"
+                                            TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+
+                        <TextBlock
+                            x:Name="EmptyFaqHint"
+                            Text="Geen artikelen gevonden voor je zoekopdracht."
+                            FontSize="13"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            TextWrapping="Wrap"
+                            Margin="16"
+                            Visibility="Collapsed" />
+                    </Grid>
+                </Border>
+
+                <!-- Artikelkaart rechts -->
+                <Border Grid.Column="1" Style="{StaticResource ChassisCardStyle}" Padding="24">
+                    <ScrollViewer>
+                        <StackPanel x:Name="ArticleDetailPanel" Spacing="14">
+                            <Border
+                                HorizontalAlignment="Left"
+                                Background="{ThemeResource ChassisActivePillBackgroundBrush}"
+                                BorderBrush="{ThemeResource ChassisActivePillBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="10,3">
+                                <TextBlock
+                                    x:Name="ArticleCategoryText"
+                                    FontSize="11.5"
+                                    FontWeight="SemiBold"
+                                    Foreground="{ThemeResource ChassisActivePillForegroundBrush}" />
+                            </Border>
+
+                            <TextBlock
+                                x:Name="ArticleTitleText"
+                                FontSize="20"
+                                FontWeight="SemiBold"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                x:Name="ArticleSummaryText"
+                                FontSize="13.5"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap" />
+
+                            <Rectangle Height="1" Fill="{ThemeResource ChassisSubtleDividerBrush}" Margin="0,2" />
+
+                            <TextBlock
+                                x:Name="ArticleBodyText"
+                                FontSize="14"
+                                LineHeight="22"
+                                TextWrapping="Wrap"
+                                IsTextSelectionEnabled="True" />
+
+                            <!-- Optioneel kopieerbaar referentie-/endpointveld -->
+                            <Border
+                                x:Name="ArticleReferenceBox"
+                                Background="{ThemeResource ChassisReferenceSurfaceBrush}"
+                                BorderBrush="{ThemeResource ChassisCardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="14,10"
+                                Margin="0,8,0,0"
+                                Visibility="Collapsed">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                        <TextBlock
+                                            x:Name="ArticleReferenceLabel"
+                                            FontSize="11.5"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock
+                                            x:Name="ArticleReferenceValue"
+                                            FontFamily="Cascadia Mono, Consolas"
+                                            FontSize="13"
+                                            IsTextSelectionEnabled="True"
+                                            TextWrapping="Wrap" />
+                                    </StackPanel>
+
+                                    <Button
+                                        x:Name="CopyReferenceButton"
+                                        Grid.Column="1"
+                                        Click="OnCopyReferenceClick"
+                                        VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="&#xE8C8;" FontSize="13" />
+                                            <TextBlock x:Name="CopyReferenceButtonText" Text="Kopieer" />
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- WEERGAVE 2: Changelog (verticale tijdlijn met badges & categorie-tags) -->
+        <ScrollViewer x:Name="ChangelogView" Grid.Row="1" Visibility="Collapsed">
+            <StackPanel x:Name="ChangelogTimelinePanel" Spacing="16" Padding="0,4,12,24" />
+        </ScrollViewer>
+    </Grid>
+</Page>

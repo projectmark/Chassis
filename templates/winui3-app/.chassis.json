@@ -1,0 +1,14 @@
+{
+  "schema": "chassis/v1",
+  "appName": "__APP_NAME__",
+  "displayName": "__DISPLAY_NAME__",
+  "version": "__APP_VERSION__",
+  "license": "GPL-3.0-or-later",
+  "blueprintVersion": "0.1.0-beta",
+  "packaging": "unpackaged",
+  "language": "nl-NL",
+  "dataFiles": {
+    "changelog": "src/__APP_NAME__/Data/changelog.json",
+    "faq": "src/__APP_NAME__/Data/faq.json"
+  }
+}

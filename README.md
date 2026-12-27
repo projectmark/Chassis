@@ -1,0 +1,45 @@
+# Chassis — Windows 11 App Blueprint (Antigravity Plugin)
+
+**Chassis** is een strakke, anti-bloat blauwdruk en Antigravity-plugin voor native **Windows 11-desktopapps** gebouwd met **WinUI 3 op .NET 10 LTS** en **Fluent Design 2 (Mica Alt)**.
+
+## Wat zit erin?
+
+- **Compileerbare WinUI 3 starter-template (`templates/winui3-app/`):**
+  - 2-laags compacte **Mica Alt** topbar (Dial-patroon) met app-icoon, versie-/statusbadge, optionele live status-strip, `?`-knop en hoofdnavigatie met `Instellingen` rechts.
+  - Geïntegreerd **Kennisbank & Changelog**-scherm met wisselknop, verticale release-tijdlijn (*Toegevoegd*, *Gewijzigd*, *Opgelost*), zoekveld, categoriefilter, master-detail kaart en kopieerbare referentie-/endpointvelden.
+  - **Instellingen**-scherm met direct synchroon thema (*Systeem*, *Licht*, *Donker* — inclusief titelbalkknoppen, zonder flitsen), vensterpositie/-grootte onthouden, lokale `settings.json` en Over/Licentie-kaart.
+  - **AV-veilige standaard:** Unpackaged `.exe` (`WindowsPackageType=None`), zonder single-file packers of obfuscatie, met volledige PE-metadata en `app.manifest`, en volledig voorbereid op latere **MSIX / Microsoft Store**-distributie.
+- **Scoped Antigravity Rules (`rules/AGENTS.md`):** Geldt automatisch in Chassis/WinUI 3-projecten (herkenbaar aan `.chassis.json` of WinUI `.csproj`) zonder andere projecttypen te beïnvloeden.
+- **3 gerichte Skills (`skills/`):**
+  - `chassis-new-app` — Nieuw Windows 11-project opzetten inclusief Git-repo, GPLv3 `LICENSE`, basis-`changelog.json` / `faq.json` en initiële commit.
+  - `chassis-changelog-faq` — Eindgebruikers-changelog, Kennisbank-artikelen en SemVer-releases beheren en valideren.
+  - `chassis-recipes` — Optionele anti-bloat recipes voor systeemvak (tray), opstarten met Windows, MSIX/Store-upgrade en AV-veilig publiceren.
+- **PowerShell-scripts (`scripts/`):**
+  - `new-chassis-app.ps1` — Scaffolder voor nieuwe apps.
+  - `validate-chassis.ps1` — Valideert `.chassis.json`, `changelog.json`, `faq.json`, `LICENSE` en AV-veilige `.csproj`-instellingen.
+  - `install-plugin.ps1` — Installeert of synchroniseert deze plugin naar `%USERPROFILE%\.gemini\config\plugins\chassis`.
+
+## Installeren in Antigravity
+
+Voer vanuit deze repository het installatiescript uit:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-plugin.ps1
+```
+
+Heropen daarna eventueel de Antigravity Plugins-weergave als de nieuwe map nog niet in de UI-cache staat.
+
+## Nieuw project starten (CLI of via Antigravity)
+
+Vraag in Antigravity simpelweg:
+> *"Maak een nieuwe Windows 11 app genaamd MijnApp met Chassis"*
+
+Of draai het scaffolder-script direct:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\new-chassis-app.ps1 -AppName MijnApp -DisplayName "Mijn App" -TargetDir "C:\Pad\Naar\MijnApp"
+```
+
+## Licentie
+
+Dit project valt onder **GNU GPLv3** (`LICENSE`).
