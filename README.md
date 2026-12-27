@@ -13,7 +13,7 @@
 - **3 gerichte Skills (`skills/`):**
   - `chassis-new-app` — Nieuw Windows 11-project opzetten inclusief Git-repo, GPLv3 `LICENSE`, basis-`changelog.json` / `faq.json` en initiële commit.
   - `chassis-update-project` — SemVer-versie bumpen (bijv. patch/minor), eindgebruikers-changelog (`changelog.json`) en Kennisbank (`faq.json`) bijwerken en valideren.
-  - `chassis-recipes` — Optionele anti-bloat recipes voor systeemvak (tray), opstarten met Windows, MSIX/Store-upgrade en AV-veilig publiceren.
+  - `chassis-recipes` — Interactief keuzemenu om optionele anti-bloat bouwblokken toe te voegen (systeemvak/tray, opstarten met Windows, MSIX/Store-upgrade, AV-veilig publiceren — eenvoudig uitbreidbaar met eigen `.md`-recepten in `skills/chassis-recipes/references/`).
 - **PowerShell-scripts (`scripts/`):**
   - `new-chassis-app.ps1` — Scaffolder voor nieuwe apps.
   - `validate-chassis.ps1` — Valideert `.chassis.json`, `changelog.json`, `faq.json`, `LICENSE` en AV-veilige `.csproj`-instellingen.
