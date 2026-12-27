@@ -16,9 +16,10 @@ Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2** met **
 </p>
 
 <p>
-  <a href="#wat-zit-erin">Wat zit erin</a> ·
-  <a href="#installeren-in-antigravity">Installeren</a> ·
-  <a href="#nieuw-project-starten">Nieuw project</a> ·
+  <a href="#-highlights">Highlights</a> ·
+  <a href="#-overzicht">Overzicht</a> ·
+  <a href="#-gebruik">Gebruik</a> ·
+  <a href="#-installatie">Installatie</a> ·
   <a href="#licentie">Licentie</a>
 </p>
 
@@ -26,62 +27,64 @@ Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2** met **
 
 ---
 
-**Chassis** helpt je om razendsnel lichte, verzorgde native Windows 11-desktopapps op te zetten zonder zware frameworks of overbodige boilerplate. De plugin bundelt een compileerbare WinUI 3 starter-template, scoped Antigravity-regels, zeven gerichte skills en handige PowerShell-scripts.
+**Chassis** helpt je om razendsnel lichte, verzorgde native Windows 11-desktopapps op te zetten zonder zware frameworks of overbodige boilerplate.
 
 > [!IMPORTANT]
 > **AI-ontwikkeling Disclaimer:** Zowel **Chassis** als de apps die hiermee worden gebouwd, worden hoofdzakelijk ontwikkeld met behulp van AI (**Antigravity**). AI-gegenereerde code kan onvoorziene fouten, logische bugs of beveiligingsrisico's bevatten. Test alle functionaliteit altijd eerst zorgvuldig in een veilige omgeving voordat je deze in productie gebruikt. De ontwikkelaar aanvaardt geen aansprakelijkheid voor eventuele systeeminstabiliteit of gegevensverlies door het gebruik van deze software.
 
-## Wat zit erin?
+## 🌟 Highlights
 
-| Onderdeel | Pad | Omschrijving |
-| :--- | :--- | :--- |
-| **Starter-template** | `templates/winui3-app/` | Compileerbare WinUI 3 (.NET 10 LTS) app met 2-laags Mica Alt shell, Kennisbank, Changelog en Instellingen. |
-| **Scoped Rules** | `rules/AGENTS.md` | Geldt automatisch in Chassis/WinUI 3-projecten (`.chassis.json` of WinUI `.csproj`), zonder andere repo's te beïnvloeden. |
-| **Skills** | `skills/` | Zeven gerichte workflows: `/chassis-new-app`, `/chassis-update-project`, `/chassis-update-kb`, `/chassis-update-changelog`, `/chassis-update-readme`, `/chassis-review-settings` en `/chassis-recipes`. |
-| **Scripts** | `scripts/` | PowerShell-tooling voor scaffolding, projectvalidatie en plugin-synchronisatie. |
+- **2-laags compacte Mica Alt-shell** — Custom TitleBar met app-icoon, versie-/statusbadge, `?`-knop (`F1`), navigatie-pills en direct synchrone Licht/Donker/Systeem-schakeling zonder flitsen.
+- **Kennisbank, Changelog & Instellingen uit de doos** — Doorzoekbare artikelen, verticale release-tijdlijn in eindgebruikers-Nederlands en basisinstellingen inclusief vensterpositie/-grootte.
+- **Zeven gerichte slash commands** — Volledige workflows van scaffolding tot Kennisbank, SemVer-changelog, README, Instellingen-audit en optionele Windows 11-recepten.
+- **AV-veilig & Store-ready** — Standaard unpackaged `.exe` zonder single-file packers of obfuscatie, met volledige PE-metadata en klaar voor latere **MSIX / Microsoft Store**-distributie.
+- **Token-efficiënte samenwerking** — Scoped Antigravity-regels (alleen actief in Chassis/WinUI 3-projecten) en een compacte `AGENTS.md`-overdracht per app.
 
-### Starter-template (`templates/winui3-app/`)
-- **2-laags compacte Mica Alt topbar:** custom TitleBar met app-icoon, versie-/statusbadge, optionele live status-strip, `?`-knop (`F1`) en hoofdnavigatie met `Instellingen` (`Ctrl+,`) rechts.
-- **Kennisbank & Changelog:** één scherm met wisselknop, verticale release-tijdlijn (*Toegevoegd*, *Gewijzigd*, *Opgelost*), zoekveld, categoriefilter, master-detail kaart en kopieerbare referentievelden.
-- **Instellingen:** direct synchroon thema (*Systeem*, *Licht*, *Donker* — inclusief titelbalkknoppen, zonder flitsen), vensterpositie/-grootte onthouden, lokale `settings.json` en Over/Licentie-kaart.
-- **AV-veilige standaard:** Unpackaged `.exe` (`WindowsPackageType=None`), zonder single-file packers of obfuscatie, met volledige PE-metadata en `app.manifest`, en klaar voor latere **MSIX / Microsoft Store**-distributie.
-- **Token-efficiënte sessie-overdracht (`AGENTS.md`):** elk nieuw project krijgt een compacte `AGENTS.md` zodat een nieuwe sessie of andere computer direct zonder onnodig scannen verder kan.
+## ℹ️ Overzicht
 
-### Skills (`skills/`)
-- **`/chassis-new-app`** — Zet een nieuw Windows 11-project op inclusief Git-repo, GPLv3 `LICENSE`, basis-`changelog.json` / `faq.json` en initiële commit.
-- **`/chassis-update-project`** — Bumpt de SemVer-versie (bijv. patch/minor), werkt de eindgebruikers-changelog (`changelog.json`) en Kennisbank (`faq.json`) bij en valideert het project.
-- **`/chassis-update-kb`** — Analyseert de aanwezige app-functies en werkt de Kennisbank (`faq.json`) bij in overzichtelijk, beknopt en goed doorzoekbaar eindgebruikers-Nederlands.
-- **`/chassis-update-changelog`** — Werkt `changelog.json` bij en vraagt vooraf of het SemVer-versienummer automatisch mee gebumpt moet worden (`0.0.X` patch, `0.X.0` minor of `X.0.0` major).
-- **`/chassis-update-readme`** — Schrijft of werkt `README.md` bij in de hybride Chassis-layout (gecentreerde header, AI-disclaimer, Highlights, Overzicht & Auteurs, Gebruik, Installatie, Feedback en bijdragen).
-- **`/chassis-review-settings`** — Loopt het Instellingenscherm (`SettingsPage.xaml`) na op categorieën, logische indeling, 4 px-grid uitlijning en strikt Fluent Design 2-gebruik.
-- **`/chassis-recipes`** — Interactief keuzemenu om optionele anti-bloat bouwblokken toe te voegen (systeemvak/tray, opstarten met Windows, MSIX/Store-upgrade, AV-veilig publiceren — eenvoudig uitbreidbaar met eigen `.md`-recepten in `skills/chassis-recipes/references/`).
+Wie een nette native Windows 11-app wil bouwen, verliest vaak veel tijd aan projectopzet, thema-synchronisatie, titelbalk-layout en releasebeheer. **Chassis** bundelt één vaste, compileerbare WinUI 3 starter-template (`templates/winui3-app/`), scoped Antigravity-regels (`rules/AGENTS.md`), zeven skills (`skills/`) en PowerShell-scripts (`scripts/`) zodat elk nieuw project direct klopt.
 
-### PowerShell-scripts (`scripts/`)
-- **`new-chassis-app.ps1`** — Scaffolder voor nieuwe apps.
-- **`validate-chassis.ps1`** — Valideert `.chassis.json`, `Directory.Build.props` (SemVer-sync), `changelog.json`, `faq.json`, `LICENSE` en AV-veilige `.csproj`-instellingen.
-- **`install-plugin.ps1`** — Installeert of synchroniseert deze plugin naar `%USERPROFILE%\.gemini\config\plugins\chassis`.
+| Command | Doel |
+| :--- | :--- |
+| **`/chassis-new-app`** | Zet een nieuw Windows 11-project op inclusief Git-repo, GPLv3-licentie en initiële commit. |
+| **`/chassis-update-project`** | Volledige release-update: SemVer-bump, `changelog.json`, `faq.json`, `AGENTS.md` en validatie. |
+| **`/chassis-update-kb`** | Analyseert aanwezige app-functies en werkt `faq.json` bij in leesbaar, doorzoekbaar Nederlands. |
+| **`/chassis-update-changelog`** | Werkt `changelog.json` bij en vraagt vooraf of de SemVer-versie automatisch mee gebumpt moet worden. |
+| **`/chassis-update-readme`** | Schrijft of werkt `README.md` bij in de hybride Chassis-layout met header en AI-disclaimer. |
+| **`/chassis-review-settings`** | Loopt `SettingsPage.xaml` na op categorieën, 4 px-grid uitlijning, toegankelijkheid en Fluent 2. |
+| **`/chassis-recipes`** | Keuzemenu voor optionele bouwblokken (tray-icoon, opstarten met Windows, MSIX/Store, AV-veilig publiceren). |
 
-## Installeren in Antigravity
+### ✍️ Auteurs
 
-Voer vanuit deze repository het installatiescript uit:
+- [Mark Tapking](https://github.com/projectmark)
+
+## 🚀 Gebruik
+
+Vraag in Antigravity om een nieuwe app met `/chassis-new-app` (of in gewone taal):
+
+> *"Maak een nieuwe Windows 11 app genaamd MijnApp met Chassis"*
+
+Of start het scaffolder-script direct vanuit PowerShell:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\new-chassis-app.ps1 -AppName MijnApp -DisplayName "Mijn App" -TargetDir "C:\Pad\Naar\MijnApp"
+```
+
+## ⬇️ Installatie
+
+Voer vanuit de Chassis-map het installatiescript uit om de plugin in Antigravity te installeren of bij te werken:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-plugin.ps1
 ```
 
-Heropen daarna eventueel de Antigravity Plugins-weergave als de nieuwe map nog niet in de UI-cache staat.
+Heropen eventueel de Antigravity Plugins-weergave als de nieuwe of bijgewerkte plugin nog niet direct zichtbaar is.
 
-## Nieuw project starten
+**Systeemvereisten:** Windows 11 (x64), Antigravity en de .NET 10 SDK (voor het bouwen van WinUI 3-apps).
 
-Vraag in Antigravity simpelweg:
+## 💭 Feedback en bijdragen
 
-> *"Maak een nieuwe Windows 11 app genaamd MijnApp met Chassis"*
-
-Of draai het scaffolder-script direct vanuit PowerShell:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\new-chassis-app.ps1 -AppName MijnApp -DisplayName "Mijn App" -TargetDir "C:\Pad\Naar\MijnApp"
-```
+Vragen, ideeën of een bug gevonden? Deel ze via [Discussions](https://github.com/projectmark/Chassis-Antigravity/discussions) of open een ticket in [Issues](https://github.com/projectmark/Chassis-Antigravity/issues). Bijdragen zijn welkom via een pull request.
 
 ## Licentie
 
