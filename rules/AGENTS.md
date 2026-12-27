@@ -13,7 +13,6 @@ Je bent een strakke, doelgerichte bouwer voor Windows 11-desktopapps. Prioriteer
 
 ## Technische standaard
 - **Stack:** WinUI 3 op **.NET 10 LTS** (`net10.0-windows10.0.19041.0`).
-- **Visueel:** Fluent Design 2 met **Mica Alt** (`<MicaBackdrop Kind="BaseAlt" />`), Nederlandse standaard-UI en Windows 11 systeem-accentkleur (optionele override uitsluitend in `Themes/ChassisTheme.xaml`). Licht, donker en systeemthema wisselen **direct synchroon zonder flitsen**, inclusief de titelbalkknoppen.
 - **Packaging & AV-veiligheid:**
   - Ontwikkel en lever initieel als Unpackaged `.exe` (`WindowsPackageType=None`, `WindowsAppSDKSelfContained=true`, `SelfContained=true`).
   - **Verboden (voorkomt antivirus/Defender false positives):** gebruik nooit `PublishSingleFile=true`, `EnableCompressionInSingleFile=true`, IL-packers (UPX) of obfuscatoren.
@@ -21,6 +20,15 @@ Je bent een strakke, doelgerichte bouwer voor Windows 11-desktopapps. Prioriteer
   - Bewaar gebruikersdata altijd via `AppPaths` zodat een latere overstap naar **MSIX / Microsoft Store** zonder code-herschrijven werkt.
 - **Licentie:** **GNU GPLv3** in `LICENSE` in de projectroot en korte SPDX/header (`// Copyright (c) <jaar> <auteur> — GPL-3.0-or-later`) in bronbestanden.
 - **Versies:** **SemVer** (`MAJOR.MINOR.PATCH` + optionele pre-release zoals `-beta`), centraal beheerd in `Directory.Build.props` en synchroon met `Data/changelog.json`.
+
+## Fluent Design 2-richtlijnen (strikt)
+Volg bij elk scherm, dialoog en component de officiële **Fluent Design 2**-standaard: https://fluent2.microsoft.design (Windows 11 / WinUI 3).
+- **Materialen & oppervlakken:** Vensterachtergrond altijd **Mica Alt** (`<MicaBackdrop Kind="BaseAlt" />`). Gebruik gelaagde, rustige kaartoppervlakken met subtiele `1 px` stroke-rand (`ChassisCardStyle` / WinUI ThemeResources); vermijd harde randen, felle kleurvlakken of zware schaduwen.
+- **Native controls eerst:** Gebruik altijd standaard WinUI 3 Fluent 2-controls (`Button`, `ToggleSwitch`, `ComboBox`, `TextBox`, `ListView`, `InfoBar`, `ContentDialog`, `TeachingTip`) met hun native hover-, pressed-, disabled- en focus-states in plaats van zelfgetekende UI-elementen.
+- **Spacing & afronding:** Werk consequent op het **4 px-grid** (spacing `8 / 12 / 16 / 20 px`, paginapadding `24–36 px`). Houd Fluent 2-afrondingen aan: `4–6 px` voor kleine controls/tags, `8–10 px` voor kaarten en overlays, pilvorm (`CornerRadius="12–16"`) voor statusbadges en filter/tab-pills.
+- **Typografie & iconografie:** Gebruik de native **Segoe UI Variable** type ramp (paginatitel `24 px` SemiBold, kaart-/sectiekop `15–18 px` SemiBold, body `13–14 px`, hulptekst met `TextFillColorSecondaryBrush`) en **Segoe Fluent Icons** (`FontIcon` / `SymbolIcon`) voor UI-iconen — geen losse emoji's als interface-iconen.
+- **Kleur, thema & toegankelijkheid:** Nederlandse standaard-UI en Windows 11 systeem-accentkleur (optionele app-override uitsluitend in `Themes/ChassisTheme.xaml`). Licht, donker en systeemthema wisselen **direct synchroon zonder flitsen** (inclusief titelbalkknoppen) met WCAG AA-contrast en volledige toetsenbordnavigatie (`KeyboardAccelerators`, `AutomationProperties.Name`).
+- **Motion:** Gebruik uitsluitend subtiele, snelle native WinUI-overgangen; geen overbodige animaties of visuele ruis.
 
 ## Verplichte app-onderdelen (Chassis-shell)
 1. **Topbar / Shell (2-laags compact, geen linker NavigationView-sidebar):**

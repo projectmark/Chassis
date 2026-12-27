@@ -1,6 +1,6 @@
 # Chassis — Windows 11 App Blueprint (Antigravity Plugin)
 
-**Chassis** is een strakke, anti-bloat blauwdruk en Antigravity-plugin voor native **Windows 11-desktopapps** gebouwd met **WinUI 3 op .NET 10 LTS** en **Fluent Design 2 (Mica Alt)**.
+**Chassis** is een strakke, anti-bloat blauwdruk en Antigravity-plugin voor native **Windows 11-desktopapps** gebouwd met **WinUI 3 op .NET 10 LTS** en strikt volgens **Fluent Design 2** (https://fluent2.microsoft.design) met **Mica Alt**.
 
 ## Wat zit erin?
 
