@@ -12,7 +12,7 @@
 - **Scoped Antigravity Rules (`rules/AGENTS.md`):** Geldt automatisch in Chassis/WinUI 3-projecten (herkenbaar aan `.chassis.json` of WinUI `.csproj`) zonder andere projecttypen te beïnvloeden.
 - **3 gerichte Skills (`skills/`):**
   - `chassis-new-app` — Nieuw Windows 11-project opzetten inclusief Git-repo, GPLv3 `LICENSE`, basis-`changelog.json` / `faq.json` en initiële commit.
-  - `chassis-changelog-faq` — Eindgebruikers-changelog, Kennisbank-artikelen en SemVer-releases beheren en valideren.
+  - `chassis-update-project` — SemVer-versie bumpen (bijv. patch/minor), eindgebruikers-changelog (`changelog.json`) en Kennisbank (`faq.json`) bijwerken en valideren.
   - `chassis-recipes` — Optionele anti-bloat recipes voor systeemvak (tray), opstarten met Windows, MSIX/Store-upgrade en AV-veilig publiceren.
 - **PowerShell-scripts (`scripts/`):**
   - `new-chassis-app.ps1` — Scaffolder voor nieuwe apps.

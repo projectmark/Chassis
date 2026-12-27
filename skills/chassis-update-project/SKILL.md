@@ -1,12 +1,13 @@
 ---
-name: chassis-changelog-faq
+name: chassis-update-project
 description: >-
-  Use this skill when updating the end-user changelog (changelog.json), adding or
-  editing Knowledge Base / FAQ articles (faq.json), bumping SemVer versions, or
-  validating Chassis project metadata in a Windows 11 Chassis app.
+  Use this skill to update a Chassis Windows 11 project after building features or
+  fixes: bump the SemVer version (patch/minor/major/pre-release), update the
+  end-user changelog (changelog.json) and Knowledge Base / FAQ (faq.json),
+  validate project metadata, and commit cleanly.
 ---
 
-# Chassis — Kennisbank, Changelog & SemVer
+# Chassis — Project bijwerken (SemVer, Changelog & Kennisbank)
 
 Gebruik deze procedure bij elke functionele wijziging, bugfix, nieuwe Kennisbank-uitleg of SemVer-versiesprong in een Chassis-project.
 
