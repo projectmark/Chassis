@@ -9,7 +9,7 @@ Git-bronrepository van **Chassis** (`v0.2.0`): de Windows 11 WinUI 3 (.NET 10 LT
 ## Structuur
 - `plugin.json` — Plugin-manifest (`name: chassis`, `version: 0.2.0`, `logo: assets/logo.png`).
 - `rules/AGENTS.md` — Compacte, scoped plugin-regels (wordt globaal geladen; houd onder ~4 KB voor laag tokenverbruik).
-- `skills/` — Slash commands `/chassis-new-app`, `/chassis-update-project` en `/chassis-recipes` (`references/*.md` vormt dynamisch het keuzemenu).
+- `skills/` — Slash commands `/chassis-new-app`, `/chassis-update-project`, `/chassis-update-kb`, `/chassis-update-changelog`, `/chassis-review-settings` en `/chassis-recipes` (`references/*.md` vormt dynamisch het keuzemenu).
 - `scripts/` — `new-chassis-app.ps1` (scaffolder), `validate-chassis.ps1` (projectvalidator), `install-plugin.ps1` (in-place `robocopy /MIR`-sync naar `%USERPROFILE%\.gemini\config\plugins\chassis`).
 - `templates/winui3-app/` — Compileerbare starter-template (`Microsoft.WindowsAppSDK 1.8.260416003`, `BuildTools 10.0.26100.4654`).
 - `assets/` — `logo.png` (512×512 transparant) en `app-icon.ico` (16–256 px).
@@ -21,8 +21,8 @@ Git-bronrepository van **Chassis** (`v0.2.0`): de Windows 11 WinUI 3 (.NET 10 LT
    `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-plugin.ps1`
 
 ## Recente wijzigingen
+- **Nieuwe slash commands:** `/chassis-update-kb`, `/chassis-update-changelog` (met optionele automatische SemVer-bump via keuzemenu) en `/chassis-review-settings` toegevoegd.
 - **0.2.0 (token-optimalisatie):** Overlap tussen `rules/AGENTS.md`, project-`AGENTS.md` en skills geschrapt (~50% minder always-on tokens met behoud van alle strikte richtlijnen) en plugin-padresolutie direct in skills verankerd.
 - **0.2.0:** Versie gebumpt naar `0.2.0` zonder `-beta` (nieuwe apps starten op `0.1.0`) en `AGENTS.md` sessie-overdracht toegevoegd aan Chassis en starter-template.
 - **Fluent 2 aangescherpt:** Strikte Fluent Design 2-richtlijnen (https://fluent2.microsoft.design) vastgelegd in `rules/AGENTS.md`.
 - **Interactieve recipes & skills:** `/chassis-recipes` voorzien van dynamisch multi-select keuzemenu en update-skill hernoemd naar `/chassis-update-project`.
-- **0.1.0:** Compileerbare WinUI 3 (.NET 10 LTS) starter-template (0 warnings / 0 errors) + Fluent 2 icoon opgeleverd.

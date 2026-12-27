@@ -26,7 +26,7 @@ Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2** met **
 
 ---
 
-**Chassis** helpt je om razendsnel lichte, verzorgde native Windows 11-desktopapps op te zetten zonder zware frameworks of overbodige boilerplate. De plugin bundelt een compileerbare WinUI 3 starter-template, scoped Antigravity-regels, drie gerichte skills en handige PowerShell-scripts.
+**Chassis** helpt je om razendsnel lichte, verzorgde native Windows 11-desktopapps op te zetten zonder zware frameworks of overbodige boilerplate. De plugin bundelt een compileerbare WinUI 3 starter-template, scoped Antigravity-regels, zes gerichte skills en handige PowerShell-scripts.
 
 > [!IMPORTANT]
 > **AI-ontwikkeling Disclaimer:** Zowel **Chassis** als de apps die hiermee worden gebouwd, worden hoofdzakelijk ontwikkeld met behulp van AI (**Antigravity**). AI-gegenereerde code kan onvoorziene fouten, logische bugs of beveiligingsrisico's bevatten. Test alle functionaliteit altijd eerst zorgvuldig in een veilige omgeving voordat je deze in productie gebruikt. De ontwikkelaar aanvaardt geen aansprakelijkheid voor eventuele systeeminstabiliteit of gegevensverlies door het gebruik van deze software.
@@ -37,7 +37,7 @@ Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2** met **
 | :--- | :--- | :--- |
 | **Starter-template** | `templates/winui3-app/` | Compileerbare WinUI 3 (.NET 10 LTS) app met 2-laags Mica Alt shell, Kennisbank, Changelog en Instellingen. |
 | **Scoped Rules** | `rules/AGENTS.md` | Geldt automatisch in Chassis/WinUI 3-projecten (`.chassis.json` of WinUI `.csproj`), zonder andere repo's te beïnvloeden. |
-| **Skills** | `skills/` | Drie gerichte workflows: `/chassis-new-app`, `/chassis-update-project` en `/chassis-recipes`. |
+| **Skills** | `skills/` | Zes gerichte workflows: `/chassis-new-app`, `/chassis-update-project`, `/chassis-update-kb`, `/chassis-update-changelog`, `/chassis-review-settings` en `/chassis-recipes`. |
 | **Scripts** | `scripts/` | PowerShell-tooling voor scaffolding, projectvalidatie en plugin-synchronisatie. |
 
 ### Starter-template (`templates/winui3-app/`)
@@ -50,6 +50,9 @@ Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2** met **
 ### Skills (`skills/`)
 - **`/chassis-new-app`** — Zet een nieuw Windows 11-project op inclusief Git-repo, GPLv3 `LICENSE`, basis-`changelog.json` / `faq.json` en initiële commit.
 - **`/chassis-update-project`** — Bumpt de SemVer-versie (bijv. patch/minor), werkt de eindgebruikers-changelog (`changelog.json`) en Kennisbank (`faq.json`) bij en valideert het project.
+- **`/chassis-update-kb`** — Analyseert de aanwezige app-functies en werkt de Kennisbank (`faq.json`) bij in overzichtelijk, beknopt en goed doorzoekbaar eindgebruikers-Nederlands.
+- **`/chassis-update-changelog`** — Werkt `changelog.json` bij en vraagt vooraf of het SemVer-versienummer automatisch mee gebumpt moet worden (`0.0.X` patch, `0.X.0` minor of `X.0.0` major).
+- **`/chassis-review-settings`** — Loopt het Instellingenscherm (`SettingsPage.xaml`) na op categorieën, logische indeling, 4 px-grid uitlijning en strikt Fluent Design 2-gebruik.
 - **`/chassis-recipes`** — Interactief keuzemenu om optionele anti-bloat bouwblokken toe te voegen (systeemvak/tray, opstarten met Windows, MSIX/Store-upgrade, AV-veilig publiceren — eenvoudig uitbreidbaar met eigen `.md`-recepten in `skills/chassis-recipes/references/`).
 
 ### PowerShell-scripts (`scripts/`)
