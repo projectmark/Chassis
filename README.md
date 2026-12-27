@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="Chassis logo" width="108" height="108" />
+<img src="assets/logo.png" alt="Logo van Chassis" width="108" height="108" />
 
 # Chassis
 
-**De strakke, anti-bloat Windows 11 app-blauwdruk & Antigravity-plugin.**  
+**De compacte, lichte Windows 11-appblauwdruk en Antigravity-plugin.**  
 Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2** met **Mica Alt**.
 
 <p>
@@ -27,32 +27,32 @@ Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2** met **
 
 ---
 
-**Chassis** helpt je om razendsnel lichte, verzorgde native Windows 11-desktopapps op te zetten zonder zware frameworks of overbodige boilerplate.
+**Chassis** helpt je snel lichte Windows 11-desktopapps te bouwen zonder zware frameworks of overbodige standaardcode.
 
 > [!IMPORTANT]
-> **AI-ontwikkeling Disclaimer:** Zowel **Chassis** als de apps die hiermee worden gebouwd, worden hoofdzakelijk ontwikkeld met behulp van AI (**Antigravity**). AI-gegenereerde code kan onvoorziene fouten, logische bugs of beveiligingsrisico's bevatten. Test alle functionaliteit altijd eerst zorgvuldig in een veilige omgeving voordat je deze in productie gebruikt. De ontwikkelaar aanvaardt geen aansprakelijkheid voor eventuele systeeminstabiliteit of gegevensverlies door het gebruik van deze software.
+> **Disclaimer AI-ontwikkeling:** **Chassis** en de apps die je ermee bouwt, komen hoofdzakelijk tot stand met AI (**Antigravity**). Door AI gegenereerde code kan onvoorziene fouten, logicafouten of beveiligingsrisico's bevatten. Test alle functies eerst in een veilige omgeving voordat je ze in productie gebruikt. De ontwikkelaar aanvaardt geen aansprakelijkheid voor systeeminstabiliteit of gegevensverlies door gebruik van deze software.
 
 ## 🌟 Highlights
 
-- **2-laags compacte Mica Alt-shell** — Custom TitleBar met app-icoon, versie-/statusbadge, `?`-knop (`F1`), navigatie-pills en direct synchrone Licht/Donker/Systeem-schakeling zonder flitsen.
-- **Kennisbank, Changelog & Instellingen uit de doos** — Doorzoekbare artikelen, verticale release-tijdlijn in eindgebruikers-Nederlands en basisinstellingen inclusief vensterpositie/-grootte.
-- **Zeven gerichte slash commands** — Volledige workflows van scaffolding tot Kennisbank, SemVer-changelog, README, Instellingen-audit en optionele Windows 11-recepten.
-- **AV-veilig & Store-ready** — Standaard unpackaged `.exe` zonder single-file packers of obfuscatie, met volledige PE-metadata en klaar voor latere **MSIX / Microsoft Store**-distributie.
-- **Token-efficiënte samenwerking** — Scoped Antigravity-regels (alleen actief in Chassis/WinUI 3-projecten) en een compacte `AGENTS.md`-overdracht per app.
+- **Tweelaagse, compacte Mica Alt-shell** — Aangepaste titelbalk met app-icoon, versie- en statusbadge, `?`-knop (`F1`), navigatieknoppen en directe schakeling tussen licht, donker en systeemthema zonder flitsen.
+- **Kennisbank, Changelog en Instellingen standaard inbegrepen** — Doorzoekbare artikelen, een verticale versietijdlijn in helder Nederlands voor eindgebruikers en basisinstellingen inclusief vensterpositie en -grootte.
+- **Zeven gerichte slashcommando's** — Volledige werkwijzen van projectopzet tot Kennisbank, changelog met semantische versienummering (SemVer), README, controle van de instellingenpagina en optionele Windows 11-recepten.
+- **Veilig voor virusscanners en klaar voor de Store** — Standaard een los uitvoerbaar bestand (`.exe`) zonder verpakking in één bestand of versluiering (obfuscatie), met volledige bestandsgegevens (PE-metadata) en klaar voor latere verspreiding via **MSIX en de Microsoft Store**.
+- **Zuinig tokengebruik** — Afgebakende Antigravity-regels (alleen actief in Chassis- en WinUI 3-projecten) en een compact overdrachtsbestand (`AGENTS.md`) per app.
 
 ## ℹ️ Overzicht
 
-Wie een nette native Windows 11-app wil bouwen, verliest vaak veel tijd aan projectopzet, thema-synchronisatie, titelbalk-layout en releasebeheer. **Chassis** bundelt één vaste, compileerbare WinUI 3 starter-template (`templates/winui3-app/`), scoped Antigravity-regels (`rules/AGENTS.md`), zeven skills (`skills/`) en PowerShell-scripts (`scripts/`) zodat elk nieuw project direct klopt.
+Wie een native Windows 11-app wil bouwen, verliest vaak tijd aan projectopzet, themasynchronisatie, titelbalkindeling en versiebeheer. **Chassis** bundelt één vast, direct te compileren startsjabloon voor WinUI 3 (`templates/winui3-app/`), afgebakende Antigravity-regels (`rules/AGENTS.md`), zeven skills (`skills/`) en PowerShell-scripts (`scripts/`). Zo start elk nieuw project meteen met een kloppende basis.
 
-| Command | Doel |
+| Commando | Doel |
 | :--- | :--- |
-| **`/chassis-new-app`** | Zet een nieuw Windows 11-project op inclusief Git-repo, GPLv3-licentie en initiële commit. |
-| **`/chassis-update-project`** | Volledige release-update: SemVer-bump, `changelog.json`, `faq.json`, `AGENTS.md` en validatie. |
-| **`/chassis-update-kb`** | Analyseert aanwezige app-functies en werkt `faq.json` bij in leesbaar, doorzoekbaar Nederlands. |
-| **`/chassis-update-changelog`** | Werkt `changelog.json` bij en vraagt vooraf of de SemVer-versie automatisch mee gebumpt moet worden. |
-| **`/chassis-update-readme`** | Schrijft of werkt `README.md` bij in de Chassis-layout met header en AI-disclaimer. |
-| **`/chassis-review-settings`** | Loopt `SettingsPage.xaml` na op categorieën, 4 px-grid uitlijning, toegankelijkheid en Fluent 2. |
-| **`/chassis-recipes`** | Keuzemenu voor optionele bouwblokken (tray-icoon, opstarten met Windows, MSIX/Store, AV-veilig publiceren). |
+| **`/chassis-new-app`** | Zet een nieuw Windows 11-project op met Git-repository, GPLv3-licentie en eerste commit. |
+| **`/chassis-update-project`** | Voert een volledige release uit: verhoogt het versienummer (SemVer), werkt `changelog.json`, `faq.json` en `AGENTS.md` bij en controleert het project. |
+| **`/chassis-update-kb`** | Analyseert de app-functies en werkt `faq.json` bij in leesbaar, doorzoekbaar Nederlands. |
+| **`/chassis-update-changelog`** | Werkt `changelog.json` bij en vraagt vooraf of je het versienummer (SemVer) automatisch wilt verhogen. |
+| **`/chassis-update-readme`** | Schrijft of werkt `README.md` bij in de Chassis-indeling met gecentreerde kop en AI-disclaimer. |
+| **`/chassis-review-settings`** | Loopt `SettingsPage.xaml` na op categorieën, uitlijning op het 4 px-raster, toegankelijkheid en Fluent 2. |
+| **`/chassis-recipes`** | Toont een keuzemenu met optionele bouwblokken (systeemvakicoon, opstarten met Windows, MSIX/Store en veilig publiceren voor virusscanners). |
 
 ### ✍️ Auteurs
 
@@ -62,9 +62,9 @@ Wie een nette native Windows 11-app wil bouwen, verliest vaak veel tijd aan proj
 
 Vraag in Antigravity om een nieuwe app met `/chassis-new-app` (of in gewone taal):
 
-> *"Maak een nieuwe Windows 11 app genaamd MijnApp met Chassis"*
+> *'Maak met Chassis een nieuwe Windows 11-app met de naam MijnApp.'*
 
-Of start het scaffolder-script direct vanuit PowerShell:
+Of start het opzetscript direct in PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\new-chassis-app.ps1 -AppName MijnApp -DisplayName "Mijn App" -TargetDir "C:\Pad\Naar\MijnApp"
@@ -78,13 +78,13 @@ Voer vanuit de Chassis-map het installatiescript uit om de plugin in Antigravity
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-plugin.ps1
 ```
 
-Heropen eventueel de Antigravity Plugins-weergave als de nieuwe of bijgewerkte plugin nog niet direct zichtbaar is.
+Zie je de plugin niet meteen? Heropen dan de weergave Plugins in Antigravity.
 
 **Systeemvereisten:** Windows 11 (x64), Antigravity en de .NET 10 SDK (voor het bouwen van WinUI 3-apps).
 
 ## 💭 Feedback en bijdragen
 
-Vragen, ideeën of een bug gevonden? Deel ze via [Discussions](https://github.com/projectmark/Chassis-Antigravity/discussions) of open een ticket in [Issues](https://github.com/projectmark/Chassis-Antigravity/issues). Bijdragen zijn welkom via een pull request.
+Vragen, ideeën of een fout gevonden? Deel ze via [Discussions](https://github.com/projectmark/Chassis-Antigravity/discussions) of open een melding in [Issues](https://github.com/projectmark/Chassis-Antigravity/issues). Bijdragen zijn welkom via een wijzigingsverzoek (pull request).
 
 ## Licentie
 
