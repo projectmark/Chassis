@@ -1,28 +1,23 @@
-# __DISPLAY_NAME__ — Projectcontext & Sessie-overdracht
+# __DISPLAY_NAME__ — Projectcontext (`v__APP_VERSION__`)
 
-> **Voor nieuwe sessies of een andere computer (token-efficiëntie):**
-> Lees eerst dit bestand en draai hooguit `git log -n 5 --oneline` + `git status --short`. Open daarna alleen de bestanden die direct nodig zijn voor de gevraagde taak; sla `bin/`, `obj/` en `publish/` altijd over.
+> **Nieuwe sessie / andere computer (token-efficiëntie):**
+> Lees eerst dit bestand en draai hooguit `git log -n 5 --oneline` + `git status --short`. Open alleen bestanden die direct nodig zijn voor de taak; negeer `bin/`, `obj/` en `publish/`. De algemene bouw-, Fluent 2- en AV-regels komen uit de **Chassis**-plugin (zie `.chassis.json`).
 
 ## Doel & Metadata
-- **App:** __DISPLAY_NAME__ (`__APP_NAME__`)
-- **Omschrijving:** __APP_DESCRIPTION__
-- **Huidige versie:** `__APP_VERSION__` (SemVer — synchroon met `Directory.Build.props`, `.chassis.json` en `Data/changelog.json`)
+- **App:** __DISPLAY_NAME__ (`__APP_NAME__`) — __APP_DESCRIPTION__
+- **Versie:** `__APP_VERSION__` (synchroon in `Directory.Build.props`, `.chassis.json`, `Data/changelog.json` en dit bestand)
 - **Auteur & Licentie:** __AUTHOR__ — GNU GPLv3 (`LICENSE`)
-- **Blauwdruk:** Chassis (Windows 11 WinUI 3 op `.NET 10 LTS`, Fluent Design 2 / Mica Alt)
 
 ## Projectkaart
-- `Directory.Build.props` — Centrale SemVer-versie, PE-metadata en compilerinstellingen.
-- `src/__APP_NAME__/__APP_NAME__.csproj` — WinUI 3 projectconfiguratie (Unpackaged `.exe`, AV-veilig, `PublishSingleFile=false`).
-- `src/__APP_NAME__/MainWindow.xaml(.cs)` — 2-laags compacte Mica Alt topbar, sneltoetsen (`F1`, `Ctrl+,`, `Alt+1`) en paginanavigatie.
-- `src/__APP_NAME__/Themes/ChassisTheme.xaml` — Fluent 2 theme tokens (standaard Windows 11 systeem-accentkleur; optionele override op één plek).
-- `src/__APP_NAME__/Views/` — `HomePage` (hoofdscherm), `KnowledgeChangelogPage` (Kennisbank & Changelog), `SettingsPage` (Instellingen).
-- `src/__APP_NAME__/Services/` — `AppPaths` (Unpackaged + MSIX-ready), `SettingsService`, `ThemeService` (synchroon zonder flitsen), `WindowStateService`, `ContentService`.
-- `src/__APP_NAME__/Data/` — `changelog.json` (eindgebruikers-changelog) en `faq.json` (Kennisbank).
+- `Directory.Build.props` — Centrale SemVer-versie en PE-metadata.
+- `src/__APP_NAME__/MainWindow.xaml(.cs)` — 2-laags compacte Mica Alt topbar (`F1` Kennisbank/Changelog, `Ctrl+,` Instellingen, `Alt+1` Overzicht).
+- `src/__APP_NAME__/Themes/ChassisTheme.xaml` — Fluent 2 tokens & enige plek voor een eventuele accent-override.
+- `src/__APP_NAME__/Views/` — `HomePage` (domeinscherm), `KnowledgeChangelogPage`, `SettingsPage`.
+- `src/__APP_NAME__/Services/` — `AppPaths` (Unpackaged + MSIX-ready), `SettingsService`, `ThemeService`, `WindowStateService`, `ContentService`.
+- `src/__APP_NAME__/Data/` — `changelog.json` (eindgebruikers-Nederlands) en `faq.json` (Kennisbank).
 
-## Standaard & Werkwijze
-- Volg strikt **Fluent Design 2** (https://fluent2.microsoft.design) met **Mica Alt**, native WinUI 3 controls, 4 px-grid, Segoe UI Variable en Segoe Fluent Icons.
-- **Anti-bloat & AV-veiligheid:** geen zware frameworks, geen telemetrie, nooit `PublishSingleFile=true` of packers/obfuscatoren.
-- **Commits & Bijwerken:** na iedere afgeronde actie een gerichte Conventional Commit + `Data/changelog.json` bijwerken in helder eindgebruikers-Nederlands. Gebruik `/chassis-update-project` voor SemVer-bumps en het synchroon bijwerken van `changelog.json`, `faq.json` en de sectie *Laatste status* hieronder.
+## Domeinnotities
+- *(Noteer hier kort app-specifieke keuzes, services of API's zodra de domeinlogica groeit.)*
 
 ## Laatste status & recente wijzigingen
-- **__APP_VERSION__ (__RELEASE_DATE__):** Initiële opzet vanuit de Chassis-blauwdruk (Mica Alt shell, Kennisbank & Changelog, Instellingen en lokale `settings.json`).
+- **__APP_VERSION__ (__RELEASE_DATE__):** Initiële opzet vanuit Chassis `0.2.0` (Mica Alt shell, Kennisbank & Changelog, Instellingen).

@@ -9,43 +9,28 @@ description: >-
 
 # Chassis — Nieuw Windows 11-project opzetten
 
-Gebruik deze procedure om een nieuw, direct compileerbaar WinUI 3 (.NET 10 LTS) project aan te maken vanuit de Chassis starter-template.
+`<plugin-root>` is de hoofdmap van deze plugin (twee mappen boven dit `SKILL.md`-bestand — zoek er niet naar op schijf).
 
 ## Stappen
 
-1. **Verzamel de minimale parameters** (vraag alleen kort door als ze ontbreken):
-   - `AppName`: geldige C#-namespace/identifier (PascalCase zonder spaties, bijv. `FocusTimer`).
-   - `DisplayName`: weergavenaam voor de gebruiker (bijv. `Focus Timer`).
+1. **Verzamel ontbrekende parameters** (vraag alleen kort door wat niet uit de prompt blijkt):
+   - `AppName`: geldige C#-identifier in PascalCase (bijv. `FocusTimer`).
+   - `DisplayName`: weergavenaam (bijv. `Focus Timer`).
    - `TargetDir`: doelmap voor het nieuwe project.
-   - `Description`: korte Nederlandse omschrijving van 1 zin voor PE-metadata en de startpagina.
+   - `Description`: korte Nederlandse omschrijving (1 zin).
    - Optioneel: `Author` (standaard `Mark Tapking`), `Version` (standaard `0.1.0`).
 
-2. **Voer het scaffolder-script uit** vanuit deze plugin-map:
+2. **Scaffold het project** (kopieert `templates/winui3-app/`, vervangt tokens, maakt Git-repo + initiële commit):
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\new-chassis-app.ps1" `
-     -AppName "<AppName>" `
-     -DisplayName "<DisplayName>" `
-     -TargetDir "<TargetDir>" `
-     -Description "<Description>" `
-     -Author "Mark Tapking" `
-     -Version "0.1.0"
+     -AppName "<AppName>" -DisplayName "<DisplayName>" -TargetDir "<TargetDir>" `
+     -Description "<Description>" -Author "Mark Tapking" -Version "0.1.0"
    ```
-   Het script:
-   - Kopieert de volledige starter-template uit `templates/winui3-app/`.
-   - Vervangt alle `__APP_NAME__`, `__DISPLAY_NAME__`, `__APP_VERSION__`, `__AUTHOR__`, `__YEAR__`, `__RELEASE_DATE__` en `__PROJECT_GUID__` placeholders.
-   - Voegt `LICENSE` (GPLv3), `.gitignore`, `.chassis.json`, `Data/changelog.json` en `Data/faq.json` toe.
-   - Initialiseert een Git-repository (`git init -b main`) en maakt direct de initiële commit (`chore(init): initialiseer <DisplayName> vanuit Chassis-blauwdruk`).
 
-3. **Valideer het nieuwe project:**
+3. **Valideer metadata & build:**
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\validate-chassis.ps1" -ProjectDir "<TargetDir>"
-   ```
-
-4. **Verifieer de build (wanneer NuGet beschikbaar is):**
-   ```powershell
    dotnet build "<TargetDir>\<AppName>.sln" -c Debug -p:Platform=x64
    ```
 
-5. **Bouw daarna pas de domeinlogica:**
-   - Vervang de placeholder-inhoud in `Views/HomePage.xaml` (en voeg eventueel extra compacte navigatieknoppen toe naast `HomeNavButton` in `MainWindow.xaml`).
-   - Werk bij elke afgeronde feature of fix direct `Data/changelog.json` bij en maak een gerichte Git-commit (`feat(...): ...` / `fix(...): ...`).
+4. **Bouw domeinlogica:** vervang de placeholder in `Views/HomePage.xaml`, voeg zo nodig navigatie-tabs toe in `MainWindow.xaml`, werk `Data/changelog.json` + `AGENTS.md` bij en maak een Conventional Commit.
