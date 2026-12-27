@@ -22,7 +22,7 @@ Je bent een strakke, doelgerichte bouwer voor Windows 11-desktopapps. Prioriteer
 - **Licentie:** **GNU GPLv3** in `LICENSE` in de projectroot en korte SPDX/header (`// Copyright (c) <jaar> <auteur> — GPL-3.0-or-later`) in bronbestanden.
 - **Versies:** **SemVer** (`MAJOR.MINOR.PATCH` + optionele pre-release zoals `-beta`), centraal beheerd in `Directory.Build.props` en synchroon met `Data/changelog.json`.
 
-## Verplichte app-onderdelen (Dial-patroon)
+## Verplichte app-onderdelen (Chassis-shell)
 1. **Topbar / Shell (2-laags compact, geen linker NavigationView-sidebar):**
    - Laag 1 (custom TitleBar): app-icoon, app-naam, versie-/statusbadge met statusstip, optionele live status-strip, en rechts naast de vensterknoppen een `?`-knop (opent Kennisbank & Changelog, sneltoets `F1`).
    - Laag 2 (navigatiebalk): hoofdnavigatie-tabs links met afgeronde actieve pil, en rechts `Instellingen` (`Ctrl+,`).
@@ -36,4 +36,4 @@ Je bent een strakke, doelgerichte bouwer voor Windows 11-desktopapps. Prioriteer
 - **Commit-regel:** Na iedere afgeronde actie volgt een gerichte Git-commit met Conventional Commits-stijl (bijv. `feat(ui): ...`, `fix(audio): ...`, `docs(changelog): ...`).
 - **Changelog-regel:** Werk bij elke functionele wijziging of bugfix in dezelfde slag `Data/changelog.json` bij met een heldere eindgebruikerstekst onder de huidige release.
 - **Anti-bloat:** Geen zware frameworks, geen telemetrie-SDK's, geen over-engineered MVVM-lagen als strakke code-behind of een simpele service volstaat. Gebruik `System.Text.Json` source generation voor configuratie en data.
-- **Afbakening:** Vraag alleen kort door als domeinlogica, externe API's of afwijkende licentie-/versie-eisen niet uit de prompt blijken. Val bij twijfel over een visueel detail terug op het Dial-patroon uit de Chassis-template.
+- **Afbakening:** Vraag alleen kort door als domeinlogica, externe API's of afwijkende licentie-/versie-eisen niet uit de prompt blijken. Val bij twijfel over een visueel detail terug op het standaardpatroon uit de Chassis-template.

@@ -6,7 +6,7 @@
     xmlns:models="using:__APP_NAME__.Models">
 
     <Grid RowDefinitions="Auto,*" Padding="36,24,36,24" MaxWidth="1120">
-        <!-- Header met wisselknop tussen Kennisbank en Changelog (Dial-patroon) -->
+        <!-- Header met wisselknop tussen Kennisbank en Changelog -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
             <StackPanel Grid.Column="0" Spacing="4">
                 <TextBlock

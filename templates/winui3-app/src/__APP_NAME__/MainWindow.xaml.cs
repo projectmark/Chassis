@@ -169,7 +169,7 @@ public sealed partial class MainWindow : Window
 
     private static string FormatBadgeVersion(string version)
     {
-        // Toon prerelease compact in de topbar, bijv. "v0.1.0 (beta)" net als Dial
+        // Toon prerelease compact in de topbar, bijv. "v0.1.0 (beta)"
         int dash = version.IndexOf('-');
         if (dash > 0 && dash < version.Length - 1)
         {

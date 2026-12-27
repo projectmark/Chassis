@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!--
-        Chassis Theme Tokens (Fluent Design 2 + Dial-patroon)
+        Chassis Theme Tokens (Fluent Design 2)
         Standaard volgt elke app de Windows 11 systeem-accentkleur.
         Optionele app-accent override: pas alleen de 2 onderstaande brushes aan als een app een eigen merkkleur heeft.
     -->

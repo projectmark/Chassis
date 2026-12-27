@@ -3,7 +3,7 @@ name: chassis-new-app
 description: >-
   Use this skill whenever the user wants to create, scaffold, or initialize a new
   Windows 11 desktop app using the Chassis blueprint (WinUI 3 on .NET 10 LTS,
-  Fluent Design 2 with Mica Alt, Dial-style shell, Kennisbank & Changelog, GPLv3,
+  Fluent Design 2 with Mica Alt, compact 2-row shell, Kennisbank & Changelog, GPLv3,
   and Git initialization).
 ---
 

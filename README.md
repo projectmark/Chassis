@@ -5,7 +5,7 @@
 ## Wat zit erin?
 
 - **Compileerbare WinUI 3 starter-template (`templates/winui3-app/`):**
-  - 2-laags compacte **Mica Alt** topbar (Dial-patroon) met app-icoon, versie-/statusbadge, optionele live status-strip, `?`-knop en hoofdnavigatie met `Instellingen` rechts.
+  - 2-laags compacte **Mica Alt** topbar met app-icoon, versie-/statusbadge, optionele live status-strip, `?`-knop en hoofdnavigatie met `Instellingen` rechts.
   - Geïntegreerd **Kennisbank & Changelog**-scherm met wisselknop, verticale release-tijdlijn (*Toegevoegd*, *Gewijzigd*, *Opgelost*), zoekveld, categoriefilter, master-detail kaart en kopieerbare referentie-/endpointvelden.
   - **Instellingen**-scherm met direct synchroon thema (*Systeem*, *Licht*, *Donker* — inclusief titelbalkknoppen, zonder flitsen), vensterpositie/-grootte onthouden, lokale `settings.json` en Over/Licentie-kaart.
   - **AV-veilige standaard:** Unpackaged `.exe` (`WindowsPackageType=None`), zonder single-file packers of obfuscatie, met volledige PE-metadata en `app.manifest`, en volledig voorbereid op latere **MSIX / Microsoft Store**-distributie.

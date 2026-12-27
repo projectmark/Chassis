@@ -15,7 +15,7 @@
             <KeyboardAccelerator Modifiers="Menu" Key="Number1" Invoked="OnHomeAcceleratorInvoked" />
         </Grid.KeyboardAccelerators>
 
-        <!-- Laag 1: Compacte custom TitleBar (Dial-patroon) -->
+        <!-- Laag 1: Compacte custom TitleBar -->
         <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto" Padding="14,0,0,0">
             <!-- App-icoon, naam, versie-/statusbadge en optionele live status-slot -->
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
