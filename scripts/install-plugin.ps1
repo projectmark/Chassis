@@ -32,16 +32,30 @@ $includeItems = @(
     'templates'
 )
 
-if (Test-Path $DestinationDir) {
-    Remove-Item -Path $DestinationDir -Recurse -Force
-}
 New-Item -ItemType Directory -Path $DestinationDir -Force | Out-Null
 
+# Synchroniseer in-place (zonder $DestinationDir zelf te verwijderen, zodat een actieve Antigravity file-watcher niet blokkeert)
 foreach ($item in $includeItems) {
     $src = Join-Path $sourceRoot $item
-    if (Test-Path $src) {
-        Copy-Item -Path $src -Destination (Join-Path $DestinationDir $item) -Recurse -Force
+    $dst = Join-Path $DestinationDir $item
+    if (-not (Test-Path $src)) {
+        continue
     }
+
+    if (Test-Path $src -PathType Container) {
+        New-Item -ItemType Directory -Path $dst -Force | Out-Null
+        $null = robocopy $src $dst /MIR /NFL /NDL /NJH /NJS /NP /R:2 /W:1
+        if ($LASTEXITCODE -ge 8) {
+            throw "Robocopy-fout ($LASTEXITCODE) bij synchroniseren van '$item'."
+        }
+    } else {
+        Copy-Item -Path $src -Destination $dst -Force
+    }
+}
+
+# Ruim eventuele top-level restbestanden op die niet meer in $includeItems staan
+Get-ChildItem -Path $DestinationDir -Force | Where-Object { $includeItems -notcontains $_.Name } | ForEach-Object {
+    Remove-Item -Path $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
 }
 
 Write-Host "Antigravity-plugin '$($manifest.displayName)' ($($manifest.version)) geïnstalleerd in:" -ForegroundColor Green
