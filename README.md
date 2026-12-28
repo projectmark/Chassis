@@ -10,7 +10,7 @@
 Native **WinUI 3** op **.NET 10 LTS** (Fluent 2 met Mica Alt) én herbruikbare bouwblokken voor elk web-, site- of scriptproject.
 
 <p>
-  <img src="https://img.shields.io/badge/versie-0.4.1-0078D4?style=flat-square" alt="Versie 0.4.1" />
+  <img src="https://img.shields.io/badge/versie-0.5.0-0078D4?style=flat-square" alt="Versie 0.5.0" />
   <img src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11" />
   <img src="https://img.shields.io/badge/WinUI_3-.NET_10_LTS-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="WinUI 3 .NET 10 LTS" />
   <img src="https://img.shields.io/badge/Recepten-Universeel-00B7C3?style=flat-square" alt="Universele recepten" />

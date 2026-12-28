@@ -21,7 +21,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\audit
   - Indien `Views/SettingsPage.xaml` bestaat: categorievolgorde *Weergave*, *Venster & Gedrag*, domeinopties, *Gegevens & Opslag*, *Over & Licentie*.
 
 ## 3. Conformatierapport & fix-plan (VERPLICHT vóór wijzigingen)
-- Toon compact per Fluent 2-pijler de bevindingen gegroepeerd als **Kritiek**, **Waarschuwing** en **Suggestie** met bestand, regel en concrete fix.
+- Geeft `audit-fluent2.ps1` 0 bevindingen en voldoen `MainWindow.xaml` en `Themes/ChassisTheme.xaml`? Rond direct af als *reeds conform* zonder wijzigingen of commit.
+- Anders: toon compact per Fluent 2-pijler de bevindingen gegroepeerd als **Kritiek**, **Waarschuwing** en **Suggestie** met bestand, regel en concrete fix.
 - **Wacht op expliciet akkoord vóór je bestanden wijzigt.**
 
 ## 4. Uitvoeren, hercontroleren & committen

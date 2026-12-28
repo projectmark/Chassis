@@ -49,6 +49,16 @@ if (-not (Test-Path $chassisPath)) {
         $rawRecipes = Get-JsonProp $chassis 'recipes' @()
         if ($null -ne $rawRecipes) {
             $recipes = @($rawRecipes | ForEach-Object { [string]$_ })
+            $seenRecipes = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)
+            $dupRecipes = New-Object System.Collections.Generic.List[string]
+            foreach ($rec in $recipes) {
+                if (-not [string]::IsNullOrWhiteSpace($rec) -and -not $seenRecipes.Add($rec)) {
+                    if ($dupRecipes -notcontains $rec) { $dupRecipes.Add($rec) }
+                }
+            }
+            if ($dupRecipes.Count -gt 0) {
+                Add-Error "Dubbele recepten in .chassis.json: $($dupRecipes -join ', ')"
+            }
         }
 
         $licenseId = [string](Get-JsonProp $chassis 'license' '')
@@ -110,6 +120,58 @@ if ($requireLicense) {
 $projectAgentsPath = Join-Path $root 'AGENTS.md'
 if (-not (Test-Path $projectAgentsPath)) {
     Add-Warn "Ontbrekend bestand: AGENTS.md in projectroot (aanbevolen voor token-efficiënte sessie-overdracht)."
+} else {
+    $agentsLines = Get-Content -Encoding UTF8 $projectAgentsPath
+    $inChassisRules = $false
+    $seenRuleTitles = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)
+    $dupRuleTitles = New-Object System.Collections.Generic.List[string]
+    foreach ($line in $agentsLines) {
+        if ($line -match '^\s*##\s+Actieve Chassis-regels\b') {
+            $inChassisRules = $true
+            continue
+        }
+        if ($inChassisRules -and $line -match '^\s*##\s+') {
+            break
+        }
+        if ($inChassisRules -and $line -match '^\s*-\s+\*\*([^*]+)\*\*') {
+            $ruleTitle = $Matches[1].Trim().TrimEnd(':')
+            if (-not $seenRuleTitles.Add($ruleTitle)) {
+                if ($dupRuleTitles -notcontains $ruleTitle) { $dupRuleTitles.Add($ruleTitle) }
+            }
+        }
+    }
+    if ($dupRuleTitles.Count -gt 0) {
+        Add-Warn "Dubbele regelkoppen onder '## Actieve Chassis-regels' in AGENTS.md: $($dupRuleTitles -join ', ')"
+    }
+}
+
+# Controleer kernartefacten voor geregistreerde recepten
+if ($recipes.Count -gt 0) {
+    $ignoredForRecipes = @('bin', 'obj', 'publish', '.git', '.vs', 'node_modules')
+    function Test-ArtifactExists([string]$fileName) {
+        $matches = @(Get-ChildItem -Path $root -Filter $fileName -File -Recurse -ErrorAction SilentlyContinue | Where-Object {
+            $rel = $_.FullName.Substring($root.Length).TrimStart('\', '/')
+            $skip = $false
+            foreach ($seg in ($rel -split '[\\/]')) {
+                if ($ignoredForRecipes -contains $seg.ToLowerInvariant()) { $skip = $true; break }
+            }
+            -not $skip
+        })
+        return ($matches.Count -gt 0)
+    }
+
+    if (($recipes -contains 'git-workflow') -and -not (Test-Path (Join-Path $root '.git'))) {
+        Add-Warn "Recept 'git-workflow' staat in .chassis.json, maar .git/ ontbreekt."
+    }
+    if (($recipes -contains 'tray-icon') -and -not (Test-ArtifactExists 'TrayIconService.cs')) {
+        Add-Warn "Recept 'tray-icon' staat in .chassis.json, maar TrayIconService.cs ontbreekt."
+    }
+    if (($recipes -contains 'startup-windows') -and -not (Test-ArtifactExists 'StartupService.cs')) {
+        Add-Warn "Recept 'startup-windows' staat in .chassis.json, maar StartupService.cs ontbreekt."
+    }
+    if (($recipes -contains 'msix-store-upgrade') -and -not (Test-ArtifactExists 'Package.appxmanifest')) {
+        Add-Warn "Recept 'msix-store-upgrade' staat in .chassis.json, maar Package.appxmanifest ontbreekt."
+    }
 }
 
 if ($projectType -eq 'winui3') {

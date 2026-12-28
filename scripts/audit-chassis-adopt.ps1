@@ -455,9 +455,24 @@ $publicProjects = @(
     }
 )
 
+$alreadyConform = (
+    $hasChassisJson -and
+    ($null -ne $primaryProject) -and
+    $primaryProject.useWinUI -and
+    $primaryProject.isNet10 -and
+    ($legacyRuleFiles.Count -eq 0) -and
+    $agentsMdIsChassis -and
+    ($buildIssues.Count -eq 0) -and
+    ($missingComponents.Count -eq 0) -and
+    $hasMicaBaseAlt -and
+    $hasCustomTitleBar -and
+    (-not $hasNavigationView)
+)
+
 $result = [pscustomobject]@{
-    projectDir = $root
-    git        = [pscustomobject]@{
+    projectDir     = $root
+    alreadyConform = $alreadyConform
+    git            = [pscustomobject]@{
         isGitRepo  = $isGitRepo
         branch     = $gitBranch
         dirtyCount = $gitDirtyCount
@@ -543,4 +558,9 @@ $domainText = if ($domainItems) { ($domainItems -join ', ') } else { 'geen' }
 Write-Host "[Shell] NavView=$hasNavigationView | MicaBaseAlt=$hasMicaBaseAlt | CustomTitleBar=$hasCustomTitleBar | componenten=$($presentComponents.Count)/$($requiredComponents.Count)" -ForegroundColor Yellow
 if ($missingComponents.Count -gt 0) { Write-Host "  Ontbrekend: $missingText" }
 if ($existingDomainPages.Count -gt 0) { Write-Host "  Domeinpagina's: $domainText" }
+if ($alreadyConform) {
+    Write-Host "[Status] ALREADY_CONFORM" -ForegroundColor Green
+} else {
+    Write-Host "[Status] NEEDS_ADOPTION" -ForegroundColor Yellow
+}
 exit 0

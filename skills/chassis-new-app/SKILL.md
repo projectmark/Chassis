@@ -7,6 +7,8 @@ description: Scaffold a new WinUI 3 (.NET 10) app or universal/web project with 
 
 `<plugin-root>` is twee mappen boven dit bestand.
 
+**Preflight:** bestaat `TargetDir` al en is die niet leeg (of bevat die al `.chassis.json`)? Overschrijf niets, stop direct en verwijs naar `/chassis-adopt` (WinUI 3) of `/chassis-recipes` (overig).
+
 ## 1. Kies projecttype (tenzij expliciet genoemd)
 Gebruik `ask_question`:
 - **(Recommended) Windows 11 WinUI 3-app (.NET 10 LTS)** — volledige Chassis-template.

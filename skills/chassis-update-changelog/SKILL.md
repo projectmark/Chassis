@@ -7,7 +7,8 @@ description: Update changelog.json or CHANGELOG.md in Dutch, following SemVer wi
 
 `<plugin-root>` is twee mappen boven dit bestand.
 
-## 1. Detecteer projecttype & analyseer wijzigingen
+## 1. Preflight, projecttype & wijzigingen
+- Draai `powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\check-chassis-state.ps1" -ProjectDir "<ProjectDir>"`. Meldt `[Deltas]` geen nieuwe commits en `dirty=nee` sinds de laatste changelog-update (en `verSync=ja`)? Meld dat de changelog al bij is en stop zonder wijzigingen of commit.
 - Lees `.chassis.json` (indien aanwezig), `AGENTS.md` en `git log` / `git diff` sinds de laatste release.
 - **WinUI 3:** `Directory.Build.props` + `Data/changelog.json`. **Universeel:** manifest (`package.json`, `pyproject.toml`, `Cargo.toml` of `VERSION`) + `CHANGELOG.md`.
 - Stel eindgebruikers-items op (`Toegevoegd`, `Gewijzigd`, `Opgelost`) — geen stacktraces, hashes, PR-nummers of code-identifiers. Pas BetterDutchie `dutch-style-guide` toe indien beschikbaar.

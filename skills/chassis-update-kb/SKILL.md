@@ -7,7 +7,8 @@ description: Analyze app features and update Data/faq.json with searchable Dutch
 
 `<plugin-root>` is twee mappen boven dit bestand.
 
-## 1. Analyseer functies (token-efficiënt)
+## 1. Preflight & functies analyseren (token-efficiënt)
+- Draai `powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\check-chassis-state.ps1" -ProjectDir "<ProjectDir>"`. Meldt `kb_ui` geen nieuwe/gewijzigde UI- of instellingenbestanden (`+0 UI-commits, dirty=nee`) en ontbreekt er niets in `Data/faq.json`? Wijzig `Data/faq.json` niet (geen cosmetische herschrijving) en stop.
 - Lees `AGENTS.md`, `.chassis.json` (`dataFiles.faq`) en huidige `Data/faq.json`.
 - Inspecteer gericht `MainWindow.xaml`, `Views/*.xaml(.cs)` en `Models/AppSettings.cs` (navigatie, hoofdacties, `KeyboardAccelerators`, instellingen, kopieerbare paden/commando's). Sla `bin/`, `obj/` en `publish/` over.
 - Noteer ontbrekende, verouderde en verwijderde functies.

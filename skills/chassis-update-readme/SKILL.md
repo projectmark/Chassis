@@ -7,7 +7,8 @@ description: Create or update README.md (and README.en.md) with dynamic badges a
 
 `<plugin-root>` is twee mappen boven dit bestand. Open `./references/readme-template.md` alleen bij een **nieuwe** `README.md` of `README.en.md` (niet bij kleine updates aan een bestaande README).
 
-## 1. Metadata & taalkeuze
+## 1. Preflight, metadata & taalkeuze
+- Draai `powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\check-chassis-state.ps1" -ProjectDir "<ProjectDir>"`. Is `README.md` al Chassis-conform (`disclaimer=ja`, `verMatch=ja`) en zijn er geen projectwijzigingen (`+0 commits`)? Stop zonder herschrijven. Alleen versie/licentie gewijzigd? Patch gericht zonder `./references/readme-template.md` te openen.
 - Lees `AGENTS.md`, bestaande `README.md`, `.chassis.json` (indien aanwezig), `git remote get-url origin` en passend manifest (`Directory.Build.props` + `Data/*.json`, `plugin.json`, of `package.json`/`pyproject.toml`/`Cargo.toml`/`VERSION` + `CHANGELOG.md`).
 - Staat `"readmeLanguages"` niet in `.chassis.json` en is geen taal genoemd? Vraag via `ask_question`: **(Recommended) Nederlands (`README.md`)**, **Engels (`README.md`)** of **Beide (`README.md` + `README.en.md`)**. Sla op in `.chassis.json` (`["nl"]`, `["en"]` of `["nl", "en"]`).
 - Verzin nooit URL's, versies of auteurs.
