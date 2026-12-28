@@ -4,7 +4,8 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$ProjectDir = (Get-Location).Path
+    [string]$ProjectDir = (Get-Location).Path,
+    [switch]$WithFluent
 )
 
 $ErrorActionPreference = 'Stop'
@@ -352,6 +353,7 @@ if ($projectType -eq 'winui3') {
         $pyprojectPath = Join-Path $root 'pyproject.toml'
         $cargoPath = Join-Path $root 'Cargo.toml'
         $versionFilePath = Join-Path $root 'VERSION'
+        $pluginJsonPath = Join-Path $root 'plugin.json'
 
         if ((Test-Path $pkgPath) -and $chassisVer) {
             try {
@@ -384,6 +386,16 @@ if ($projectType -eq 'winui3') {
             if ($fileVer -and $fileVer -ne $chassisVer) {
                 Add-Warn "VERSION ($fileVer) komt niet overeen met .chassis.json ($chassisVer)."
             }
+        } elseif ((Test-Path $pluginJsonPath) -and $chassisVer) {
+            try {
+                $pJson = Get-Content -Raw -Encoding UTF8 $pluginJsonPath | ConvertFrom-Json
+                $pVer = [string](Get-JsonProp $pJson 'version' '')
+                if ($pVer -and $pVer -ne $chassisVer) {
+                    Add-Warn "plugin.json versie ($pVer) komt niet overeen met .chassis.json ($chassisVer)."
+                }
+            } catch {
+                Add-Warn "Kon plugin.json niet lezen: $($_.Exception.Message)"
+            }
         }
     }
 }
@@ -395,6 +407,19 @@ if ($checkReadme -and (Test-Path $readmePath)) {
     $readmeText = Get-Content -Raw -Encoding UTF8 $readmePath
     if ($readmeText -notmatch '> \[!IMPORTANT\]') {
         Add-Warn "README.md mist het '> [!IMPORTANT]' AI-disclaimerblok volgens de Chassis-standaard."
+    }
+}
+
+# Optionele Fluent 2-controle bij WinUI 3
+if ($WithFluent -and $projectType -eq 'winui3') {
+    $fluentScript = Join-Path $PSScriptRoot 'audit-fluent2.ps1'
+    if (Test-Path $fluentScript) {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $fluentScript -ProjectDir $root
+        if ($LASTEXITCODE -ne 0) {
+            Add-Error "Fluent 2-audit is mislukt (exit code $LASTEXITCODE)."
+        }
+    } else {
+        Add-Warn "audit-fluent2.ps1 niet gevonden naast validate-chassis.ps1."
     }
 }
 

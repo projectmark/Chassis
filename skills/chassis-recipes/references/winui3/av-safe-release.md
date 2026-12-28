@@ -14,3 +14,4 @@ dotnet publish ".\src\<AppName>\<AppName>.csproj" -c Release -r win-x64 -p:Platf
 ## Bredere distributie
 1. **Authenticode:** teken `.exe`/installer via **Azure Trusted Signing** of EV/OV-certificaat met RFC 3161 timestamp (`signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256`).
 2. **Store:** schakel via [msix-store-upgrade.md](./msix-store-upgrade.md) over op Microsoft Store.
+3. **Registratie:** voeg `"av-safe-release"` toe aan `.chassis.json` `"recipes"` (indien nog niet aanwezig).

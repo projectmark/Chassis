@@ -1,23 +1,18 @@
-# __DISPLAY_NAME__ — Projectcontext (`v__APP_VERSION__`)
+# __DISPLAY_NAME__ (`v__APP_VERSION__`)
 
-> **Nieuwe sessie / andere computer (token-efficiëntie):**
-> Lees eerst dit bestand en draai hooguit `git log -n 5 --oneline` + `git status --short`. Open alleen bestanden die direct nodig zijn voor de taak; negeer `bin/`, `obj/` en `publish/`. De algemene bouw-, Fluent 2- en AV-regels komen uit de **Chassis**-plugin (zie `.chassis.json`).
+> Chassis-app (zie `.chassis.json`); volg de regels uit de Chassis-plugin.
 
-## Doel & Metadata
+## Metadata
 - **App:** __DISPLAY_NAME__ (`__APP_NAME__`) — __APP_DESCRIPTION__
-- **Versie:** `__APP_VERSION__` (synchroon in `Directory.Build.props`, `.chassis.json`, `Data/changelog.json` en dit bestand)
+- **Versie-sync:** `Directory.Build.props`, `.chassis.json`, `Data/changelog.json` en dit bestand.
 - **Auteur & Licentie:** __AUTHOR__ — GNU GPLv3 (`LICENSE`)
 
-## Projectkaart
-- `Directory.Build.props` — Centrale SemVer-versie en PE-metadata.
-- `src/__APP_NAME__/MainWindow.xaml(.cs)` — 2-laags compacte Mica Alt topbar (`F1` Kennisbank/Changelog, `Ctrl+,` Instellingen, `Alt+1` Overzicht).
-- `src/__APP_NAME__/Themes/ChassisTheme.xaml` — Fluent 2 tokens & enige plek voor een eventuele accent-override.
-- `src/__APP_NAME__/Views/` — `HomePage` (domeinscherm), `KnowledgeChangelogPage`, `SettingsPage`.
-- `src/__APP_NAME__/Services/` — `AppPaths` (Unpackaged + MSIX-ready), `SettingsService`, `ThemeService`, `WindowStateService`, `ContentService`.
-- `src/__APP_NAME__/Data/` — `changelog.json` (eindgebruikers-Nederlands) en `faq.json` (Kennisbank).
+## Paden
+- `src/__APP_NAME__/__APP_NAME__.csproj` — WinUI 3 (.NET 10 LTS, unpackaged)
+- `src/__APP_NAME__/Data/` — `changelog.json`, `faq.json`
 
 ## Domeinnotities
-- *(Noteer hier kort app-specifieke keuzes, services of API's zodra de domeinlogica groeit.)*
+- *(Noteer hier kort app-specifieke keuzes, services of API's.)*
 
-## Laatste status & recente wijzigingen
-- **__APP_VERSION__ (__RELEASE_DATE__):** Initiële opzet vanuit Chassis `__CHASSIS_VERSION__` (Mica Alt shell, Kennisbank & Changelog, Instellingen).
+## Recente wijzigingen
+- **__APP_VERSION__ (__RELEASE_DATE__):** Initiële opzet vanuit Chassis `__CHASSIS_VERSION__`.

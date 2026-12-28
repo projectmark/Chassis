@@ -11,7 +11,8 @@
   "recipes": [
     "semver",
     "git-workflow",
-    "set-license"
+    "set-license",
+    "av-safe-release"
   ],
   "dataFiles": {
     "changelog": "src/__APP_NAME__/Data/changelog.json",

@@ -48,20 +48,20 @@ if (Test-Path $skillsRoot) {
             throw "SKILL.md in '$($_.Name)' heeft een description van $($declaredDesc.Length) tekens (max 130)."
         }
         $skillBytes = (Get-Item -LiteralPath $skillFile).Length
-        if ($skillBytes -gt 3500) {
-            throw "SKILL.md in '$($_.Name)' is $skillBytes bytes (max 3500 bytes; gebruik references/ voor Progressive Disclosure)."
+        if ($skillBytes -gt 2800) {
+            throw "SKILL.md in '$($_.Name)' is $skillBytes bytes (max 2800 bytes; gebruik references/ voor Progressive Disclosure)."
         }
     }
 }
 
-# Self-audit 1: rules/AGENTS.md onder tokenbudget (<= 2.200 bytes)
+# Self-audit 1: rules/AGENTS.md onder tokenbudget (<= 1.650 bytes)
 $rulesPath = Join-Path $sourceRoot 'rules\AGENTS.md'
 if (-not (Test-Path $rulesPath)) {
     throw "Ontbrekend bestand: rules\AGENTS.md"
 }
 $rulesBytes = (Get-Item -LiteralPath $rulesPath).Length
-if ($rulesBytes -gt 2200) {
-    throw "rules\AGENTS.md is $rulesBytes bytes (max 2200 bytes voor laag tokenverbruik)."
+if ($rulesBytes -gt 1650) {
+    throw "rules\AGENTS.md is $rulesBytes bytes (max 1650 bytes voor laag tokenverbruik)."
 }
 
 # Self-audit 2: alle recepten onder references/ staan in de index van chassis-recipes/SKILL.md
@@ -81,13 +81,27 @@ if (Test-Path $recipesSkillPath) {
     }
 }
 
-# Self-audit 3: versiesynchronisatie in README.md en AGENTS.md
+# Self-audit 3: versiesynchronisatie in README.md, README.en.md, .chassis.json en AGENTS.md
 $pluginVer = [string]$manifest.version
 $readmePath = Join-Path $sourceRoot 'README.md'
 if (Test-Path $readmePath) {
     $readmeText = Get-Content -Raw -Encoding UTF8 $readmePath
     if ($readmeText -notmatch [regex]::Escape("versie-$pluginVer")) {
         throw "README.md versiebadge bevat 'versie-$pluginVer' niet (plugin.json heeft '$pluginVer')."
+    }
+}
+$readmeEnPath = Join-Path $sourceRoot 'README.en.md'
+if (Test-Path $readmeEnPath) {
+    $readmeEnText = Get-Content -Raw -Encoding UTF8 $readmeEnPath
+    if ($readmeEnText -notmatch [regex]::Escape("version-$pluginVer")) {
+        throw "README.en.md versiebadge bevat 'version-$pluginVer' niet (plugin.json heeft '$pluginVer')."
+    }
+}
+$rootChassisPath = Join-Path $sourceRoot '.chassis.json'
+if (Test-Path $rootChassisPath) {
+    $rootChassis = Get-Content -Raw -Encoding UTF8 $rootChassisPath | ConvertFrom-Json
+    if ([string]$rootChassis.version -ne $pluginVer) {
+        throw ".chassis.json version ('$($rootChassis.version)') komt niet overeen met plugin.json ('$pluginVer')."
     }
 }
 $agentsPath = Join-Path $sourceRoot 'AGENTS.md'
@@ -105,6 +119,15 @@ if ((Test-Path $fluentAuditScript) -and (Test-Path $templateDir)) {
     & powershell -NoProfile -ExecutionPolicy Bypass -File $fluentAuditScript -ProjectDir $templateDir -Strict
     if ($LASTEXITCODE -ne 0) {
         throw "Fluent 2 self-audit op templates\winui3-app is mislukt (exit code $LASTEXITCODE)."
+    }
+}
+
+# Self-audit 5: Chassis-validatie op de plugin-repo zelf
+$validateScript = Join-Path $sourceRoot 'scripts\validate-chassis.ps1'
+if (Test-Path $validateScript) {
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $validateScript -ProjectDir $sourceRoot
+    if ($LASTEXITCODE -ne 0) {
+        throw "Chassis-validatie op plugin-repo is mislukt (exit code $LASTEXITCODE)."
     }
 }
 

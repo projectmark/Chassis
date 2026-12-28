@@ -5,6 +5,7 @@
 [CmdletBinding()]
 param(
     [string]$ProjectDir = (Get-Location).Path,
+    [int]$MaxFindings = 40,
     [switch]$AsJson,
     [switch]$Strict
 )
@@ -683,8 +684,18 @@ if ($AsJson) {
         Write-Host "[OK] Geen afwijkingen gevonden — volledig conform Fluent 2." -ForegroundColor Green
     } else {
         $severityOrder = @('Critical', 'Warning', 'Suggestion')
+        $ordered = New-Object System.Collections.Generic.List[object]
         foreach ($sev in $severityOrder) {
-            $group = @($findings | Where-Object { $_.severity -eq $sev })
+            foreach ($f in @($findings | Where-Object { $_.severity -eq $sev })) {
+                $ordered.Add($f)
+            }
+        }
+        $limit = if ($MaxFindings -gt 0 -and $ordered.Count -gt $MaxFindings) { $MaxFindings } else { $ordered.Count }
+        $shown = @($ordered | Select-Object -First $limit)
+        $hiddenCount = $ordered.Count - $limit
+
+        foreach ($sev in $severityOrder) {
+            $group = @($shown | Where-Object { $_.severity -eq $sev })
             if ($group.Count -eq 0) { continue }
             $color = switch ($sev) {
                 'Critical'   { 'Red' }
@@ -701,6 +712,9 @@ if ($AsJson) {
                 $loc = if ($null -ne $f.line) { "$($f.file):$($f.line)" } else { $f.file }
                 Write-Host "  - [$($f.pillar)] $loc — $($f.message)"
             }
+        }
+        if ($hiddenCount -gt 0) {
+            Write-Host "`n... en $hiddenCount extra bevinding(en) verborgen (gebruik -MaxFindings 0 voor alles)." -ForegroundColor Gray
         }
         Write-Host ""
         $summaryLine = "Samenvatting: $criticalCount kritiek, $warningCount waarschuwing(en), $suggestionCount suggestie(s)."

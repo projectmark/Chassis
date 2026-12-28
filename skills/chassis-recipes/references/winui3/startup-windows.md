@@ -9,3 +9,4 @@ Eén `Services/StartupService.cs` die automatisch kiest op basis van `AppPaths.I
   if (enable) await task.RequestEnableAsync(); else task.Disable();
   ```
   Respecteer `StartupTaskState.DisabledByUser` met een korte melding in `SettingsPage.xaml` (*Windows Instellingen → Apps → Opstarten*).
+- **Registratie:** voeg `"startup-windows"` toe aan `.chassis.json` `"recipes"` (indien nog niet aanwezig).

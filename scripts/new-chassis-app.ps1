@@ -15,7 +15,7 @@ param(
 
     [string]$Description = 'Native Windows 11 desktopapp gebouwd met Chassis.',
 
-    [string]$Author = 'Mark Tapking',
+    [string]$Author = '',
 
     [ValidatePattern('^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$')]
     [string]$Version = '0.1.0',
@@ -27,6 +27,42 @@ $ErrorActionPreference = 'Stop'
 
 if ([string]::IsNullOrWhiteSpace($DisplayName)) {
     $DisplayName = $AppName
+}
+
+if ([string]::IsNullOrWhiteSpace($Author)) {
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $gitUser = & git config user.name 2>$null
+        if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace("$gitUser")) {
+            $Author = "$gitUser".Trim()
+        }
+    } catch { } finally {
+        $ErrorActionPreference = $prevEap
+    }
+    if ([string]::IsNullOrWhiteSpace($Author)) {
+        $Author = 'Mark Tapking'
+    }
+}
+
+function Format-TokenValue([string]$value, [string]$ext, [string]$key) {
+    if ($key -notin @('__DISPLAY_NAME__', '__APP_DESCRIPTION__', '__AUTHOR__')) {
+        return $value
+    }
+    switch ($ext) {
+        { $_ -in @('.xaml', '.props', '.csproj', '.manifest', '.xml') } {
+            return [System.Security.SecurityElement]::Escape($value)
+        }
+        '.json' {
+            return ($value -replace '\\', '\\' -replace '"', '\"' -replace "`r", '\r' -replace "`n", '\n' -replace "`t", '\t')
+        }
+        '.cs' {
+            return ($value -replace '\\', '\\' -replace '"', '\"' -replace "`r", '\r' -replace "`n", '\n' -replace "`t", '\t')
+        }
+        default {
+            return $value
+        }
+    }
 }
 
 $pluginRoot = Split-Path -Parent $PSScriptRoot
@@ -102,7 +138,8 @@ foreach ($item in $items) {
     if ($isText) {
         $content = [System.IO.File]::ReadAllText($item.FullName, [System.Text.Encoding]::UTF8)
         foreach ($key in $tokens.Keys) {
-            $content = $content.Replace($key, $tokens[$key])
+            $replacement = Format-TokenValue -value $tokens[$key] -ext $ext -key $key
+            $content = $content.Replace($key, $replacement)
         }
         $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
         [System.IO.File]::WriteAllText($destPath, $content, $utf8NoBom)

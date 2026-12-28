@@ -47,7 +47,6 @@
                             VerticalAlignment="Center" />
                         <TextBlock
                             x:Name="VersionBadgeText"
-                            Text="v__APP_VERSION__"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             FontWeight="Medium"
                             VerticalAlignment="Center" />

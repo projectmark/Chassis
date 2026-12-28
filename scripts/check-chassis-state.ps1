@@ -5,6 +5,7 @@
 [CmdletBinding()]
 param(
     [string]$ProjectDir = (Get-Location).Path,
+    [switch]$IncludeChanges,
     [switch]$AsJson
 )
 
@@ -24,7 +25,7 @@ if (-not (Test-Path -LiteralPath $ProjectDir -PathType Container)) {
 }
 
 $root = [System.IO.Path]::GetFullPath($ProjectDir)
-$ignoredDirs = @('bin', 'obj', 'publish', '.git', '.vs', 'node_modules')
+$ignoredDirs = @('bin', 'obj', 'publish', '.git', '.vs', 'node_modules', '.next', '.nuxt', 'dist', 'build', 'coverage', '.venv', 'venv', 'target', 'out')
 
 function Get-JsonProp($obj, [string]$name, $default = $null) {
     if ($null -eq $obj) { return $default }
@@ -53,12 +54,17 @@ function Find-FilesSafe([string]$baseRoot, [string[]]$patterns, [int]$maxDepth =
         $currentDir = $item.Path
         $depth = $item.Depth
 
-        foreach ($pat in $patterns) {
-            try {
-                $files = Get-ChildItem -LiteralPath $currentDir -Filter $pat -File -Force -ErrorAction SilentlyContinue
-                foreach ($f in $files) { $results.Add($f) }
-            } catch { }
-        }
+        try {
+            $files = Get-ChildItem -LiteralPath $currentDir -File -Force -ErrorAction SilentlyContinue
+            foreach ($f in $files) {
+                foreach ($pat in $patterns) {
+                    if ($f.Name -like $pat) {
+                        $results.Add($f)
+                        break
+                    }
+                }
+            }
+        } catch { }
 
         if ($maxDepth -ge 0 -and $depth -ge $maxDepth) { continue }
 
@@ -92,6 +98,16 @@ function Invoke-GitSafe([string[]]$gitArgs) {
     }
 }
 
+# 0. Eigen Chassis-pluginversie
+$pluginVer = ''
+$pluginManifestPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'plugin.json'
+if (Test-Path -LiteralPath $pluginManifestPath -PathType Leaf) {
+    try {
+        $pmObj = Get-Content -Raw -Encoding UTF8 -LiteralPath $pluginManifestPath | ConvertFrom-Json
+        $pluginVer = ([string](Get-JsonProp $pmObj 'version' '')).Trim()
+    } catch { }
+}
+
 # 1. Project, .chassis.json & nonEmpty
 $nonEmpty = (@(Get-ChildItem -LiteralPath $root -Force -ErrorAction SilentlyContinue).Count -gt 0)
 $chassisPath = Join-Path $root '.chassis.json'
@@ -100,6 +116,8 @@ $chassis = $null
 $chassisVersion = ''
 $licenseId = ''
 $rawType = ''
+$readmeLanguages = @()
+$readmeLangsLabel = 'onbekend'
 $recipes = New-Object System.Collections.Generic.List[string]
 $duplicateRecipes = New-Object System.Collections.Generic.List[string]
 $dataFiles = $null
@@ -111,6 +129,13 @@ if ($hasChassisJson) {
         $licenseId = ([string](Get-JsonProp $chassis 'license' '')).Trim()
         $rawType = ([string](Get-JsonProp $chassis 'projectType' '')).Trim()
         $dataFiles = Get-JsonProp $chassis 'dataFiles' $null
+        $rawLangs = Get-JsonProp $chassis 'readmeLanguages' $null
+        if ($null -ne $rawLangs) {
+            $readmeLanguages = @($rawLangs | ForEach-Object { ([string]$_).Trim().ToLowerInvariant() } | Where-Object { $_ })
+            if ($readmeLanguages.Count -gt 0) {
+                $readmeLangsLabel = $readmeLanguages -join ','
+            }
+        }
 
         $seenRec = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)
         $rawRec = Get-JsonProp $chassis 'recipes' @()
@@ -209,13 +234,16 @@ if (-not $isGitRepo) {
 }
 
 $gitClean = $true
+$remoteUrl = 'geen'
 $dirtyFiles = New-Object System.Collections.Generic.List[string]
+$dirtyStatusLines = New-Object System.Collections.Generic.List[string]
 if ($isGitRepo) {
     $st = Invoke-GitSafe @('status', '--porcelain')
     if ($st.ExitCode -eq 0) {
         foreach ($line in $st.Output) {
             if ([string]::IsNullOrWhiteSpace($line)) { continue }
             $gitClean = $false
+            $dirtyStatusLines.Add($line)
             if ($line.Length -gt 3) {
                 $rawPath = $line.Substring(3).Trim()
                 if ($rawPath -match ' -> (.+)$') { $rawPath = $Matches[1].Trim() }
@@ -223,6 +251,18 @@ if ($isGitRepo) {
                 $dirtyFiles.Add($rawPath)
             }
         }
+    }
+    $rmOut = Invoke-GitSafe @('remote', 'get-url', 'origin')
+    if ($rmOut.ExitCode -eq 0 -and $rmOut.Output.Count -gt 0 -and -not [string]::IsNullOrWhiteSpace("$($rmOut.Output[0])")) {
+        $u = "$($rmOut.Output[0])".Trim()
+        if ($u -match '^git@github\.com:(.+?)(?:\.git)?$') {
+            $u = "https://github.com/$($Matches[1])"
+        } elseif ($u -match '^ssh://git@github\.com/(.+?)(?:\.git)?$') {
+            $u = "https://github.com/$($Matches[1])"
+        } elseif ($u -match '\.git$') {
+            $u = $u.Substring(0, $u.Length - 4)
+        }
+        $remoteUrl = $u
     }
 }
 
@@ -314,6 +354,8 @@ if ($null -ne $changelogPath) {
 
 $faqPath = $null
 $faqRel = ''
+$faqCount = 0
+$domainViewCount = 0
 if ($projectType -eq 'winui3') {
     $faqPropRel = ([string](Get-JsonProp $dataFiles 'faq' '')).Trim()
     if ($faqPropRel) {
@@ -324,7 +366,22 @@ if ($projectType -eq 'winui3') {
         $foundFaq = @(Find-FilesSafe -baseRoot $root -patterns @('faq.json'))
         if ($foundFaq.Count -gt 0) { $faqPath = $foundFaq[0].FullName }
     }
-    if ($null -ne $faqPath) { $faqRel = Get-RelUnixPath $faqPath $root }
+    if ($null -ne $faqPath) {
+        $faqRel = Get-RelUnixPath $faqPath $root
+        try {
+            $faqObj = Get-Content -Raw -Encoding UTF8 -LiteralPath $faqPath | ConvertFrom-Json
+            $arts = Get-JsonProp $faqObj 'articles' $null
+            if ($null -ne $arts) { $faqCount = @($arts).Count }
+        } catch { }
+    }
+    if ($null -ne $primaryDir) {
+        $viewsDir = Join-Path $primaryDir 'Views'
+        if (Test-Path -LiteralPath $viewsDir -PathType Container) {
+            $domainViewCount = @(Get-ChildItem -LiteralPath $viewsDir -Filter '*.xaml' -File -ErrorAction SilentlyContinue | Where-Object {
+                $_.Name -notin @('KnowledgeChangelogPage.xaml', 'SettingsPage.xaml')
+            }).Count
+        }
+    }
 }
 
 $readmePath = Join-Path $root 'README.md'
@@ -335,7 +392,22 @@ if ($hasReadme) {
     $readmeText = Get-Content -Raw -Encoding UTF8 -LiteralPath $readmePath
     $readmeHasDisclaimer = ($readmeText -match '> \[!IMPORTANT\]')
     if ($activeVersion) {
-        $readmeVerMatch = if ($readmeText -match [regex]::Escape($activeVersion)) { 'ja' } else { 'nee' }
+        $badgePat = "(?i)(versie|version)-$([regex]::Escape($activeVersion))-"
+        $readmeVerMatch = if ($readmeText -match $badgePat) { 'ja' } else { 'nee' }
+    }
+}
+
+$readmeEnPath = Join-Path $root 'README.en.md'
+$hasReadmeEn = (Test-Path -LiteralPath $readmeEnPath -PathType Leaf)
+$trackReadmeEn = ($hasReadmeEn -or ($readmeLanguages -contains 'en'))
+$readmeEnHasDisclaimer = $false
+$readmeEnVerMatch = 'n.v.t.'
+if ($hasReadmeEn) {
+    $readmeEnText = Get-Content -Raw -Encoding UTF8 -LiteralPath $readmeEnPath
+    $readmeEnHasDisclaimer = ($readmeEnText -match '> \[!IMPORTANT\]')
+    if ($activeVersion) {
+        $badgePatEn = "(?i)(versie|version)-$([regex]::Escape($activeVersion))-"
+        $readmeEnVerMatch = if ($readmeEnText -match $badgePatEn) { 'ja' } else { 'nee' }
     }
 }
 
@@ -355,21 +427,37 @@ if ($knownVers.Count -ge 2) {
 # 6. Git delta's
 $changelogCommits = $null
 $changelogDirtyOther = $false
+$lastClHash = ''
 $kbUiCommits = $null
 $kbUiDirty = $false
 $readmeCommits = $null
+$changeLogLines = New-Object System.Collections.Generic.List[string]
 
 if ($isGitRepo) {
     if ($changelogRel) {
         $lastCl = Invoke-GitSafe @('log', '-n', '1', '--format=%H', '--', $changelogRel)
         if ($lastCl.ExitCode -eq 0 -and $lastCl.Output.Count -gt 0 -and -not [string]::IsNullOrWhiteSpace("$($lastCl.Output[0])")) {
-            $hash = "$($lastCl.Output[0])".Trim()
-            $cnt = Invoke-GitSafe @('rev-list', '--count', "$hash..HEAD")
+            $lastClHash = "$($lastCl.Output[0])".Trim()
+            $cnt = Invoke-GitSafe @('rev-list', '--count', "$lastClHash..HEAD")
             if ($cnt.ExitCode -eq 0 -and $cnt.Output.Count -gt 0) {
                 $changelogCommits = [int]("$($cnt.Output[0])".Trim())
             }
         }
         $changelogDirtyOther = (@($dirtyFiles | Where-Object { $_ -ne $changelogRel }).Count -gt 0)
+    }
+
+    if ($IncludeChanges) {
+        $logArgs = if ($lastClHash) {
+            @('log', "$lastClHash..HEAD", '--oneline', '-n', '20')
+        } else {
+            @('log', '--oneline', '-n', '10')
+        }
+        $logOut = Invoke-GitSafe $logArgs
+        if ($logOut.ExitCode -eq 0) {
+            foreach ($ll in $logOut.Output) {
+                if (-not [string]::IsNullOrWhiteSpace($ll)) { $changeLogLines.Add("$ll".Trim()) }
+            }
+        }
     }
 
     if ($projectType -eq 'winui3' -and $faqRel -and $null -ne $primaryDir) {
@@ -534,14 +622,17 @@ $partialList = @($recipeStates | Where-Object { $_.status -eq 'PARTIAL' })
 $noneList = @($recipeStates | Where-Object { $_.status -eq 'NONE' })
 
 if ($AsJson) {
-    [pscustomobject]@{
+    $jsonObj = [ordered]@{
         projectDir      = $root
         exists          = $true
         nonEmpty        = $nonEmpty
         hasChassisJson  = $hasChassisJson
         projectType     = $projectType
+        pluginVer       = $pluginVer
         version         = $activeVersion
         license         = $licenseId
+        remote          = $remoteUrl
+        readmeLangs     = $readmeLanguages
         git             = [pscustomobject]@{
             isGitRepo = $isGitRepo
             isClean   = $gitClean
@@ -552,38 +643,60 @@ if ($AsJson) {
             changelogDirtyOther = $changelogDirtyOther
             verSync             = $verSync
             faqFile             = $faqRel
+            faqCount            = $faqCount
+            domainViewCount     = $domainViewCount
             kbUiCommits         = $kbUiCommits
             kbUiDirty           = $kbUiDirty
             hasReadme           = $hasReadme
             readmeDisclaimer    = $readmeHasDisclaimer
             readmeVerMatch      = $readmeVerMatch
             readmeCommits       = $readmeCommits
+            hasReadmeEn         = $hasReadmeEn
+            readmeEnDisclaimer  = $readmeEnHasDisclaimer
+            readmeEnVerMatch    = $readmeEnVerMatch
         }
         recipes         = $recipeStates.ToArray()
         duplicates      = [pscustomobject]@{
             recipes    = $duplicateRecipes.ToArray()
             agentRules = $duplicateAgentRules.ToArray()
         }
-    } | ConvertTo-Json -Depth 6
+    }
+    if ($IncludeChanges) {
+        $jsonObj['changes'] = [pscustomobject]@{
+            commits = $changeLogLines.ToArray()
+            dirty   = @($dirtyStatusLines | Select-Object -First 15)
+        }
+    }
+    [pscustomobject]$jsonObj | ConvertTo-Json -Depth 6
     exit 0
 }
 
-# Compacte tekstoutput (~6-10 regels)
+# Compacte tekstoutput (~7-10 regels)
 $cjStr = if ($hasChassisJson) { 'ja' } else { 'nee' }
 $neStr = if ($nonEmpty) { 'ja' } else { 'nee' }
 $verStr = if ($activeVersion) { $activeVersion } else { '?' }
 $licStr = if ($licenseId) { $licenseId } else { 'geen' }
 $gitStr = if ($isGitRepo) { "ja (clean=$(if ($gitClean) { 'ja' } else { 'nee' }))" } else { 'nee' }
+$pvStr = if ($pluginVer) { $pluginVer } else { '?' }
 Write-Host "[Project] type=$projectType | chassisJson=$cjStr | nonEmpty=$neStr | ver=$verStr | license=$licStr | git=$gitStr"
+Write-Host "[Meta] pluginVer=$pvStr | remote=$remoteUrl | readmeLangs=$readmeLangsLabel"
 
 $clDelta = if (-not $changelogPath) { 'ontbreekt' } elseif (-not $isGitRepo) { "$changelogRel (git=nee)" } elseif ($null -ne $changelogCommits) { "$changelogRel (+$changelogCommits commits, dirty=$(if ($changelogDirtyOther) { 'ja' } else { 'nee' }))" } else { "$changelogRel (geen commit)" }
-$kbDelta = if ($projectType -ne 'winui3') { 'n.v.t.' } elseif (-not $faqPath) { 'ontbreekt' } elseif (-not $isGitRepo) { "$faqRel (git=nee)" } elseif ($null -ne $kbUiCommits) { "$faqRel (+$kbUiCommits UI-commits, dirty=$(if ($kbUiDirty) { 'ja' } else { 'nee' }))" } else { "$faqRel (geen commit)" }
+$kbDelta = if ($projectType -ne 'winui3') { 'n.v.t.' } elseif (-not $faqPath) { 'ontbreekt' } elseif (-not $isGitRepo) { "$faqRel ($faqCount art, $domainViewCount view, git=nee)" } elseif ($null -ne $kbUiCommits) { "$faqRel ($faqCount art, $domainViewCount view, +$kbUiCommits UI-commits, dirty=$(if ($kbUiDirty) { 'ja' } else { 'nee' }))" } else { "$faqRel ($faqCount art, $domainViewCount view, geen commit)" }
 $rmDelta = if (-not $hasReadme) { 'ontbreekt' } else {
     $dStr = if ($readmeHasDisclaimer) { 'ja' } else { 'nee' }
     $cStr = if ($isGitRepo -and $null -ne $readmeCommits) { ", +$readmeCommits commits" } else { '' }
     "disclaimer=$dStr, verMatch=$readmeVerMatch$cStr"
 }
-Write-Host "[Deltas] changelog=$clDelta | verSync=$verSync | kb_ui=$kbDelta | readme=$rmDelta"
+$rmEnPart = ''
+if ($trackReadmeEn) {
+    $rmEnDelta = if (-not $hasReadmeEn) { 'ontbreekt' } else {
+        $deStr = if ($readmeEnHasDisclaimer) { 'ja' } else { 'nee' }
+        "disclaimer=$deStr, verMatch=$readmeEnVerMatch"
+    }
+    $rmEnPart = " | readmeEn=$rmEnDelta"
+}
+Write-Host "[Deltas] changelog=$clDelta | verSync=$verSync | kb_ui=$kbDelta | readme=$rmDelta$rmEnPart"
 
 if ($activeList.Count -gt 0) {
     Write-Host "[Recipes ACTIVE] $(($activeList | ForEach-Object { $_.label }) -join ', ')"
@@ -600,5 +713,16 @@ if ($duplicateRecipes.Count -gt 0 -or $duplicateAgentRules.Count -gt 0) {
     if ($duplicateRecipes.Count -gt 0) { $dupParts.Add("recipes=$($duplicateRecipes -join ', ')") }
     if ($duplicateAgentRules.Count -gt 0) { $dupParts.Add("AGENTS=$($duplicateAgentRules -join ', ')") }
     Write-Host "[Duplicates] $($dupParts -join ' | ')"
+}
+if ($IncludeChanges -and $isGitRepo) {
+    $hasAnyChange = ($changeLogLines.Count -gt 0 -or $dirtyStatusLines.Count -gt 0)
+    if ($hasAnyChange) {
+        Write-Host "[Changes]"
+        foreach ($cl in $changeLogLines) { Write-Host "  $cl" }
+        foreach ($dl in ($dirtyStatusLines | Select-Object -First 15)) { Write-Host "  dirty: $dl" }
+        if ($dirtyStatusLines.Count -gt 15) {
+            Write-Host "  dirty: ... en $($dirtyStatusLines.Count - 15) extra bestand(en)"
+        }
+    }
 }
 exit 0

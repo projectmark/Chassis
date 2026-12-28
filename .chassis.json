@@ -1,7 +1,16 @@
 {
+  "schema": "chassis/v1",
   "projectType": "generic",
+  "displayName": "Chassis",
+  "version": "0.6.0",
+  "license": "GPL-3.0-or-later",
   "readmeLanguages": [
     "nl",
     "en"
+  ],
+  "recipes": [
+    "git-workflow",
+    "set-license",
+    "readme-structure"
   ]
 }

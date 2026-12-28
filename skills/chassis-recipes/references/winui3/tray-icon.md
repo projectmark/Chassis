@@ -13,3 +13,4 @@ Native Win32 `Shell_NotifyIconW` (0 extra NuGet-packages; gebruik `H.NotifyIcon.
 ## Instellingen
 - Voeg `public bool MinimizeToTray { get; set; } = false;` toe aan `Models/AppSettings.cs` en een `ToggleSwitch` in `Views/SettingsPage.xaml`.
 - Vang `AppWindow.Closing` af: bij `MinimizeToTray` (en niet expliciet *Afsluiten*) zet `args.Cancel = true` en `AppWindow.Hide()`.
+- **Registratie:** voeg `"tray-icon"` toe aan `.chassis.json` `"recipes"` (indien nog niet aanwezig).

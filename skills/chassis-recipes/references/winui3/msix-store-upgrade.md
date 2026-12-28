@@ -13,3 +13,4 @@ Chassis is voorbereid op Store-distributie (`AppPaths` detecteert package identi
    </PropertyGroup>
    ```
 3. **Verifieer:** draai **Windows App Certification Kit (WACK)** vóór upload naar Partner Center en controleer dat `AppPaths.IsPackaged` `true` geeft (*Distributie: MSIX (Packaged)* in `SettingsPage`).
+4. **Registratie:** voeg `"msix-store-upgrade"` toe aan `.chassis.json` `"recipes"` (indien nog niet aanwezig).

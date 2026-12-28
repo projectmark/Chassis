@@ -45,6 +45,7 @@ public partial class App : Application
             return clean.StartsWith('v') ? clean : $"v{clean}";
         }
 
-        return "v__APP_VERSION__";
+        var asmVer = typeof(App).Assembly.GetName().Version;
+        return asmVer is not null ? $"v{asmVer.Major}.{asmVer.Minor}.{asmVer.Build}" : "v0.0.0";
     }
 }

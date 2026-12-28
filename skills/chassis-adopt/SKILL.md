@@ -3,45 +3,41 @@ name: chassis-adopt
 description: Audit and conform an existing WinUI 3 (.NET 10) app to Chassis, preserving domain logic.
 ---
 
-# Chassis — Bestaande WinUI 3-app conformeren (`/chassis-adopt`)
+# Chassis — Adoptie (`/chassis-adopt`)
 
-`<plugin-root>` is twee mappen boven dit bestand.
+`<plugin-root>` = twee mappen omhoog.
 
 ## 1. Audit
-- Draai:
-  ```powershell
-  powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\audit-chassis-adopt.ps1" -ProjectDir "<ProjectDir>"
-  ```
-- Meldt de scan `[Status] ALREADY_CONFORM`? Stop direct zonder wijzigingen (verwijs evt. naar `/chassis-check-fluent` of `/chassis-recipes`).
-- `.NET 8/9`: neem upgrade naar `net10.0-windows10.0.19041.0` op in het plan. Geen WinUI 3: stop en verwijs naar `/chassis-recipes` of `/chassis-new-app`.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\audit-chassis-adopt.ps1" -ProjectDir "<ProjectDir>"
+```
+- `ALREADY_CONFORM`? Stop zonder wijzigingen (verwijs evt. naar `/chassis-check-fluent` of `/chassis-recipes`).
+- Geen WinUI 3? Stop en verwijs naar `/chassis-recipes` of `/chassis-new-app`. `.NET 8/9`: plan upgrade naar `net10.0-windows10.0.19041.0`.
 - Lees kort `MainWindow.xaml(.cs)`, `App.xaml(.cs)` en namen van domeinpagina's.
 
-## 2. Adoptieplan & akkoord (VERPLICHT vóór wijzigingen)
-Toon compact 3 blokken:
-1. **Verwijderen:** oude AI-regels (`.cursorrules`, `CLAUDE.md`, `copilot-instructions.md`, `.agent/`, `.antigravity/`, oude `AGENTS.md`) en losse `About`/`Help`/`Changelog`/`WhatsNew`-views of oude sidebar-/thema-code.
-2. **Vervangen/Toevoegen:** `.chassis.json` (echte `dataFiles`-paden), `Directory.Build.props`, `app.manifest`, AV-veilige `.csproj`, Chassis-shell/services uit template, `Data/changelog.json`, `Data/faq.json`, compact `AGENTS.md`.
-3. **Behouden:** huidige mapstructuur (geen verhuizing naar `src/<AppName>/`), domeinlogica, versie en changelog-historie.
+## 2. Plan & akkoord (VERPLICHT vóór wijzigingen)
+Toon 3 blokken:
+1. **Verwijderen:** oude AI-regels (`.cursorrules`, `CLAUDE.md`, `copilot-instructions.md`, `.agent/`, `.antigravity/`, oude `AGENTS.md`) en losse `About`/`Help`/`Changelog`/`WhatsNew`-views of sidebar-/thema-code.
+2. **Vervangen/Toevoegen:** `.chassis.json` (echte `dataFiles` + `"av-safe-release"`), `Directory.Build.props`, `app.manifest`, AV-veilige `.csproj`, shell via `sync-chassis-shell.ps1`, `Data/*.json`, compact `AGENTS.md`.
+3. **Behouden:** mapstructuur, domeinlogica, versie en changelog-historie.
 
-- **Git:** stel branch `chore/chassis-adopt` voor; waarschuw bij open wijzigingen.
-- **Doorvragen alleen bij:** afwijkende licentie (behouden vs. GPLv3) en verouderde `README.md`.
-- **Wacht op expliciet akkoord.**
+Bundel alle keuzes in **één `ask_question`-kaart** (alleen relevante vragen):
+- **Uitvoering:** *(Recommended) Nieuwe branch `chore/chassis-adopt`* / *Huidige branch* / *Annuleren*.
+- *(Bij afwijkende licentie)*: *Huidige (`<ID>`) behouden* / *Naar GNU GPLv3*.
+- *(Bij ontbrekende/verouderde README)*: *README bijwerken* / *Ongemoeid laten*.
 
-## 3. Opschonen & configureren
-1. Maak indien afgesproken `git checkout -b chore/chassis-adopt`.
-2. Verwijder oude AI-regels en schrijf compact `AGENTS.md` (model: `templates\winui3-app\AGENTS.md`).
-3. Zorg voor `Directory.Build.props` (SemVer + PE-metadata), `app.manifest` (`asInvoker`, `PerMonitorV2`) en AV-veilige `.csproj` (`Content Include` voor `Data\changelog.json` en `Data\faq.json`).
-4. Werk `.chassis.json` (`projectType: "winui3"`, `blueprintVersion`, echte `dataFiles`-paden, `license`, `version`) en `LICENSE` bij.
+## 3. Uitvoeren
+1. Maak zo nodig `git checkout -b chore/chassis-adopt`, ruim oude AI-regels op en schrijf compact `AGENTS.md` (model: `templates\winui3-app\AGENTS.md`).
+2. Kopieer ontbrekende shell-bestanden:
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\sync-chassis-shell.ps1" -ProjectDir "<ProjectDir>" -AppName "<RootNamespace>" -DisplayName "<DisplayName>" -LicenseId "<SPDX>"
+   ```
+3. Werk `Directory.Build.props`, `app.manifest`, `.csproj` (`Content Include` voor `Data\*.json`), `.chassis.json` (incl. `"av-safe-release"`) en `LICENSE` bij.
+4. Bouw `MainWindow.xaml(.cs)` om naar 2-laags Mica Alt topbar (`?`/`F1`, `Ctrl+,`), koppel `AppSettings`/`SettingsPage`, vervang hardcoded kleuren door `ThemeResource` en migreer `Data/*.json`.
 
-## 4. Shell conformeren & inhoud migreren
-- Neem ontbrekende kernbestanden over uit `templates\winui3-app\src\__APP_NAME__\` (`Assets/` uit `<plugin-root>\assets\`) en pas namespaces aan. Neem instellingen op in `Models/AppSettings.cs` en `Views/SettingsPage.xaml`.
-- Bouw `MainWindow.xaml(.cs)` om naar 2-laags topbar (`MicaBackdrop Kind="BaseAlt"`, `?`/`F1`, `Ctrl+,`, domein-pills links).
-- Vervang hardcoded kleuren op domeinpagina's door `ThemeResource`-brushes; laat domeinlogica intact.
-- Migreer release-historie naar `Data/changelog.json` (`dd-MM-yyyy`, bovenste `isCurrent: true`) en maak `Data/faq.json` voor echte functies.
-
-## 5. Valideren, bouwen & committen
+## 4. Valideren & committen
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\validate-chassis.ps1" -ProjectDir "<ProjectDir>"
-powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\audit-fluent2.ps1" -ProjectDir "<ProjectDir>"
-dotnet build "<SlnOfCsproj>" -c Debug -p:Platform=x64
+powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\validate-chassis.ps1" -ProjectDir "<ProjectDir>" -WithFluent
+dotnet build "<SlnOfCsproj>" -c Debug -p:Platform=x64 -nologo -v quiet
 ```
-Los fouten op en commit als `chore(chassis): conformeer project aan Chassis-standaard`.
+Commit: `chore(chassis): conformeer project aan Chassis-standaard`.
