@@ -4,8 +4,10 @@
 
 # Chassis
 
+<p>Nederlands · <a href="README.en.md">English</a></p>
+
 **De Windows 11-appblauwdruk en universele projectrecepten voor Antigravity.**  
-Native **WinUI 3** op **.NET 10 LTS** (Fluent Design 2 met Mica Alt) én herbruikbare bouwblokken voor elk web-, site- of scriptproject.
+Native **WinUI 3** op **.NET 10 LTS** (Fluent 2 met Mica Alt) én herbruikbare bouwblokken voor elk web-, site- of scriptproject.
 
 <p>
   <img src="https://img.shields.io/badge/versie-0.4.1-0078D4?style=flat-square" alt="Versie 0.4.1" />
@@ -34,10 +36,10 @@ Native **WinUI 3** op **.NET 10 LTS** (Fluent Design 2 met Mica Alt) én herbrui
 
 ## 🌟 Highlights
 
-- **Windows 11 én universele projecten** — Kies met `/chassis-new-app` tussen een volledige WinUI 3-template (Mica Alt, Kennisbank, Changelog en Instellingen) of een lichte opzet voor web-, site- en overige projecten zonder dat WinUI 3-regels meelekken.
-- **Vijf universele projectrecepten** — Voeg via `/chassis-recipes` losse bouwblokken toe aan elk project: semantische versienummering (`SemVer`), automatische lokale Git-commits, licentiebeheer (`Set-License`), een GitHub-feedbackknop en de vaste README-indeling.
-- **Slimme README's in Nederlands, Engels of beide** — `/chassis-update-readme` past badges en logo aan de echte stack aan, behoudt de verplichte AI-disclaimer en schakelt voor Nederlands automatisch **[BetterDutchie](https://github.com/projectmark/BetterDutchie)** in zodra die plugin aanwezig is.
-- **Veilig voor virusscanners en klaar voor de Store** — WinUI 3-apps bouwen als los uitvoerbaar bestand (`.exe`) zonder verpakking in één bestand of versluiering (obfuscatie), met volledige bestandsgegevens (PE-metadata) en klaar voor **MSIX en de Microsoft Store**.
+- **Windows 11 én universele projecten** — Kies met `/chassis-new-app` een volledig WinUI 3-sjabloon (Mica Alt, Kennisbank, Changelog en Instellingen). Voor web-, site- en scriptprojecten zet je een lichte opzet neer zonder dat WinUI 3-regels meelekken.
+- **Vijf universele projectrecepten** — Voeg via `/chassis-recipes` losse bouwblokken toe aan elk project: semantische versienummering (`SemVer`), lokale Git-commits, licentiebeheer (`Set-License`), een GitHub-feedbackknop en de vaste README-indeling.
+- **Slimme README's in Nederlands, Engels of beide** — `/chassis-update-readme` past badges en logo aan de projectstack aan en behoudt de verplichte AI-disclaimer. Voor Nederlands schakelt Chassis automatisch **[BetterDutchie](https://github.com/projectmark/BetterDutchie)** in zodra die plugin aanwezig is.
+- **Veilig voor virusscanners en klaar voor de Store** — WinUI 3-apps bouwen als los uitvoerbaar bestand (`.exe`) zonder verpakking in één bestand of versluiering (obfuscatie). Ze bevatten volledige bestandsgegevens (PE-metadata) en zijn klaar voor **MSIX en de Microsoft Store**.
 - **Zuinig tokengebruik** — Afgebakende Antigravity-regels en een compact overdrachtsbestand (`AGENTS.md`) met actieve projectregels per map.
 
 ## ℹ️ Overzicht
@@ -47,13 +49,13 @@ Wie een nieuwe app of website bouwt, verliest vaak tijd aan herhaalde randzaken:
 | Commando | Doel | Projecttype |
 | :--- | :--- | :--- |
 | **`/chassis-new-app`** | Zet een nieuwe Windows 11 WinUI 3-app of een universeel/webproject op met gekozen recepten. | Alle projecten |
-| **`/chassis-adopt`** | Scant een bestaande Windows 11 WinUI 3-app, ruimt oude AI-regels en build-conflicten op en conformeert de shell aan Chassis. | WinUI 3 |
+| **`/chassis-adopt`** | Scant een bestaande Windows 11 WinUI 3-app, ruimt oude AI-regels en buildconflicten op en brengt de shell in lijn met Chassis. | WinUI 3 |
 | **`/chassis-recipes`** | Toont een keuzemenu met universele recepten en (alleen bij WinUI 3) Windows 11-recepten. | Alle projecten |
 | **`/chassis-update-readme`** | Schrijft of werkt `README.md` (en optioneel `README.en.md`) bij met dynamische badges en AI-disclaimer. | Alle projecten |
 | **`/chassis-update-changelog`** | Werkt `Data/changelog.json` of `CHANGELOG.md` bij met automatische SemVer-detectie en keuze voor versieverhoging. | Alle projecten |
-| **`/chassis-update-project`** | Voert een volledige release uit: versiebump, changelog, README-badge, `AGENTS.md` (en `faq.json` bij WinUI 3) en validatie. | Alle projecten |
-| **`/chassis-update-kb`** | Analyseert de app-functies en werkt `faq.json` bij in leesbaar, doorzoekbaar Nederlands. | WinUI 3 |
-| **`/chassis-check-fluent`** | Controleert de volledige WinUI 3 front-end op Fluent 2 Design (`fluent2.microsoft.design`), 4 px-raster, toegankelijkheid en Chassis-shell. | WinUI 3 |
+| **`/chassis-update-project`** | Voert een volledige release uit: versieverhoging, changelog, README-badge, `AGENTS.md` (en `faq.json` bij WinUI 3) en validatie. | Alle projecten |
+| **`/chassis-update-kb`** | Analyseert de appfuncties en werkt `faq.json` bij in leesbaar, doorzoekbaar Nederlands. | WinUI 3 |
+| **`/chassis-check-fluent`** | Controleert de volledige WinUI 3-front-end op Fluent 2 Design (`fluent2.microsoft.design`), 4 px-raster, toegankelijkheid en Chassis-shell. | WinUI 3 |
 
 ### Beschikbare recepten (`/chassis-recipes`)
 
@@ -88,7 +90,7 @@ Zie je de plugin niet meteen? Heropen dan de weergave Plugins in Antigravity.
 
 **Aanbevolen voor Nederlandse teksten:** installeer ook [BetterDutchie](https://github.com/projectmark/BetterDutchie) zodat Chassis de 37 Nederlandse schrijfregels automatisch kan toepassen.
 
-**Systeemvereisten:** Windows 11 (x64) en Antigravity. Voor het compileren van WinUI 3-apps is de .NET 10 SDK vereist.
+**Systeemvereisten:** Windows 11 (x64) en Antigravity. Voor het compileren van WinUI 3-apps heb je de .NET 10 SDK nodig.
 
 ## 💭 Feedback en bijdragen
 
