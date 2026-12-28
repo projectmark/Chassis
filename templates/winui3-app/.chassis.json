@@ -5,7 +5,7 @@
   "displayName": "__DISPLAY_NAME__",
   "version": "__APP_VERSION__",
   "license": "GPL-3.0-or-later",
-  "blueprintVersion": "0.3.0",
+  "blueprintVersion": "0.3.1",
   "packaging": "unpackaged",
   "language": "nl-NL",
   "recipes": [

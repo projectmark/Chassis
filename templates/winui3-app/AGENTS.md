@@ -20,4 +20,4 @@
 - *(Noteer hier kort app-specifieke keuzes, services of API's zodra de domeinlogica groeit.)*
 
 ## Laatste status & recente wijzigingen
-- **__APP_VERSION__ (__RELEASE_DATE__):** Initiële opzet vanuit Chassis `0.3.0` (Mica Alt shell, Kennisbank & Changelog, Instellingen).
+- **__APP_VERSION__ (__RELEASE_DATE__):** Initiële opzet vanuit Chassis `0.3.1` (Mica Alt shell, Kennisbank & Changelog, Instellingen).

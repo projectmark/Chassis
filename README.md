@@ -8,7 +8,7 @@
 Native **WinUI 3** op **.NET 10 LTS** (Fluent Design 2 met Mica Alt) én herbruikbare bouwblokken voor elk web-, site- of scriptproject.
 
 <p>
-  <img src="https://img.shields.io/badge/versie-0.3.0-0078D4?style=flat-square" alt="Versie 0.3.0" />
+  <img src="https://img.shields.io/badge/versie-0.3.1-0078D4?style=flat-square" alt="Versie 0.3.1" />
   <img src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11" />
   <img src="https://img.shields.io/badge/WinUI_3-.NET_10_LTS-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="WinUI 3 .NET 10 LTS" />
   <img src="https://img.shields.io/badge/Recepten-Universeel-00B7C3?style=flat-square" alt="Universele recepten" />
@@ -42,11 +42,12 @@ Native **WinUI 3** op **.NET 10 LTS** (Fluent Design 2 met Mica Alt) én herbrui
 
 ## ℹ️ Overzicht
 
-Wie een nieuwe app of website bouwt, verliest vaak tijd aan herhaalde randzaken: versiebeheer, changelog, licentie, Git-werkwijze, feedbacklinks en een verzorgde README. **Chassis** bundelt één vast WinUI 3-startsjabloon (`templates/winui3-app/`), afgebakende Antigravity-regels (`rules/AGENTS.md`), zeven commando's (`skills/`) en PowerShell-scripts (`scripts/`).
+Wie een nieuwe app of website bouwt, verliest vaak tijd aan herhaalde randzaken: versiebeheer, changelog, licentie, Git-werkwijze, feedbacklinks en een verzorgde README. **Chassis** bundelt één vast WinUI 3-startsjabloon (`templates/winui3-app/`), afgebakende Antigravity-regels (`rules/AGENTS.md`), acht commando's (`skills/`) en PowerShell-scripts (`scripts/`).
 
 | Commando | Doel | Projecttype |
 | :--- | :--- | :--- |
 | **`/chassis-new-app`** | Zet een nieuwe Windows 11 WinUI 3-app of een universeel/webproject op met gekozen recepten. | Alle projecten |
+| **`/chassis-adopt`** | Scant een bestaande Windows 11 WinUI 3-app, ruimt oude AI-regels en build-conflicten op en conformeert de shell aan Chassis. | WinUI 3 |
 | **`/chassis-recipes`** | Toont een keuzemenu met universele recepten en (alleen bij WinUI 3) Windows 11-recepten. | Alle projecten |
 | **`/chassis-update-readme`** | Schrijft of werkt `README.md` (en optioneel `README.en.md`) bij met dynamische badges en AI-disclaimer. | Alle projecten |
 | **`/chassis-update-changelog`** | Werkt `Data/changelog.json` of `CHANGELOG.md` bij met automatische SemVer-detectie en keuze voor versieverhoging. | Alle projecten |
@@ -65,7 +66,7 @@ Wie een nieuwe app of website bouwt, verliest vaak tijd aan herhaalde randzaken:
 
 ## 🚀 Gebruik
 
-Start in Antigravity met `/chassis-new-app` voor een nieuw project of `/chassis-recipes` om bouwblokken toe te voegen aan een bestaand project:
+Start in Antigravity met `/chassis-new-app` voor een nieuw project, `/chassis-adopt` om een bestaande WinUI 3-app over te zetten, of `/chassis-recipes` om bouwblokken toe te voegen aan een bestaand project:
 
 > *'Voeg met /chassis-recipes SemVer, Git-workflow en README-structuur toe aan deze webapp.'*
 

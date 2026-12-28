@@ -44,7 +44,7 @@ Gebruik **`ask_question`** met:
 
 1. **Verzamel ontbrekende parameters:** `DisplayName`, `TargetDir`, `Description` (en optioneel `Author`, `Version` standaard `0.1.0`).
 2. **Maak basisbestanden in `TargetDir`:**
-   - `.chassis.json` met `"schema": "chassis/v1"`, `"projectType": "generic"`, `"displayName"`, `"version"`, `"blueprintVersion": "0.3.0"`, `"recipes": []`.
+   - `.chassis.json` met `"schema": "chassis/v1"`, `"projectType": "generic"`, `"displayName"`, `"version"`, `"blueprintVersion": "0.3.1"`, `"recipes": []`.
    - Compact `AGENTS.md` met doel, stack en sectie `## Actieve Chassis-regels`.
 3. **Bied universele recepten aan:** scan `<plugin-root>\skills\chassis-recipes\references\universal\*.md` (lees per bestand `# Titel` + eerste zin) en vraag via **`ask_question`** (`is_multi_select: true`) welke recepten direct ingericht moeten worden (SemVer, Git-Workflow, Set-License, README-structure, Feedback-button).
 4. **Voer gekozen recepten uit, valideer & commit:** draai de gekozen `.md`-recepten uit, valideer met `scripts\validate-chassis.ps1 -ProjectDir "<TargetDir>"` en leg vast in Git (indien `git-workflow` actief of Git aanwezig is).

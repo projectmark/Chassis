@@ -25,7 +25,7 @@ description: Browse and add universal project recipes (SemVer, Git-Workflow, Set
        "projectType": "generic",
        "displayName": "<Projectnaam>",
        "version": "<gedetecteerde versie of 0.1.0>",
-       "blueprintVersion": "0.3.0",
+       "blueprintVersion": "0.3.1",
        "recipes": []
      }
      ```
