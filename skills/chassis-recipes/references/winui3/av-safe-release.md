@@ -8,9 +8,7 @@ Voorkom Defender/AV false positives: gebruik self-contained mappen, volledige PE
 
 ## Publish-commando
 ```powershell
-dotnet publish ".\src\<AppName>\<AppName>.csproj" -c Release -r win-x64 `
-  -p:Platform=x64 -p:SelfContained=true -p:WindowsAppSDKSelfContained=true `
-  -p:PublishSingleFile=false -o ".\publish\win-x64"
+dotnet publish ".\src\<AppName>\<AppName>.csproj" -c Release -r win-x64 -p:Platform=x64 -p:SelfContained=true -p:WindowsAppSDKSelfContained=true -p:PublishSingleFile=false -o ".\publish\win-x64"
 ```
 
 ## Bredere distributie

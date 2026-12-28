@@ -14,18 +14,17 @@ Gebruik `ask_question`:
 
 ## Route A — WinUI 3-app
 1. **Verzamel ontbrekende gegevens:** `AppName` (PascalCase C#-identifier), `DisplayName`, `TargetDir`, `Description` (1 NL zin), optioneel `Author` (standaard `Mark Tapking`) en `Version` (standaard `0.1.0`).
-2. **Scaffold** (tokens, Git-repo + initiële commit):
+2. **Scaffold** (tokens, assets, `LICENSE`, Git-repo + initiële commit):
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\new-chassis-app.ps1" `
-     -AppName "<AppName>" -DisplayName "<DisplayName>" -TargetDir "<TargetDir>" `
-     -Description "<Description>" -Author "<Author>" -Version "<Version>"
+   powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\new-chassis-app.ps1" -AppName "<AppName>" -DisplayName "<DisplayName>" -TargetDir "<TargetDir>" -Description "<Description>" -Author "<Author>" -Version "<Version>"
    ```
 3. **Valideer & build:**
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\validate-chassis.ps1" -ProjectDir "<TargetDir>"
    dotnet build "<TargetDir>\<AppName>.sln" -c Debug -p:Platform=x64
    ```
-4. **Domeinlogica:** vervang placeholder in `Views/HomePage.xaml`, voeg tabs toe in `MainWindow.xaml`, werk `Data/changelog.json` + `AGENTS.md` bij en commit.
+4. **Optionele recepten:** bied via `ask_question` (`is_multi_select: true`) eventueel extra recepten aan uit de index van `<plugin-root>\skills\chassis-recipes\SKILL.md` (lees vooraf geen referentiebestanden): `feedback-button`, `readme-structure`, `tray-icon`, `startup-windows`, `msix-store-upgrade`, `av-safe-release` of andere licentie via `set-license`.
+5. **Domeinlogica & check:** vervang placeholder in `Views/HomePage.xaml`, voeg tabs toe in `MainWindow.xaml`, draai `powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\audit-fluent2.ps1" -ProjectDir "<TargetDir>"`, werk `Data/changelog.json` + `AGENTS.md` bij en commit.
 
 ## Route B — Universeel / Web / Overig
 1. **Verzamel:** `DisplayName`, `TargetDir`, `Description`, optioneel `Author` en `Version` (standaard `0.1.0`).

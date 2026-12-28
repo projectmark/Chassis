@@ -8,7 +8,7 @@ Stelt een gekozen licentie in met `LICENSE`, metadata-sync en optionele SPDX-hea
 3. **Schrijf `LICENSE`:** GPLv3 = kopieer `<plugin-root>\LICENSE`. MIT/Apache/CC = volledige officiële tekst met `<jaar>`/`<auteur>`. Proprietary = `Copyright (c) <jaar> <auteur>. Alle rechten voorbehouden.` + verbod op kopiëren/verspreiden/wijzigen zonder toestemming.
 4. **Synchroniseer:**
    - `.chassis.json`: `"license"` (SPDX-ID) + `"set-license"` in `"recipes"`.
-   - Manifest (indien aanwezig): `package.json`, `pyproject.toml`, `Cargo.toml` of `Directory.Build.props`.
+   - Manifest (indien aanwezig): `package.json`, `pyproject.toml`, `Cargo.toml` of `Directory.Build.props` (WinUI 3: werk ook `LicenseName` in `App.xaml.cs` bij).
    - `README.md` (indien aanwezig): badge + `## Licentie`.
    - `AGENTS.md` onder `## Actieve Chassis-regels`:
      ```markdown

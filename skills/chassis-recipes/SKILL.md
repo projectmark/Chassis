@@ -1,6 +1,6 @@
 ---
 name: chassis-recipes
-description: Browse and add universal or WinUI 3 Chassis project recipes.
+description: Add Chassis recipes: SemVer, Git, license, feedback, README, or WinUI 3 tray, startup, MSIX, AV-safe.
 ---
 
 # Chassis — Projectrecepten (`/chassis-recipes`)

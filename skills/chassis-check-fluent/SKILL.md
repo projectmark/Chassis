@@ -1,6 +1,6 @@
 ---
 name: chassis-check-fluent
-description: Audit and align the full WinUI 3 front-end with Fluent 2 Design (fluent2.microsoft.design).
+description: Audit and align the full WinUI 3 front-end with Fluent 2 Design (fluent2.microsoft.design, 4 px grid, a11y).
 ---
 
 # Chassis — Fluent 2-conformatiecheck (`/chassis-check-fluent`)

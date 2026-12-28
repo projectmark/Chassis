@@ -47,17 +47,21 @@ if (Test-Path $skillsRoot) {
         if ($declaredDesc.Length -gt 130) {
             throw "SKILL.md in '$($_.Name)' heeft een description van $($declaredDesc.Length) tekens (max 130)."
         }
+        $skillBytes = (Get-Item -LiteralPath $skillFile).Length
+        if ($skillBytes -gt 3500) {
+            throw "SKILL.md in '$($_.Name)' is $skillBytes bytes (max 3500 bytes; gebruik references/ voor Progressive Disclosure)."
+        }
     }
 }
 
-# Self-audit 1: rules/AGENTS.md onder tokenbudget (<= 2.500 bytes)
+# Self-audit 1: rules/AGENTS.md onder tokenbudget (<= 2.200 bytes)
 $rulesPath = Join-Path $sourceRoot 'rules\AGENTS.md'
 if (-not (Test-Path $rulesPath)) {
     throw "Ontbrekend bestand: rules\AGENTS.md"
 }
 $rulesBytes = (Get-Item -LiteralPath $rulesPath).Length
-if ($rulesBytes -gt 2500) {
-    throw "rules\AGENTS.md is $rulesBytes bytes (max 2500 bytes voor laag tokenverbruik)."
+if ($rulesBytes -gt 2200) {
+    throw "rules\AGENTS.md is $rulesBytes bytes (max 2200 bytes voor laag tokenverbruik)."
 }
 
 # Self-audit 2: alle recepten onder references/ staan in de index van chassis-recipes/SKILL.md
@@ -127,7 +131,11 @@ foreach ($item in $includeItems) {
 
     if (Test-Path $src -PathType Container) {
         New-Item -ItemType Directory -Path $dst -Force | Out-Null
-        $null = robocopy $src $dst /MIR /NFL /NDL /NJH /NJS /NP /R:2 /W:1
+        if ($item -eq 'scripts') {
+            $null = robocopy $src $dst /MIR /XF install-plugin.ps1 /NFL /NDL /NJH /NJS /NP /R:2 /W:1
+        } else {
+            $null = robocopy $src $dst /MIR /NFL /NDL /NJH /NJS /NP /R:2 /W:1
+        }
         if ($LASTEXITCODE -ge 8) {
             throw "Robocopy-fout ($LASTEXITCODE) bij synchroniseren van '$item'."
         }
@@ -143,4 +151,4 @@ Get-ChildItem -Path $DestinationDir -Force | Where-Object { $includeItems -notco
 
 Write-Host "Antigravity-plugin '$($manifest.displayName)' ($($manifest.version)) geïnstalleerd in:" -ForegroundColor Green
 Write-Host "  $DestinationDir" -ForegroundColor Cyan
-Write-Host "Tip: open Customizations/Plugins in Antigravity of herstart de app als de nieuwe plugin-map nog niet zichtbaar is." -ForegroundColor Gray
+Write-Host "Tip: open Customizations/Plugins -> chassis in Antigravity (herstart de app als een nieuwe plugin-map nog niet zichtbaar is)." -ForegroundColor Gray

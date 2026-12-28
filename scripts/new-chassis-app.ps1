@@ -118,6 +118,21 @@ if ((-not (Test-Path $targetLicense)) -and (Test-Path $rootLicense)) {
     Copy-Item -Path $rootLicense -Destination $targetLicense -Force
 }
 
+# Kopieer gedeelde plugin-assets (logo & app-icoon) naar src\<AppName>\Assets
+$targetAssetsDir = Join-Path $resolvedTarget "src\$AppName\Assets"
+$assetMap = @{
+    'logo.png'     = 'AppLogo.png'
+    'app-icon.ico' = 'AppIcon.ico'
+}
+foreach ($srcName in $assetMap.Keys) {
+    $srcAsset = Join-Path $pluginRoot "assets\$srcName"
+    $dstAsset = Join-Path $targetAssetsDir $assetMap[$srcName]
+    if ((Test-Path $srcAsset) -and (-not (Test-Path $dstAsset))) {
+        New-Item -ItemType Directory -Path $targetAssetsDir -Force | Out-Null
+        Copy-Item -Path $srcAsset -Destination $dstAsset -Force
+    }
+}
+
 Write-Host "Chassis-project aangemaakt in: $resolvedTarget" -ForegroundColor Green
 
 if (-not $SkipGitInit) {
