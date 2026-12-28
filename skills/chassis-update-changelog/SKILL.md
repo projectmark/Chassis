@@ -1,24 +1,27 @@
 ---
 name: chassis-update-changelog
-description: Update changelog.json or CHANGELOG.md in Dutch and optionally bump SemVer.
+description: Update changelog.json or CHANGELOG.md in Dutch, following SemVer with a mandatory version suggestion.
 ---
 
 # Chassis — Changelog bijwerken (`/chassis-update-changelog`)
 
 `<plugin-root>` is twee mappen boven dit bestand.
 
-## 1. Detecteer projecttype & inventariseer
+## 1. Detecteer projecttype & analyseer wijzigingen
 - Lees `.chassis.json` (indien aanwezig), `AGENTS.md` en `git log` / `git diff` sinds de laatste release.
 - **WinUI 3:** `Directory.Build.props` + `Data/changelog.json`. **Universeel:** manifest (`package.json`, `pyproject.toml`, `Cargo.toml` of `VERSION`) + `CHANGELOG.md`.
 - Stel eindgebruikers-items op (`Toegevoegd`, `Gewijzigd`, `Opgelost`) — geen stacktraces, hashes, PR-nummers of code-identifiers. Pas BetterDutchie `dutch-style-guide` toe indien beschikbaar.
-- Bepaal automatische SemVer-bump:
-  - **Patch:** alleen bugfixes (`Opgelost`) of kleine verfijningen.
-  - **Minor:** nieuwe functies (`Toegevoegd`) / merkbare uitbreidingen (vóór `1.0.0` ook brekend).
-  - **Major:** brekende wijzigingen vanaf `1.0.0+` of overgang naar `1.0.0`.
 
-## 2. Vraag versiebump (tenzij al genoemd)
-Gebruik `ask_question` met `<huidige> → <nieuwe>` en bump-soort:
-- **(Recommended)** (bij releasewaardige wijzigingen): **Met versiebump naar `<nieuwe>` (`<patch/minor/major>`)** — nieuwe release bovenaan en synchroon bijwerken.
+## 2. Bepaal SemVer & doe ALTIJD een concrete versiesuggestie (VERPLICHT)
+Volg strikt **Semantic Versioning 2.0.0** (`MAJOR.MINOR.PATCH`):
+- **Patch (`x.y.Z+1`):** alleen bugfixes (`Opgelost`), tekst- of kleine verfijningen zonder nieuwe functies.
+- **Minor (`x.Y+1.0`):** backwards-compatibele nieuwe functies (`Toegevoegd`) of merkbare uitbreidingen (vóór `1.0.0` ook brekende wijzigingen).
+- **Major (`X+1.0.0`):** brekende wijzigingen vanaf `1.0.0+` of expliciete overgang naar `1.0.0`.
+
+Noem **altijd** kort het huidige versienummer, het voorgestelde nieuwe versienummer (`<huidige> → <voorgestelde>`) en de SemVer-reden in 1 zin.
+Vraag daarna (tenzij de gebruiker zelf al een exact versienummer opgaf) via **`ask_question`**:
+- **(Recommended) `<voorgestelde>` (`<patch/minor/major>`)** — nieuwe release bovenaan en alle versiebestanden synchroon bijwerken.
+- De overige relevante SemVer-opties (bijv. **Patch `<x.y.z>`** / **Minor `<x.y.0>`** / **Major `<x.0.0>`**, laat de aanbevolen optie niet dubbel staan).
 - **Zonder versiebump (`<huidige>` aanvullen)** — items toevoegen aan bovenste release, datum naar vandaag (`dd-MM-yyyy`).
 
 ## 3. Bijwerken & synchroniseren (datum altijd `dd-MM-yyyy`)
