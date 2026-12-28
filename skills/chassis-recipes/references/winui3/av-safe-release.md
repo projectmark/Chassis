@@ -1,32 +1,18 @@
-# Recipe: AV-veilig Publiceren (Unpackaged .exe zonder False Positives)
+# Recipe: AV-veilig Publiceren (Unpackaged .exe)
 
-Antivirus- en Defender-meldingen op eigen Windows `.exe`-bestanden worden vrijwel altijd veroorzaakt door self-extracting bundles, ontbrekende PE-metadata of packers — niet door WinUI 3 zelf.
+Voorkom Defender/AV false positives: gebruik self-contained mappen, volledige PE-metadata en geen packers/single-file bundles.
 
-## Verplichte build-regels (door `validate-chassis.ps1` gecontroleerd)
+## Regels (gecontroleerd door `validate-chassis.ps1`)
+- **Wel:** `SelfContained=true`, `WindowsAppSDKSelfContained=true`, `PublishSingleFile=false`; PE-metadata in `Directory.Build.props` (`Product`, `AssemblyTitle`, `Description`, `Authors`, `Company`, `Copyright`, `FileVersion`); `app.manifest` met `asInvoker`; distribueren als `.zip` of **Inno Setup / WiX**.
+- **Nooit:** `PublishSingleFile=true`, `EnableCompressionInSingleFile=true`, UPX, obfuscatoren of runtime-downloaders uit `%TEMP%`.
 
-- **Wel doen:**
-  - Publiceer als reguliere self-contained map (`dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false`).
-  - Vul altijd volledige PE-metadata in `Directory.Build.props` (`Product`, `AssemblyTitle`, `Description`, `Authors`, `Company`, `Copyright`, `FileVersion`).
-  - Behoud `app.manifest` met `<requestedExecutionLevel level="asInvoker" uiAccess="false" />`.
-  - Lever uit als een schone `.zip` (portable) of een standaard **Inno Setup / WiX** installer.
-- **Nooit doen:**
-  - Geen `PublishSingleFile=true` of `EnableCompressionInSingleFile=true` (triggert vaak heuristische packers-detectie).
-  - Geen UPX, geen IL-obfuscatoren, geen runtime-downloaders die executables uit `%TEMP%` starten.
-
-## Aanbevolen publish-commando
-
+## Publish-commando
 ```powershell
-dotnet publish ".\src\<AppName>\<AppName>.csproj" `
-  -c Release `
-  -r win-x64 `
-  -p:Platform=x64 `
-  -p:SelfContained=true `
-  -p:WindowsAppSDKSelfContained=true `
-  -p:PublishSingleFile=false `
-  -o ".\publish\win-x64"
+dotnet publish ".\src\<AppName>\<AppName>.csproj" -c Release -r win-x64 `
+  -p:Platform=x64 -p:SelfContained=true -p:WindowsAppSDKSelfContained=true `
+  -p:PublishSingleFile=false -o ".\publish\win-x64"
 ```
 
-## Wanneer klaar voor bredere distributie
-
-1. **SmartScreen-reputatie wegnemen:** onderteken de `.exe` (en eventuele installer) met **Azure Trusted Signing** of een regulier EV/OV Authenticode-certificaat met RFC 3161 timestamp (`signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256`).
-2. **Definitieve distributie:** schakel via [msix-store-upgrade.md](./msix-store-upgrade.md) over op Microsoft Store (Microsoft ondertekent Store-pakketten automatisch, zodat SmartScreen-waarschuwingen volledig verdwijnen).
+## Bredere distributie
+1. **Authenticode:** teken `.exe`/installer via **Azure Trusted Signing** of EV/OV-certificaat met RFC 3161 timestamp (`signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256`).
+2. **Store:** schakel via [msix-store-upgrade.md](./msix-store-upgrade.md) over op Microsoft Store.

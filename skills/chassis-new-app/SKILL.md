@@ -1,50 +1,36 @@
 ---
 name: chassis-new-app
-description: Scaffold a new Chassis project — either a Windows 11 WinUI 3 (.NET 10 LTS) desktop app or a universal/web project with selectable Chassis recipes.
+description: Scaffold a new WinUI 3 (.NET 10) app or universal/web project with Chassis recipes.
 ---
 
-# Chassis — Nieuw project opzetten (`/chassis-new-app`)
+# Chassis — Nieuw project (`/chassis-new-app`)
 
-`<plugin-root>` is twee mappen boven dit `SKILL.md`-bestand.
+`<plugin-root>` is twee mappen boven dit bestand.
 
-## 1. Kies projecttype (tenzij al expliciet genoemd)
-Gebruik **`ask_question`** met:
-- **(Recommended) Windows 11 WinUI 3-app (.NET 10 LTS)** — volledige Chassis-template (Mica Alt, Kennisbank & Changelog, Instellingen, GPLv3, Git).
-- **Universeel / Web / Overig project** — lichtgewicht `AGENTS.md` + `.chassis.json` (`projectType: "generic"`) met vrij te kiezen universele recepten.
+## 1. Kies projecttype (tenzij expliciet genoemd)
+Gebruik `ask_question`:
+- **(Recommended) Windows 11 WinUI 3-app (.NET 10 LTS)** — volledige Chassis-template.
+- **Universeel / Web / Overig project** — licht `.chassis.json` + `AGENTS.md` met keuze-recepten.
 
----
-
-## Route A — Windows 11 WinUI 3-app
-
-1. **Verzamel ontbrekende parameters** (vraag alleen door wat ontbreekt):
-   - `AppName`: geldige C#-identifier in PascalCase (bijv. `FocusTimer`).
-   - `DisplayName`: weergavenaam (bijv. `Focus Timer`).
-   - `TargetDir`: doelmap voor het nieuwe project.
-   - `Description`: korte Nederlandse omschrijving (1 zin).
-   - Optioneel: `Author` (standaard `Mark Tapking`), `Version` (standaard `0.1.0`).
-
-2. **Scaffold het project** (tokens, Git-repo + initiële commit):
+## Route A — WinUI 3-app
+1. **Verzamel ontbrekende gegevens:** `AppName` (PascalCase C#-identifier), `DisplayName`, `TargetDir`, `Description` (1 NL zin), optioneel `Author` (standaard `Mark Tapking`) en `Version` (standaard `0.1.0`).
+2. **Scaffold** (tokens, Git-repo + initiële commit):
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\new-chassis-app.ps1" `
      -AppName "<AppName>" -DisplayName "<DisplayName>" -TargetDir "<TargetDir>" `
      -Description "<Description>" -Author "<Author>" -Version "<Version>"
    ```
-
-3. **Valideer metadata & build:**
+3. **Valideer & build:**
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\validate-chassis.ps1" -ProjectDir "<TargetDir>"
    dotnet build "<TargetDir>\<AppName>.sln" -c Debug -p:Platform=x64
    ```
+4. **Domeinlogica:** vervang placeholder in `Views/HomePage.xaml`, voeg tabs toe in `MainWindow.xaml`, werk `Data/changelog.json` + `AGENTS.md` bij en commit.
 
-4. **Bouw domeinlogica:** vervang de placeholder in `Views/HomePage.xaml`, voeg zo nodig tabs toe in `MainWindow.xaml`, werk `Data/changelog.json` + `AGENTS.md` bij en maak een Conventional Commit.
-
----
-
-## Route B — Universeel / Web / Overig project
-
-1. **Verzamel ontbrekende parameters:** `DisplayName`, `TargetDir`, `Description` (en optioneel `Author`, `Version` standaard `0.1.0`).
-2. **Maak basisbestanden in `TargetDir`:**
-   - `.chassis.json` met `"schema": "chassis/v1"`, `"projectType": "generic"`, `"displayName"`, `"version"`, `"blueprintVersion": "0.3.1"`, `"recipes": []`.
-   - Compact `AGENTS.md` met doel, stack en sectie `## Actieve Chassis-regels`.
-3. **Bied universele recepten aan:** scan `<plugin-root>\skills\chassis-recipes\references\universal\*.md` (lees per bestand `# Titel` + eerste zin) en vraag via **`ask_question`** (`is_multi_select: true`) welke recepten direct ingericht moeten worden (SemVer, Git-Workflow, Set-License, README-structure, Feedback-button).
-4. **Voer gekozen recepten uit, valideer & commit:** draai de gekozen `.md`-recepten uit, valideer met `scripts\validate-chassis.ps1 -ProjectDir "<TargetDir>"` en leg vast in Git (indien `git-workflow` actief of Git aanwezig is).
+## Route B — Universeel / Web / Overig
+1. **Verzamel:** `DisplayName`, `TargetDir`, `Description`, optioneel `Author` en `Version` (standaard `0.1.0`).
+2. **Basisbestanden in `TargetDir`:**
+   - `.chassis.json` (`"schema": "chassis/v1"`, `"projectType": "generic"`, `"displayName"`, `"version"`, `"blueprintVersion": "<versie uit plugin.json>"`, `"recipes": []`).
+   - Compact `AGENTS.md` met doel, stack en `## Actieve Chassis-regels`.
+3. **Bied universele recepten aan:** gebruik direct de `[Universeel]`-index uit `<plugin-root>\skills\chassis-recipes\SKILL.md` (lees vooraf geen referentiebestanden) via `ask_question` (`is_multi_select: true`).
+4. **Uitvoeren, valideren & committen:** lees en volg alleen de gekozen `.md`-recepten, valideer met `scripts\validate-chassis.ps1 -ProjectDir "<TargetDir>"` en commit (indien `git-workflow` actief of Git aanwezig).

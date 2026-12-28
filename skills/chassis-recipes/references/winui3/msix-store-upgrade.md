@@ -1,15 +1,10 @@
 # Recipe: Overstappen naar MSIX / Microsoft Store
 
-Elke Chassis-app is vanaf dag één voorbereid op latere Store-distributie (`AppPaths` detecteert package identity automatisch, instellingen gaan via `LocalFolder` of `%LOCALAPPDATA%`, en resources zitten netjes onder `Assets/`).
+Chassis is voorbereid op Store-distributie (`AppPaths` detecteert package identity en houdt data in `LocalFolder` of `%LOCALAPPDATA%`).
 
-## Stappen om MSIX te activeren
-
-1. **Voeg `Package.appxmanifest` toe** in `src/<AppName>/Package.appxmanifest` met:
-   - `Identity Name` (vanuit Partner Center), `Publisher`, `Version="MAJOR.MINOR.PATCH.0"`.
-   - `uap:VisualElements` gekoppeld aan Store-assets (`Square44x44Logo.png`, `Square150x150Logo.png`, `StoreLogo.png`, gegenereerd uit `Assets/AppLogo.png`).
-   - Minimale capabilities: uitsluitend `runFullTrust` (en `internetClient` alleen als de app echt netwerk gebruikt).
-
-2. **Schakel de projecteigenschappen in `<AppName>.csproj` om** (bijv. via een aparte `ReleaseStore` configuratie of eigenschap `ChassisPackaged=true`):
+## Stappen
+1. **Voeg `Package.appxmanifest` toe** in `src/<AppName>/`: `Identity Name`, `Publisher`, `Version="MAJOR.MINOR.PATCH.0"`, Store-assets (`Square44x44Logo.png`, `Square150x150Logo.png`, `StoreLogo.png` uit `Assets/AppLogo.png`) en minimale capabilities (`runFullTrust`; `internetClient` alleen indien nodig).
+2. **Conditionele MSIX-config in `<AppName>.csproj`:**
    ```xml
    <PropertyGroup Condition="'$(ChassisPackaged)' == 'true'">
      <WindowsPackageType>MSIX</WindowsPackageType>
@@ -17,8 +12,4 @@ Elke Chassis-app is vanaf dag één voorbereid op latere Store-distributie (`App
      <GenerateAppInstallerFile>false</GenerateAppInstallerFile>
    </PropertyGroup>
    ```
-   Zo blijft lokaal ontwikkelen als snelle `.exe` werken terwijl Store-builds een schoon `.msix` / `.msixupload`-pakket genereren.
-
-3. **Controleer Store-assets & WACK:**
-   - Draai de **Windows App Certification Kit (WACK)** op het gegenereerde `.msix`-pakket vóór upload naar Microsoft Partner Center.
-   - Verifieer dat `AppPaths.IsPackaged` in de packaged build `true` retourneert en `SettingsPage` *Distributie: MSIX (Packaged)* toont.
+3. **Verifieer:** draai **Windows App Certification Kit (WACK)** vóór upload naar Partner Center en controleer dat `AppPaths.IsPackaged` `true` geeft (*Distributie: MSIX (Packaged)* in `SettingsPage`).

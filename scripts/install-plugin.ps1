@@ -21,7 +21,7 @@ if ([string]::IsNullOrWhiteSpace($manifest.name)) {
     throw "plugin.json mist een geldig 'name'-veld."
 }
 
-# Valideer alle skills: aanwezige SKILL.md en frontmatter name gelijk aan mapnaam
+# Valideer alle skills: aanwezige SKILL.md, name gelijk aan mapnaam en korte description
 $skillsRoot = Join-Path $sourceRoot 'skills'
 if (Test-Path $skillsRoot) {
     Get-ChildItem -Path $skillsRoot -Directory | ForEach-Object {
@@ -37,6 +37,60 @@ if (Test-Path $skillsRoot) {
         if ($declaredName -ne $_.Name) {
             throw "Frontmatter name '$declaredName' komt niet overeen met mapnaam '$($_.Name)'."
         }
+        if ($content -notmatch '(?m)^description:\s*([^\r\n]+)') {
+            throw "SKILL.md in '$($_.Name)' mist een 'description:'-veld in de frontmatter."
+        }
+        $declaredDesc = $Matches[1].Trim()
+        if ([string]::IsNullOrWhiteSpace($declaredDesc)) {
+            throw "SKILL.md in '$($_.Name)' heeft een lege 'description:'."
+        }
+        if ($declaredDesc.Length -gt 130) {
+            throw "SKILL.md in '$($_.Name)' heeft een description van $($declaredDesc.Length) tekens (max 130)."
+        }
+    }
+}
+
+# Self-audit 1: rules/AGENTS.md onder tokenbudget (<= 2.500 bytes)
+$rulesPath = Join-Path $sourceRoot 'rules\AGENTS.md'
+if (-not (Test-Path $rulesPath)) {
+    throw "Ontbrekend bestand: rules\AGENTS.md"
+}
+$rulesBytes = (Get-Item -LiteralPath $rulesPath).Length
+if ($rulesBytes -gt 2500) {
+    throw "rules\AGENTS.md is $rulesBytes bytes (max 2500 bytes voor laag tokenverbruik)."
+}
+
+# Self-audit 2: alle recepten onder references/ staan in de index van chassis-recipes/SKILL.md
+$recipesSkillPath = Join-Path $sourceRoot 'skills\chassis-recipes\SKILL.md'
+if (Test-Path $recipesSkillPath) {
+    $recipesIndexText = Get-Content -Raw -Encoding UTF8 $recipesSkillPath
+    foreach ($scopeDir in @('universal', 'winui3')) {
+        $refDir = Join-Path $sourceRoot "skills\chassis-recipes\references\$scopeDir"
+        if (Test-Path $refDir) {
+            Get-ChildItem -Path $refDir -Filter '*.md' -File | ForEach-Object {
+                $recipeId = $_.BaseName
+                if ($recipesIndexText -notmatch [regex]::Escape($recipeId)) {
+                    throw "Recept '$scopeDir/$recipeId.md' ontbreekt in de index van skills\chassis-recipes\SKILL.md."
+                }
+            }
+        }
+    }
+}
+
+# Self-audit 3: versiesynchronisatie in README.md en AGENTS.md
+$pluginVer = [string]$manifest.version
+$readmePath = Join-Path $sourceRoot 'README.md'
+if (Test-Path $readmePath) {
+    $readmeText = Get-Content -Raw -Encoding UTF8 $readmePath
+    if ($readmeText -notmatch [regex]::Escape("versie-$pluginVer")) {
+        throw "README.md versiebadge bevat 'versie-$pluginVer' niet (plugin.json heeft '$pluginVer')."
+    }
+}
+$agentsPath = Join-Path $sourceRoot 'AGENTS.md'
+if (Test-Path $agentsPath) {
+    $agentsText = Get-Content -Raw -Encoding UTF8 $agentsPath
+    if ($agentsText -notmatch [regex]::Escape("v$pluginVer")) {
+        throw "AGENTS.md bevat 'v$pluginVer' niet (plugin.json heeft '$pluginVer')."
     }
 }
 

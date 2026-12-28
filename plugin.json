@@ -2,7 +2,7 @@
   "name": "chassis",
   "displayName": "Chassis",
   "description": "Windows 11 WinUI 3 (.NET 10 LTS / Fluent 2) app-blauwdruk én universele projectrecepten (SemVer, Git-workflow, licenties, GitHub-feedback en README met AI-disclaimer) voor elk type project.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "author": "Mark Tapking",
   "repository": "https://github.com/projectmark/Chassis-Antigravity",
   "logo": "assets/logo.png",

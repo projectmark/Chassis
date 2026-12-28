@@ -1,19 +1,12 @@
 # Recipe: README-structuur & AI-disclaimer
 
-Legt de Chassis README-indeling (inclusief taalkeuze, dynamische badges, optioneel logo en verplichte AI-disclaimer) vast en werkt `README.md` direct bij.
+Legt de Chassis README-indeling vast en werkt `README.md` direct bij.
 
 ## Stappen
-
-1. **Registreer in `.chassis.json`:**
-   - Voeg `"readme-structure"` toe aan `"recipes"` in `.chassis.json`.
-
-2. **Voeg de README-regel toe aan project-`AGENTS.md` onder `## Actieve Chassis-regels`:**
+1. **Registreer:** voeg `"readme-structure"` toe aan `"recipes"` in `.chassis.json`.
+2. **Voeg toe aan project-`AGENTS.md` onder `## Actieve Chassis-regels`:**
    ```markdown
-   - **README-structuur:** houd `README.md` (en eventuele vertaling) bij via `/chassis-update-readme` in de Chassis-indeling met gecentreerde kop, dynamische badges en de verplichte `> [!IMPORTANT]` AI-disclaimer. Gebruik voor Nederlandse teksten altijd de BetterDutchie-skill `dutch-style-guide` als die beschikbaar is.
+   - **README-structuur:** houd `README.md` (en evt. vertaling) bij via `/chassis-update-readme` met gecentreerde kop, dynamische badges en verplichte `> [!IMPORTANT]` AI-disclaimer. Gebruik voor NL de BetterDutchie-skill `dutch-style-guide` indien beschikbaar.
    ```
-
-3. **Voer direct `/chassis-update-readme` uit:**
-   - Lees en volg volledig `<plugin-root>\skills\chassis-update-readme\SKILL.md` (taalkeuze NL / EN / beide, BetterDutchie-check, logo alleen indien aanwezig, stack-passende badges en verplichte AI-disclaimer).
-
-4. **Valideer & commit:**
-   - Draai `scripts\validate-chassis.ps1` en commit als `docs(readme): activeer Chassis README-structuur`.
+3. **Uitvoeren:** volg `<plugin-root>\skills\chassis-update-readme\SKILL.md`.
+4. **Valideer & commit:** draai `scripts\validate-chassis.ps1` en commit als `docs(readme): activeer Chassis README-structuur`.

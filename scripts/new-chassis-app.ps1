@@ -53,6 +53,13 @@ if ($dashIndex -gt 0) {
     $versionSuffix = ''
 }
 
+$pluginManifestPath = Join-Path $pluginRoot 'plugin.json'
+$chassisVersion = ''
+if (Test-Path $pluginManifestPath) {
+    $pluginManifest = Get-Content -Raw -Encoding UTF8 $pluginManifestPath | ConvertFrom-Json
+    $chassisVersion = [string]$pluginManifest.version
+}
+
 $tokens = @{
     '__APP_NAME__'           = $AppName
     '__DISPLAY_NAME__'       = $DisplayName
@@ -61,6 +68,7 @@ $tokens = @{
     '__APP_VERSION__'        = $Version
     '__APP_VERSION_CORE__'   = $versionCore
     '__APP_VERSION_SUFFIX__' = $versionSuffix
+    '__CHASSIS_VERSION__'    = $chassisVersion
     '__YEAR__'               = (Get-Date).ToString('yyyy')
     '__RELEASE_DATE__'       = (Get-Date).ToString('dd-MM-yyyy')
     '__PROJECT_GUID__'       = ([guid]::NewGuid().ToString().ToUpperInvariant())

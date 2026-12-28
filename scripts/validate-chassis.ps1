@@ -195,8 +195,36 @@ if ($projectType -eq 'winui3') {
         }
     }
 
-    # 5. Controleer Directory.Build.props SemVer-synchronisatie
+    # 5. Zoek .csproj-bestanden (exclusief build-/cachemappen)
+    $ignoredDirs = @('bin', 'obj', 'publish', '.git', '.vs', 'node_modules')
+    $csprojFiles = @(Get-ChildItem -Path $root -Filter '*.csproj' -Recurse -ErrorAction SilentlyContinue | Where-Object {
+        $rel = $_.FullName.Substring($root.Length).TrimStart('\', '/')
+        $segments = $rel -split '[\\/]'
+        $skip = $false
+        foreach ($seg in $segments) {
+            if ($ignoredDirs -contains $seg.ToLowerInvariant()) { $skip = $true; break }
+        }
+        -not $skip
+    })
+
+    $primaryProjDir = $null
+    foreach ($proj in $csprojFiles) {
+        $pt = Get-Content -Raw -Encoding UTF8 $proj.FullName
+        if ($pt -match '<UseWinUI>\s*true\s*</UseWinUI>') {
+            $primaryProjDir = $proj.DirectoryName
+            break
+        }
+    }
+    if (-not $primaryProjDir -and $csprojFiles.Count -gt 0) {
+        $primaryProjDir = $csprojFiles[0].DirectoryName
+    }
+
+    # 6. Controleer Directory.Build.props SemVer-synchronisatie (root of primaire projectmap)
     $propsPath = Join-Path $root 'Directory.Build.props'
+    if (-not (Test-Path $propsPath) -and $primaryProjDir) {
+        $candidateProps = Join-Path $primaryProjDir 'Directory.Build.props'
+        if (Test-Path $candidateProps) { $propsPath = $candidateProps }
+    }
     if ($chassis -and (Test-Path $propsPath)) {
         try {
             [xml]$propsXml = Get-Content -Raw -Encoding UTF8 $propsPath
@@ -216,8 +244,7 @@ if ($projectType -eq 'winui3') {
         }
     }
 
-    # 6. Controleer .csproj (WinUI 3, .NET 10, AV-veiligheid)
-    $csprojFiles = Get-ChildItem -Path $root -Filter '*.csproj' -Recurse -ErrorAction SilentlyContinue
+    # 7. Controleer .csproj (WinUI 3, .NET 10, AV-veiligheid, Data Content Include)
     if ($csprojFiles.Count -eq 0) {
         Add-Error "Geen .csproj-bestand gevonden in $root"
     } else {
@@ -231,6 +258,14 @@ if ($projectType -eq 'winui3') {
             }
             if ($xmlText -match '<EnableCompressionInSingleFile>\s*true\s*</EnableCompressionInSingleFile>') {
                 Add-Error "$($proj.Name) heeft EnableCompressionInSingleFile=true aanstaan (verboden i.v.m. AV false positives)."
+            }
+            if ($xmlText -match '<UseWinUI>\s*true\s*</UseWinUI>') {
+                if ($xmlText -notmatch '<Content\s+Include="[^"]*changelog\.json"') {
+                    Add-Warn "$($proj.Name) mist <Content Include> voor changelog.json."
+                }
+                if ($xmlText -notmatch '<Content\s+Include="[^"]*faq\.json"') {
+                    Add-Warn "$($proj.Name) mist <Content Include> voor faq.json."
+                }
             }
         }
     }
@@ -289,14 +324,15 @@ if ($projectType -eq 'winui3') {
             }
         }
     }
+}
 
-    $readmePath = Join-Path $root 'README.md'
-    $checkReadme = ($recipes -contains 'readme-structure') -or (Test-Path $readmePath)
-    if ($checkReadme -and (Test-Path $readmePath)) {
-        $readmeText = Get-Content -Raw -Encoding UTF8 $readmePath
-        if ($readmeText -notmatch '> \[!IMPORTANT\]') {
-            Add-Warn "README.md mist het '> [!IMPORTANT]' AI-disclaimerblok volgens de Chassis-standaard."
-        }
+# Controleer README.md AI-disclaimer voor zowel winui3 als generic
+$readmePath = Join-Path $root 'README.md'
+$checkReadme = ($recipes -contains 'readme-structure') -or (Test-Path $readmePath)
+if ($checkReadme -and (Test-Path $readmePath)) {
+    $readmeText = Get-Content -Raw -Encoding UTF8 $readmePath
+    if ($readmeText -notmatch '> \[!IMPORTANT\]') {
+        Add-Warn "README.md mist het '> [!IMPORTANT]' AI-disclaimerblok volgens de Chassis-standaard."
     }
 }
 

@@ -19,18 +19,6 @@ if (-not (Test-Path -LiteralPath $ProjectDir -PathType Container)) {
 $root = [System.IO.Path]::GetFullPath($ProjectDir)
 $ignoredDirs = @('bin', 'obj', 'publish', '.git', '.vs', 'node_modules')
 
-function Test-IgnoredPath([string]$fullPath, [string]$baseRoot) {
-    $rel = $fullPath.Substring($baseRoot.Length).TrimStart('\', '/')
-    if ([string]::IsNullOrEmpty($rel)) { return $false }
-    $segments = $rel -split '[\\/]'
-    foreach ($seg in $segments) {
-        if ($ignoredDirs -contains $seg.ToLowerInvariant()) {
-            return $true
-        }
-    }
-    return $false
-}
-
 function Get-RelativeUnixPath([string]$fullPath, [string]$baseRoot) {
     $normRoot = $baseRoot.TrimEnd('\', '/')
     $normPath = $fullPath.TrimEnd('\', '/')
@@ -295,7 +283,7 @@ $existingAgentsMd = (Test-Path -LiteralPath $agentsPath -PathType Leaf)
 $agentsMdIsChassis = $false
 if ($existingAgentsMd) {
     $agentsContent = Get-Content -Raw -Encoding UTF8 -LiteralPath $agentsPath
-    if ($agentsContent -match 'Chassis') {
+    if ($agentsContent -match 'Chassis-plugin|\.chassis\.json|Actieve Chassis-regels') {
         $agentsMdIsChassis = $true
     }
 }
@@ -364,6 +352,8 @@ if ($hasLicense) {
         $detectedLicense = 'MIT'
     } elseif ($licText -match 'Apache License') {
         $detectedLicense = 'Apache-2.0'
+    } elseif ($licText -match 'NonCommercial|CC BY-NC|CC-BY-NC') {
+        $detectedLicense = 'CC-BY-NC-SA-4.0'
     } elseif ($licText -match 'Creative Commons|CC BY') {
         $detectedLicense = 'CC-BY-SA-4.0'
     } else {
@@ -416,12 +406,18 @@ if ($null -ne $primaryProject) {
     }
 
     $mainWindowPath = Join-Path $baseProjDir 'MainWindow.xaml'
+    $mainWindowCsPath = Join-Path $baseProjDir 'MainWindow.xaml.cs'
+    $mwText = ''
+    $mwCsText = ''
     if (Test-Path -LiteralPath $mainWindowPath -PathType Leaf) {
         $mwText = Get-Content -Raw -Encoding UTF8 -LiteralPath $mainWindowPath
         $hasNavigationView = ($mwText -match '<NavigationView\b')
         $hasMicaBaseAlt = (($mwText -match 'MicaBackdrop') -and ($mwText -match 'BaseAlt'))
-        $hasCustomTitleBar = (($mwText -match 'ExtendsContentIntoTitleBar') -or ($mwText -match 'TitleBar'))
     }
+    if (Test-Path -LiteralPath $mainWindowCsPath -PathType Leaf) {
+        $mwCsText = Get-Content -Raw -Encoding UTF8 -LiteralPath $mainWindowCsPath
+    }
+    $hasCustomTitleBar = (($mwText -match 'ExtendsContentIntoTitleBar|SetTitleBar|TitleBar') -or ($mwCsText -match 'ExtendsContentIntoTitleBar|SetTitleBar|TitleBar'))
 
     foreach ($pageFolder in @('Views', 'Pages')) {
         $folderPath = Join-Path $baseProjDir $pageFolder
@@ -510,83 +506,41 @@ if ($AsJson) {
 }
 
 Write-Host "Chassis-adopt audit: $root" -ForegroundColor Cyan
-Write-Host ""
+$gitInfo = if ($isGitRepo) { "ja (branch=$(if ($gitBranch) { $gitBranch } else { '?' }), dirty=$gitDirtyCount)" } else { 'nee' }
+Write-Host "[Git] $gitInfo" -ForegroundColor Yellow
 
-Write-Host "[Git]" -ForegroundColor Yellow
-if ($isGitRepo) {
-    $branchLabel = if ($gitBranch) { $gitBranch } else { '(onbekend)' }
-    Write-Host "  Repository: ja | Branch: $branchLabel | Openstaande wijzigingen: $gitDirtyCount"
-} else {
-    Write-Host "  Repository: nee"
-}
-
-Write-Host ""
-Write-Host "[Project]" -ForegroundColor Yellow
-$slnText = if ($slnFiles.Count -gt 0) { $slnFiles -join ', ' } else { '(geen)' }
-Write-Host "  Solutions: $slnText"
+$slnText = if ($slnFiles.Count -gt 0) { $slnFiles -join ', ' } else { 'geen' }
 if ($null -ne $primaryProject) {
-    $verText = if ($detectedVersion) { $detectedVersion } else { '(niet gedetecteerd)' }
-    $tfText = if ($primaryProject.targetFramework) { $primaryProject.targetFramework } else { '(onbekend)' }
-    Write-Host "  Primair project: $($primaryProject.name) ($($primaryProject.path))"
-    Write-Host "  Projectmap: $($primaryProject.projectRelDir) | WinUI 3: $($primaryProject.useWinUI) | TargetFramework: $tfText (.NET 10: $($primaryProject.isNet10))"
-    Write-Host "  Gedetecteerde versie: $verText"
+    $verText = if ($detectedVersion) { $detectedVersion } else { '?' }
+    $tfText = if ($primaryProject.targetFramework) { $primaryProject.targetFramework } else { '?' }
+    Write-Host "[Project] $($primaryProject.name) ($($primaryProject.path)) | sln=$slnText | WinUI3=$($primaryProject.useWinUI) | TFM=$tfText (.NET10=$($primaryProject.isNet10)) | ver=$verText" -ForegroundColor Yellow
 } else {
-    Write-Host "  Geen .csproj-bestand gevonden."
+    Write-Host "[Project] Geen .csproj gevonden | sln=$slnText" -ForegroundColor Yellow
 }
 
-Write-Host ""
-Write-Host "[Oude AI-regels]" -ForegroundColor Yellow
-if ($legacyRuleFiles.Count -gt 0) {
-    foreach ($rf in $legacyRuleFiles) {
-        Write-Host "  - Verwijderen: $rf"
-    }
-} else {
-    Write-Host "  Geen overige oude AI-regelbestanden gevonden."
-}
-if ($existingAgentsMd) {
-    $agentsNote = if ($agentsMdIsChassis) { 'lijkt al op Chassis' } else { 'niet-Chassis, vervangen voorgesteld' }
-    Write-Host "  AGENTS.md: aanwezig ($agentsNote)"
-} else {
-    Write-Host "  AGENTS.md: ontbreekt"
-}
+$legacyText = if ($legacyRuleFiles.Count -gt 0) { $legacyRuleFiles -join ', ' } else { 'geen' }
+$agentsText = if ($existingAgentsMd) { if ($agentsMdIsChassis) { 'Chassis' } else { 'niet-Chassis' } } else { 'ontbreekt' }
+Write-Host "[AI-regels] verwijderen: $legacyText | AGENTS.md: $agentsText" -ForegroundColor Yellow
 
-Write-Host ""
-Write-Host "[Build & AV]" -ForegroundColor Yellow
 if ($buildIssues.Count -gt 0) {
+    Write-Host "[Build & AV]" -ForegroundColor Yellow
     foreach ($issue in $buildIssues) {
         Write-Host "  - $issue"
     }
 } else {
-    Write-Host "  Geen build- of AV-conflicten gevonden."
+    Write-Host "[Build & AV] OK" -ForegroundColor Yellow
 }
 
-Write-Host ""
-Write-Host "[Licentie & Docs]" -ForegroundColor Yellow
-Write-Host "  .chassis.json: $(if ($hasChassisJson) { 'aanwezig' } else { 'ontbreekt' })"
-Write-Host "  LICENSE: $(if ($hasLicense) { "aanwezig ($detectedLicense)" } else { 'ontbreekt' })"
-Write-Host "  CHANGELOG.md: $(if ($hasChangelogMd) { 'aanwezig' } else { 'ontbreekt' })"
-if ($hasReadmeMd) {
-    $discText = if ($readmeHasAiDisclaimer) { 'met AI-disclaimer' } else { 'zonder AI-disclaimer' }
-    Write-Host "  README.md: aanwezig ($discText)"
-} else {
-    Write-Host "  README.md: ontbreekt"
-}
+$readmeText = if ($hasReadmeMd) { if ($readmeHasAiDisclaimer) { 'ja (met AI-disclaimer)' } else { 'ja (zonder AI-disclaimer)' } } else { 'nee' }
+$licLabel = if ($hasLicense) { "ja ($detectedLicense)" } else { 'nee' }
+Write-Host "[Docs & Licentie] .chassis.json=$hasChassisJson | LICENSE=$licLabel | CHANGELOG.md=$hasChangelogMd | README.md=$readmeText" -ForegroundColor Yellow
 
-Write-Host ""
-Write-Host "[Chassis-shell & Views]" -ForegroundColor Yellow
-Write-Host "  MainWindow.xaml: NavigationView=$hasNavigationView | MicaBaseAlt=$hasMicaBaseAlt | CustomTitleBar=$hasCustomTitleBar"
-Write-Host "  Aanwezige Chassis-componenten: $($presentComponents.Count)/$($requiredComponents.Count)"
-if ($missingComponents.Count -gt 0) {
-    Write-Host "  Ontbrekend:"
-    foreach ($mc in $missingComponents) {
-        Write-Host "    - $mc"
-    }
+$missingText = if ($missingComponents.Count -gt 0) { $missingComponents -join ', ' } else { 'geen' }
+$domainItems = foreach ($dp in $existingDomainPages) {
+    if ($cleanupCandidatePages -contains $dp) { "$dp (opruimen?)" } else { $dp }
 }
-if ($existingDomainPages.Count -gt 0) {
-    Write-Host "  Bestaande domeinpagina's:"
-    foreach ($dp in $existingDomainPages) {
-        $marker = if ($cleanupCandidatePages -contains $dp) { ' (kandidaat opruimen)' } else { '' }
-        Write-Host "    - $dp$marker"
-    }
-}
+$domainText = if ($domainItems) { ($domainItems -join ', ') } else { 'geen' }
+Write-Host "[Shell] NavView=$hasNavigationView | MicaBaseAlt=$hasMicaBaseAlt | CustomTitleBar=$hasCustomTitleBar | componenten=$($presentComponents.Count)/$($requiredComponents.Count)" -ForegroundColor Yellow
+if ($missingComponents.Count -gt 0) { Write-Host "  Ontbrekend: $missingText" }
+if ($existingDomainPages.Count -gt 0) { Write-Host "  Domeinpagina's: $domainText" }
 exit 0
