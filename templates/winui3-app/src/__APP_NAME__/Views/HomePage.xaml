@@ -4,29 +4,27 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <ScrollViewer Padding="28,24,28,32">
+    <ScrollViewer Padding="32,24,32,32">
         <StackPanel MaxWidth="980" Spacing="20">
             <StackPanel Spacing="4">
                 <TextBlock
                     Text="__DISPLAY_NAME__"
-                    FontSize="24"
-                    FontWeight="SemiBold" />
+                    Style="{StaticResource TitleTextBlockStyle}" />
                 <TextBlock
                     Text="__APP_DESCRIPTION__"
-                    FontSize="13.5"
+                    Style="{StaticResource BodyTextBlockStyle}"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     TextWrapping="Wrap" />
             </StackPanel>
 
             <Border Style="{StaticResource ChassisCardStyle}">
-                <StackPanel Spacing="10">
+                <StackPanel Spacing="8">
                     <TextBlock
                         Text="Klaar om te bouwen"
-                        FontSize="16"
-                        FontWeight="SemiBold" />
+                        Style="{StaticResource SubtitleTextBlockStyle}" />
                     <TextBlock
                         Text="Dit is de schone startpagina van de Chassis-blauwdruk. Vervang dit paneel door het hoofdscherm van je app en voeg eventuele extra navigatieknoppen toe aan de compacte bovenbalk in MainWindow.xaml."
-                        FontSize="13.5"
+                        Style="{StaticResource BodyTextBlockStyle}"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         TextWrapping="Wrap" />
                 </StackPanel>

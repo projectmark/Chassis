@@ -11,11 +11,10 @@
             <StackPanel Grid.Column="0" Spacing="4">
                 <TextBlock
                     Text="Kennisbank &amp; Changelog"
-                    FontSize="24"
-                    FontWeight="SemiBold" />
+                    Style="{StaticResource TitleTextBlockStyle}" />
                 <TextBlock
                     Text="Informatie over __DISPLAY_NAME__, sneltoetsen en releasegeschiedenis."
-                    FontSize="13"
+                    Style="{StaticResource BodyTextBlockStyle}"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </StackPanel>
 
@@ -35,10 +34,11 @@
 
         <!-- WEERGAVE 1: Kennisbank (zoekveld, categoriefilter, master-lijst links, artikelkaart rechts) -->
         <Grid x:Name="KnowledgeView" Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="16">
-            <StackPanel Grid.Row="0" Spacing="10">
+            <StackPanel Grid.Row="0" Spacing="12">
                 <TextBox
                     x:Name="FaqSearchBox"
                     PlaceholderText="Zoek in de kennisbank (bijv. sneltoetsen, thema, privacy)..."
+                    AutomationProperties.Name="Zoek in de kennisbank"
                     TextChanged="OnSearchTextChanged"
                     MaxWidth="460"
                     HorizontalAlignment="Left" />
@@ -49,35 +49,35 @@
                     Spacing="8" />
             </StackPanel>
 
-            <Grid Grid.Row="1" ColumnDefinitions="320,*" ColumnSpacing="18">
+            <Grid Grid.Row="1" ColumnDefinitions="320,*" ColumnSpacing="16">
                 <!-- Master-lijst links -->
                 <Border
                     Grid.Column="0"
                     Background="{ThemeResource ChassisCardBackgroundBrush}"
                     BorderBrush="{ThemeResource ChassisCardBorderBrush}"
                     BorderThickness="1"
-                    CornerRadius="10"
+                    CornerRadius="{ThemeResource OverlayCornerRadius}"
                     Padding="8">
                     <Grid>
                         <ListView
                             x:Name="ArticlesListView"
                             SelectionMode="Single"
+                            AutomationProperties.Name="Kennisbankartikelen"
                             SelectionChanged="OnArticleSelectionChanged">
                             <ListView.ItemTemplate>
                                 <DataTemplate x:DataType="models:FaqArticle">
-                                    <StackPanel Padding="8,8" Spacing="3">
+                                    <StackPanel Padding="8,8" Spacing="4">
                                         <TextBlock
                                             Text="{x:Bind Title}"
-                                            FontSize="13.5"
-                                            FontWeight="SemiBold"
+                                            Style="{StaticResource BodyStrongTextBlockStyle}"
                                             TextWrapping="Wrap" />
                                         <TextBlock
                                             Text="{x:Bind Category}"
-                                            FontSize="11.5"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
                                             Foreground="{ThemeResource ChassisAccentBrush}" />
                                         <TextBlock
                                             Text="{x:Bind Summary}"
-                                            FontSize="12"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                             MaxLines="2"
                                             TextTrimming="CharacterEllipsis"
@@ -90,7 +90,7 @@
                         <TextBlock
                             x:Name="EmptyFaqHint"
                             Text="Geen artikelen gevonden voor je zoekopdracht."
-                            FontSize="13"
+                            Style="{StaticResource BodyTextBlockStyle}"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -103,38 +103,37 @@
                 <!-- Artikelkaart rechts -->
                 <Border Grid.Column="1" Style="{StaticResource ChassisCardStyle}" Padding="24">
                     <ScrollViewer>
-                        <StackPanel x:Name="ArticleDetailPanel" Spacing="14">
+                        <StackPanel x:Name="ArticleDetailPanel" Spacing="16">
                             <Border
                                 HorizontalAlignment="Left"
                                 Background="{ThemeResource ChassisActivePillBackgroundBrush}"
                                 BorderBrush="{ThemeResource ChassisActivePillBorderBrush}"
                                 BorderThickness="1"
                                 CornerRadius="12"
-                                Padding="10,3">
+                                Padding="8,4">
                                 <TextBlock
                                     x:Name="ArticleCategoryText"
-                                    FontSize="11.5"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
                                     FontWeight="SemiBold"
                                     Foreground="{ThemeResource ChassisActivePillForegroundBrush}" />
                             </Border>
 
                             <TextBlock
                                 x:Name="ArticleTitleText"
-                                FontSize="20"
-                                FontWeight="SemiBold"
+                                Style="{StaticResource SubtitleTextBlockStyle}"
                                 TextWrapping="Wrap" />
 
                             <TextBlock
                                 x:Name="ArticleSummaryText"
-                                FontSize="13.5"
+                                Style="{StaticResource BodyTextBlockStyle}"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 TextWrapping="Wrap" />
 
-                            <Rectangle Height="1" Fill="{ThemeResource ChassisSubtleDividerBrush}" Margin="0,2" />
+                            <Rectangle Height="1" Fill="{ThemeResource ChassisSubtleDividerBrush}" Margin="0,4" />
 
                             <TextBlock
                                 x:Name="ArticleBodyText"
-                                FontSize="14"
+                                Style="{StaticResource BodyTextBlockStyle}"
                                 LineHeight="22"
                                 TextWrapping="Wrap"
                                 IsTextSelectionEnabled="True" />
@@ -145,20 +144,20 @@
                                 Background="{ThemeResource ChassisReferenceSurfaceBrush}"
                                 BorderBrush="{ThemeResource ChassisCardBorderBrush}"
                                 BorderThickness="1"
-                                CornerRadius="8"
-                                Padding="14,10"
+                                CornerRadius="{ThemeResource OverlayCornerRadius}"
+                                Padding="16,12"
                                 Margin="0,8,0,0"
                                 Visibility="Collapsed">
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                    <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
                                         <TextBlock
                                             x:Name="ArticleReferenceLabel"
-                                            FontSize="11.5"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                         <TextBlock
                                             x:Name="ArticleReferenceValue"
                                             FontFamily="Cascadia Mono, Consolas"
-                                            FontSize="13"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
                                             IsTextSelectionEnabled="True"
                                             TextWrapping="Wrap" />
                                     </StackPanel>
@@ -168,8 +167,8 @@
                                         Grid.Column="1"
                                         Click="OnCopyReferenceClick"
                                         VerticalAlignment="Center">
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <FontIcon Glyph="&#xE8C8;" FontSize="13" />
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon Glyph="&#xE8C8;" FontSize="14" />
                                             <TextBlock x:Name="CopyReferenceButtonText" Text="Kopieer" />
                                         </StackPanel>
                                     </Button>

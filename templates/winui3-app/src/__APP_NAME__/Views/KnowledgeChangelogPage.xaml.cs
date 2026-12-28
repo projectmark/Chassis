@@ -90,10 +90,10 @@ public sealed partial class KnowledgeChangelogPage : Page
             var pill = new Button
             {
                 Content = category,
-                CornerRadius = new CornerRadius(14),
+                CornerRadius = new CornerRadius(16),
                 Padding = new Thickness(12, 4, 12, 4),
-                MinHeight = 28,
-                FontSize = 12.5,
+                MinHeight = 32,
+                FontSize = 12,
                 Tag = category
             };
 
@@ -209,8 +209,8 @@ public sealed partial class KnowledgeChangelogPage : Page
 
             var dot = new Ellipse
             {
-                Width = 9,
-                Height = 9,
+                Width = 8,
+                Height = 8,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Fill = release.IsCurrent
                     ? ThemeService.GetThemeBrush(this, "ChassisAccentBrush")
@@ -241,28 +241,37 @@ public sealed partial class KnowledgeChangelogPage : Page
                 Background = ThemeService.GetThemeBrush(this, "ChassisCardBackgroundBrush"),
                 BorderBrush = ThemeService.GetThemeBrush(this, "ChassisCardBorderBrush"),
                 BorderThickness = new Thickness(1),
-                CornerRadius = new CornerRadius(10),
-                Padding = new Thickness(22, 18, 22, 20)
+                CornerRadius = new CornerRadius(8),
+                Padding = new Thickness(20)
             };
 
-            var cardContent = new StackPanel { Spacing = 14 };
+            var cardContent = new StackPanel { Spacing = 12 };
 
             // Kopregel: versie + optionele 'Huidige Release'-badge + datum
             var header = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
-                Spacing = 10,
+                Spacing = 12,
                 VerticalAlignment = VerticalAlignment.Center
             };
 
             string versionText = release.Version.StartsWith('v') ? release.Version : $"v{release.Version}";
-            header.Children.Add(new TextBlock
+            var versionTextBlock = new TextBlock
             {
                 Text = versionText,
-                FontSize = 18,
-                FontWeight = FontWeights.SemiBold,
                 VerticalAlignment = VerticalAlignment.Center
-            });
+            };
+            if (Application.Current.Resources.TryGetValue("SubtitleTextBlockStyle", out object? subtitleStyleObj)
+                && subtitleStyleObj is Style subtitleStyle)
+            {
+                versionTextBlock.Style = subtitleStyle;
+            }
+            else
+            {
+                versionTextBlock.FontSize = 20;
+                versionTextBlock.FontWeight = FontWeights.SemiBold;
+            }
+            header.Children.Add(versionTextBlock);
 
             if (release.IsCurrent)
             {
@@ -272,12 +281,12 @@ public sealed partial class KnowledgeChangelogPage : Page
                     BorderBrush = ThemeService.GetThemeBrush(this, "ChassisActivePillBorderBrush"),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(12),
-                    Padding = new Thickness(10, 3, 10, 3),
+                    Padding = new Thickness(8, 4, 8, 4),
                     VerticalAlignment = VerticalAlignment.Center,
                     Child = new TextBlock
                     {
                         Text = "Huidige Release",
-                        FontSize = 11.5,
+                        FontSize = 12,
                         FontWeight = FontWeights.SemiBold,
                         Foreground = ThemeService.GetThemeBrush(this, "ChassisActivePillForegroundBrush")
                     }
@@ -287,15 +296,15 @@ public sealed partial class KnowledgeChangelogPage : Page
             header.Children.Add(new TextBlock
             {
                 Text = release.Date,
-                FontSize = 12.5,
-                Opacity = 0.68,
+                FontSize = 12,
+                Foreground = ThemeService.GetThemeBrush(this, "TextFillColorSecondaryBrush"),
                 VerticalAlignment = VerticalAlignment.Center
             });
 
             cardContent.Children.Add(header);
 
             // Items met gekleurde categorie-tags (Toegevoegd / Gewijzigd / Opgelost)
-            var itemsPanel = new StackPanel { Spacing = 9 };
+            var itemsPanel = new StackPanel { Spacing = 8 };
             foreach (var item in release.Items)
             {
                 var itemGrid = new Grid
@@ -314,14 +323,14 @@ public sealed partial class KnowledgeChangelogPage : Page
                     Background = ThemeService.GetThemeBrush(this, bgKey),
                     BorderBrush = ThemeService.GetThemeBrush(this, borderKey),
                     BorderThickness = new Thickness(1),
-                    CornerRadius = new CornerRadius(5),
-                    Padding = new Thickness(8, 2, 8, 2),
+                    CornerRadius = new CornerRadius(4),
+                    Padding = new Thickness(8, 4, 8, 4),
                     HorizontalAlignment = HorizontalAlignment.Left,
                     VerticalAlignment = VerticalAlignment.Top,
                     Child = new TextBlock
                     {
                         Text = item.Category,
-                        FontSize = 11.5,
+                        FontSize = 12,
                         FontWeight = FontWeights.SemiBold,
                         Foreground = ThemeService.GetThemeBrush(this, fgKey)
                     }
@@ -332,7 +341,7 @@ public sealed partial class KnowledgeChangelogPage : Page
                 var description = new TextBlock
                 {
                     Text = item.Text,
-                    FontSize = 13.5,
+                    FontSize = 14,
                     LineHeight = 20,
                     TextWrapping = TextWrapping.Wrap,
                     VerticalAlignment = VerticalAlignment.Center

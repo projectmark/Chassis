@@ -4,9 +4,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!--
-        Chassis Theme Tokens (Fluent Design 2)
-        Standaard volgt elke app de Windows 11 systeem-accentkleur.
-        Optionele app-accent override: pas alleen de 2 onderstaande brushes aan als een app een eigen merkkleur heeft.
+        Chassis Theme Tokens (Fluent Design 2 — fluent2.microsoft.design)
+        Standaard volgt elke app de Windows 11 systeem-accentkleur en native alias-tokens.
+        Optionele app-accent override: pas alleen de accent-brushes hieronder aan als een app een eigen merkkleur heeft.
     -->
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
@@ -15,13 +15,13 @@
             <SolidColorBrush x:Key="ChassisAccentSoftBackgroundBrush" Color="{ThemeResource SystemAccentColorLight3}" Opacity="0.32" />
             <SolidColorBrush x:Key="ChassisAccentSoftBorderBrush" Color="{ThemeResource SystemAccentColor}" Opacity="0.38" />
 
-            <!-- Oppervlakken & randen -->
-            <SolidColorBrush x:Key="ChassisCardBackgroundBrush" Color="#F2FFFFFF" />
-            <SolidColorBrush x:Key="ChassisCardBorderBrush" Color="#18000000" />
-            <SolidColorBrush x:Key="ChassisPillBackgroundBrush" Color="#F5FFFFFF" />
-            <SolidColorBrush x:Key="ChassisPillBorderBrush" Color="#1F000000" />
-            <SolidColorBrush x:Key="ChassisSubtleDividerBrush" Color="#14000000" />
-            <SolidColorBrush x:Key="ChassisReferenceSurfaceBrush" Color="#0A000000" />
+            <!-- Oppervlakken & randen (verankerd op Fluent 2-aliastokens) -->
+            <SolidColorBrush x:Key="ChassisCardBackgroundBrush" Color="{ThemeResource CardBackgroundFillColorDefault}" />
+            <SolidColorBrush x:Key="ChassisCardBorderBrush" Color="{ThemeResource CardStrokeColorDefault}" />
+            <SolidColorBrush x:Key="ChassisPillBackgroundBrush" Color="{ThemeResource ControlFillColorDefault}" />
+            <SolidColorBrush x:Key="ChassisPillBorderBrush" Color="{ThemeResource ControlStrokeColorDefault}" />
+            <SolidColorBrush x:Key="ChassisSubtleDividerBrush" Color="{ThemeResource DividerStrokeColorDefault}" />
+            <SolidColorBrush x:Key="ChassisReferenceSurfaceBrush" Color="{ThemeResource CardBackgroundFillColorSecondary}" />
 
             <!-- Navigatie- en switcher-pills -->
             <SolidColorBrush x:Key="ChassisActivePillBackgroundBrush" Color="{ThemeResource SystemAccentColor}" Opacity="0.14" />
@@ -32,7 +32,7 @@
             <SolidColorBrush x:Key="ChassisStatusOnlineBrush" Color="#1E8E3E" />
 
             <!-- Changelog tijdlijn & categorie-tags -->
-            <SolidColorBrush x:Key="ChassisTimelineLineBrush" Color="#22000000" />
+            <SolidColorBrush x:Key="ChassisTimelineLineBrush" Color="{ThemeResource DividerStrokeColorDefault}" />
             <SolidColorBrush x:Key="ChassisTimelineDotIdleBrush" Color="#757575" />
 
             <SolidColorBrush x:Key="TagAddedForegroundBrush" Color="#18794E" />
@@ -54,13 +54,13 @@
             <SolidColorBrush x:Key="ChassisAccentSoftBackgroundBrush" Color="{ThemeResource SystemAccentColor}" Opacity="0.22" />
             <SolidColorBrush x:Key="ChassisAccentSoftBorderBrush" Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.45" />
 
-            <!-- Oppervlakken & randen -->
-            <SolidColorBrush x:Key="ChassisCardBackgroundBrush" Color="#12FFFFFF" />
-            <SolidColorBrush x:Key="ChassisCardBorderBrush" Color="#1FFFFFFF" />
-            <SolidColorBrush x:Key="ChassisPillBackgroundBrush" Color="#1AFFFFFF" />
-            <SolidColorBrush x:Key="ChassisPillBorderBrush" Color="#26FFFFFF" />
-            <SolidColorBrush x:Key="ChassisSubtleDividerBrush" Color="#18FFFFFF" />
-            <SolidColorBrush x:Key="ChassisReferenceSurfaceBrush" Color="#16FFFFFF" />
+            <!-- Oppervlakken & randen (verankerd op Fluent 2-aliastokens) -->
+            <SolidColorBrush x:Key="ChassisCardBackgroundBrush" Color="{ThemeResource CardBackgroundFillColorDefault}" />
+            <SolidColorBrush x:Key="ChassisCardBorderBrush" Color="{ThemeResource CardStrokeColorDefault}" />
+            <SolidColorBrush x:Key="ChassisPillBackgroundBrush" Color="{ThemeResource ControlFillColorDefault}" />
+            <SolidColorBrush x:Key="ChassisPillBorderBrush" Color="{ThemeResource ControlStrokeColorDefault}" />
+            <SolidColorBrush x:Key="ChassisSubtleDividerBrush" Color="{ThemeResource DividerStrokeColorDefault}" />
+            <SolidColorBrush x:Key="ChassisReferenceSurfaceBrush" Color="{ThemeResource CardBackgroundFillColorSecondary}" />
 
             <!-- Navigatie- en switcher-pills -->
             <SolidColorBrush x:Key="ChassisActivePillBackgroundBrush" Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.22" />
@@ -71,7 +71,7 @@
             <SolidColorBrush x:Key="ChassisStatusOnlineBrush" Color="#4ADE80" />
 
             <!-- Changelog tijdlijn & categorie-tags -->
-            <SolidColorBrush x:Key="ChassisTimelineLineBrush" Color="#26FFFFFF" />
+            <SolidColorBrush x:Key="ChassisTimelineLineBrush" Color="{ThemeResource DividerStrokeColorDefault}" />
             <SolidColorBrush x:Key="ChassisTimelineDotIdleBrush" Color="#9A9A9A" />
 
             <SolidColorBrush x:Key="TagAddedForegroundBrush" Color="#6EE7B7" />
@@ -86,14 +86,53 @@
             <SolidColorBrush x:Key="TagFixedBorderBrush" Color="#B8C446" />
             <SolidColorBrush x:Key="TagFixedBackgroundBrush" Color="#1AB8C446" />
         </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <!-- Accent -->
+            <SolidColorBrush x:Key="ChassisAccentBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="ChassisAccentSoftBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="ChassisAccentSoftBorderBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+
+            <!-- Oppervlakken & randen -->
+            <SolidColorBrush x:Key="ChassisCardBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="ChassisCardBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="ChassisPillBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="ChassisPillBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="ChassisSubtleDividerBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="ChassisReferenceSurfaceBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+
+            <!-- Navigatie- en switcher-pills -->
+            <SolidColorBrush x:Key="ChassisActivePillBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="ChassisActivePillBorderBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="ChassisActivePillForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+
+            <!-- Statusstip in topbar -->
+            <SolidColorBrush x:Key="ChassisStatusOnlineBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+
+            <!-- Changelog tijdlijn & categorie-tags -->
+            <SolidColorBrush x:Key="ChassisTimelineLineBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="ChassisTimelineDotIdleBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+
+            <SolidColorBrush x:Key="TagAddedForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TagAddedBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TagAddedBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+
+            <SolidColorBrush x:Key="TagChangedForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TagChangedBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TagChangedBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+
+            <SolidColorBrush x:Key="TagFixedForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TagFixedBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TagFixedBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
-    <!-- Gedeelde kaarten- en pil-stijlen -->
+    <!-- Gedeelde kaarten- en pil-stijlen (Fluent 2: OverlayCornerRadius=8, ControlCornerRadius=4, 4 px-raster) -->
     <Style x:Key="ChassisCardStyle" TargetType="Border">
         <Setter Property="Background" Value="{ThemeResource ChassisCardBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{ThemeResource ChassisCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
         <Setter Property="Padding" Value="20" />
     </Style>
 
@@ -101,21 +140,21 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="12,4" />
         <Setter Property="MinHeight" Value="32" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="14" />
     </Style>
 
     <Style x:Key="ChassisTitleHelpButtonStyle" TargetType="Button">
         <Setter Property="Background" Value="{ThemeResource ChassisPillBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{ThemeResource ChassisPillBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Width" Value="30" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Width" Value="32" />
         <Setter Property="Height" Value="28" />
         <Setter Property="Padding" Value="0" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
 
@@ -124,8 +163,8 @@
         <Setter Property="BorderBrush" Value="{ThemeResource ChassisPillBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="16" />
-        <Setter Property="Padding" Value="16,6" />
+        <Setter Property="Padding" Value="16,4" />
         <Setter Property="MinHeight" Value="32" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="14" />
     </Style>
 </ResourceDictionary>

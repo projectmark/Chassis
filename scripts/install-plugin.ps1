@@ -94,6 +94,16 @@ if (Test-Path $agentsPath) {
     }
 }
 
+# Self-audit 4: Fluent 2-conformatie van templates/winui3-app
+$fluentAuditScript = Join-Path $sourceRoot 'scripts\audit-fluent2.ps1'
+$templateDir = Join-Path $sourceRoot 'templates\winui3-app'
+if ((Test-Path $fluentAuditScript) -and (Test-Path $templateDir)) {
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $fluentAuditScript -ProjectDir $templateDir -Strict
+    if ($LASTEXITCODE -ne 0) {
+        throw "Fluent 2 self-audit op templates\winui3-app is mislukt (exit code $LASTEXITCODE)."
+    }
+}
+
 $includeItems = @(
     'plugin.json',
     'README.md',

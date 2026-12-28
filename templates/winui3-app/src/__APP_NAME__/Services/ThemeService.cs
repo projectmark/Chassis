@@ -52,13 +52,20 @@ public sealed class ThemeService
 
     public static Microsoft.UI.Xaml.Media.Brush GetThemeBrush(FrameworkElement scope, string resourceKey)
     {
-        string themeKey = scope.ActualTheme == ElementTheme.Dark ? "Dark" : "Light";
+        bool isHighContrast = new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast;
+        string fallbackThemeKey = scope.ActualTheme == ElementTheme.Dark ? "Dark" : "Light";
+        string[] candidateKeys = isHighContrast
+            ? ["HighContrast", fallbackThemeKey]
+            : [fallbackThemeKey];
 
-        foreach (var dict in Application.Current.Resources.MergedDictionaries)
+        foreach (string themeKey in candidateKeys)
         {
-            if (TryFindInThemeDictionaries(dict, themeKey, resourceKey, out var brush))
+            foreach (var dict in Application.Current.Resources.MergedDictionaries)
             {
-                return brush;
+                if (TryFindInThemeDictionaries(dict, themeKey, resourceKey, out var brush))
+                {
+                    return brush;
+                }
             }
         }
 
