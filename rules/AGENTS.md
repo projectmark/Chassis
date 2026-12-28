@@ -1,18 +1,20 @@
-# Chassis — Windows 11 App Blueprint Rules
+# Chassis — Windows 11 App Blueprint & Universal Recipes
 
 ## Scope (strikt)
-Alleen actief bij `.chassis.json`, een WinUI 3 `.csproj` (`<UseWinUI>true</UseWinUI>`) of een expliciete **Chassis**-appvraag. **Negeer volledig in alle andere projecten.**
+- **WinUI 3 / `.NET 10` / Fluent 2 / 2-laags topbar:** uitsluitend actief bij `.chassis.json` met `"projectType": "winui3"` (of zonder `projectType`, voor `v0.2.0`-compatibiliteit), een WinUI 3 `.csproj` (`<UseWinUI>true</UseWinUI>`) of een expliciete Windows 11 / WinUI 3 Chassis-vraag.
+- **Universeel (`"projectType": "generic"`):** negeer alle WinUI 3-, `.NET 10`- en Fluent 2-regels volledig; volg alleen `## Actieve Chassis-regels` in project-`AGENTS.md` en het aangeroepen Chassis-command.
+- **Overige projecten** (zonder `.chassis.json` of WinUI 3): negeer volledig tenzij een Chassis-command wordt aangeroepen.
 
-## Bouwstijl & Token-efficiëntie
+## Bouwstijl & Token-efficiëntie (WinUI 3)
 - Doelgericht, lage memory-/disk-footprint, native Windows API's boven abstractie/boilerplate.
 - **Sessie-start:** lees eerst project-`AGENTS.md` (en hooguit `git log -n 5 --oneline`); scan nooit blind `bin/`/`obj/`/`publish/`.
 - **Anti-bloat:** geen zware MVVM-/DI-frameworks of telemetrie-SDK's als code-behind of een simpele service volstaat. Gebruik `System.Text.Json` source generation.
 - **Afbakening:** vraag alleen door bij onduidelijke domeinlogica, externe API's of afwijkende licentie/versie; val visueel terug op de Chassis-template.
 
-## Technische standaard
+## Technische standaard (WinUI 3)
 - **Stack:** WinUI 3 op **.NET 10 LTS** (`net10.0-windows10.0.19041.0`).
 - **AV-veilig & Store-ready:** Unpackaged `.exe` (`WindowsPackageType=None`, `SelfContained=true`, `WindowsAppSDKSelfContained=true`). **Verboden:** `PublishSingleFile=true`, `EnableCompressionInSingleFile=true`, packers (UPX), obfuscatoren. Vereist: PE-metadata in `Directory.Build.props`, `app.manifest` (`asInvoker`, `PerMonitorV2`) en data via `AppPaths`.
-- **Licentie & SemVer:** **GNU GPLv3** (`LICENSE` + SPDX-header `// Copyright (c) <jaar> <auteur> — GPL-3.0-or-later`). Houd `MAJOR.MINOR.PATCH` synchroon in `Directory.Build.props`, `.chassis.json`, `Data/changelog.json` en `AGENTS.md`.
+- **Licentie & SemVer:** standaard **GNU GPLv3** (`LICENSE` + SPDX-header `// Copyright (c) <jaar> <auteur> — GPL-3.0-or-later`), tenzij via `Set-License` een andere licentie in `.chassis.json` staat. Houd `MAJOR.MINOR.PATCH` synchroon in `Directory.Build.props`, `.chassis.json`, `Data/changelog.json` en `AGENTS.md`.
 
 ## Fluent Design 2 (strikt — https://fluent2.microsoft.design)
 - **Oppervlakken:** `<MicaBackdrop Kind="BaseAlt" />` + rustige gelaagde kaarten met `1 px` stroke (`ChassisCardStyle` / ThemeResources); geen harde randen of zware schaduwen.

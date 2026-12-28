@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Valideert een Chassis Windows 11-project (JSON-schema's, SemVer, LICENSE en AV-veilige .csproj-regels).
+    Valideert een Chassis-project (winui3 of generic): JSON-schema's, SemVer, LICENSE, recepten en AV-veilige .csproj-regels.
 #>
 [CmdletBinding()]
 param(
@@ -15,30 +15,95 @@ $warnings = New-Object System.Collections.Generic.List[string]
 function Add-Error([string]$msg) { $errors.Add($msg) }
 function Add-Warn([string]$msg) { $warnings.Add($msg) }
 
+function Get-JsonProp($obj, [string]$name, $default = $null) {
+    if ($null -eq $obj) { return $default }
+    $prop = $obj.PSObject.Properties[$name]
+    if ($null -ne $prop -and $null -ne $prop.Value) { return $prop.Value }
+    return $default
+}
+
 # 1. Controleer .chassis.json
 $chassisPath = Join-Path $root '.chassis.json'
 $chassis = $null
+$projectType = 'winui3'
+$recipes = @()
+$licenseId = ''
+
 if (-not (Test-Path $chassisPath)) {
     Add-Error "Ontbrekend bestand: .chassis.json in $root"
 } else {
     try {
         $chassis = Get-Content -Raw -Encoding UTF8 $chassisPath | ConvertFrom-Json
-        if ($chassis.version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
-            Add-Error "Ongeldige SemVer-versie in .chassis.json: '$($chassis.version)'"
+        $rawVersion = [string](Get-JsonProp $chassis 'version' '')
+        if ($rawVersion -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+            Add-Error "Ongeldige SemVer-versie in .chassis.json: '$rawVersion'"
         }
+
+        $rawType = [string](Get-JsonProp $chassis 'projectType' 'winui3')
+        if ($rawType -notin @('winui3', 'generic')) {
+            Add-Error "Ongeldig projectType in .chassis.json: '$rawType' (verwacht 'winui3' of 'generic')."
+        } else {
+            $projectType = $rawType
+        }
+
+        $rawRecipes = Get-JsonProp $chassis 'recipes' @()
+        if ($null -ne $rawRecipes) {
+            $recipes = @($rawRecipes | ForEach-Object { [string]$_ })
+        }
+
+        $licenseId = [string](Get-JsonProp $chassis 'license' '')
     } catch {
         Add-Error "Ongeldige JSON in .chassis.json: $($_.Exception.Message)"
     }
 }
 
-# 2. Controleer LICENSE (GPLv3) en project-AGENTS.md
+if ($projectType -eq 'winui3' -and [string]::IsNullOrWhiteSpace($licenseId)) {
+    $licenseId = 'GPL-3.0-or-later'
+}
+
+# 2. Controleer LICENSE (dynamisch op basis van gekozen licentie) en project-AGENTS.md
 $licensePath = Join-Path $root 'LICENSE'
-if (-not (Test-Path $licensePath)) {
-    Add-Error "Ontbrekend bestand: LICENSE (GPLv3 vereist)"
-} else {
-    $licText = Get-Content -Raw -Encoding UTF8 $licensePath
-    if ($licText -notmatch 'GNU GENERAL PUBLIC LICENSE' -and $licText -notmatch 'GPLv3' -and $licText -notmatch 'GPL-3\.0') {
-        Add-Warn "LICENSE lijkt geen GNU GPLv3-licentie te bevatten."
+$requireLicense = ($projectType -eq 'winui3') -or ($recipes -contains 'set-license') -or (-not [string]::IsNullOrWhiteSpace($licenseId))
+if ($requireLicense) {
+    if (-not (Test-Path $licensePath)) {
+        $label = if ($licenseId) { $licenseId } else { 'vereist' }
+        Add-Error "Ontbrekend bestand: LICENSE ($label)"
+    } else {
+        $licText = Get-Content -Raw -Encoding UTF8 $licensePath
+        if ([string]::IsNullOrWhiteSpace($licText)) {
+            Add-Error "LICENSE is leeg."
+        } else {
+            switch ($licenseId) {
+                { $_ -in @('GPL-3.0-or-later', 'GPL-3.0') } {
+                    if ($licText -notmatch 'GNU GENERAL PUBLIC LICENSE|GPLv3|GPL-3\.0') {
+                        Add-Warn "LICENSE lijkt geen GNU GPLv3-licentie ($licenseId) te bevatten."
+                    }
+                }
+                'MIT' {
+                    if ($licText -notmatch 'MIT License|Permission is hereby granted, free of charge') {
+                        Add-Warn "LICENSE lijkt geen MIT-licentie te bevatten."
+                    }
+                }
+                'Apache-2.0' {
+                    if ($licText -notmatch 'Apache License') {
+                        Add-Warn "LICENSE lijkt geen Apache 2.0-licentie te bevatten."
+                    }
+                }
+                { $_ -in @('CC-BY-SA-4.0', 'CC-BY-NC-SA-4.0') } {
+                    if ($licText -notmatch 'Creative Commons|CC BY') {
+                        Add-Warn "LICENSE lijkt geen Creative Commons-licentie ($licenseId) te bevatten."
+                    }
+                }
+                'LicenseRef-Proprietary' {
+                    # Al gecontroleerd op niet-leeg
+                }
+                default {
+                    if (-not [string]::IsNullOrWhiteSpace($licenseId)) {
+                        Add-Warn "Onbekende licentie-id '$licenseId' in .chassis.json; inhoud van LICENSE niet automatisch herkend."
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -47,121 +112,190 @@ if (-not (Test-Path $projectAgentsPath)) {
     Add-Warn "Ontbrekend bestand: AGENTS.md in projectroot (aanbevolen voor token-efficiënte sessie-overdracht)."
 }
 
-# 3. Controleer changelog.json
-$changelogRel = if ($chassis -and $chassis.dataFiles.changelog) { $chassis.dataFiles.changelog } else { '' }
-$changelogPath = if ($changelogRel) { Join-Path $root $changelogRel } else { '' }
-if (-not $changelogPath -or -not (Test-Path $changelogPath)) {
-    Add-Error "changelog.json niet gevonden ($changelogPath)"
-} else {
-    try {
-        $cl = Get-Content -Raw -Encoding UTF8 $changelogPath | ConvertFrom-Json
-        if (-not $cl.releases -or $cl.releases.Count -eq 0) {
-            Add-Error "changelog.json moet minstens één release bevatten."
-        } else {
-            $currentCount = @($cl.releases | Where-Object { $_.isCurrent -eq $true }).Count
-            if ($currentCount -ne 1) {
-                Add-Error "changelog.json moet precies één release met isCurrent=true hebben (gevonden: $currentCount)."
-            } elseif ($cl.releases[0].isCurrent -ne $true) {
-                Add-Error "changelog.json moet de bovenste release als isCurrent=true hebben."
-            }
+if ($projectType -eq 'winui3') {
+    # 3. Controleer changelog.json
+    $dataFiles = Get-JsonProp $chassis 'dataFiles' $null
+    $changelogRel = [string](Get-JsonProp $dataFiles 'changelog' '')
+    $changelogPath = if ($changelogRel) { Join-Path $root $changelogRel } else { '' }
+    if (-not $changelogPath -or -not (Test-Path $changelogPath)) {
+        Add-Error "changelog.json niet gevonden ($changelogPath)"
+    } else {
+        try {
+            $cl = Get-Content -Raw -Encoding UTF8 $changelogPath | ConvertFrom-Json
+            if (-not $cl.releases -or $cl.releases.Count -eq 0) {
+                Add-Error "changelog.json moet minstens één release bevatten."
+            } else {
+                $currentCount = @($cl.releases | Where-Object { $_.isCurrent -eq $true }).Count
+                if ($currentCount -ne 1) {
+                    Add-Error "changelog.json moet precies één release met isCurrent=true hebben (gevonden: $currentCount)."
+                } elseif ($cl.releases[0].isCurrent -ne $true) {
+                    Add-Error "changelog.json moet de bovenste release als isCurrent=true hebben."
+                }
 
-            $allowedTags = @('Toegevoegd', 'Gewijzigd', 'Opgelost')
-            foreach ($rel in $cl.releases) {
-                if ($rel.version -notmatch '^v?\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
-                    Add-Error "Ongeldige SemVer in changelog release: '$($rel.version)'"
-                }
-                if ($rel.date -notmatch '^\d{2}-\d{2}-\d{4}$') {
-                    Add-Warn "Datumformaat in release '$($rel.version)' wijkt af van dd-MM-yyyy: '$($rel.date)'"
-                }
-                foreach ($item in $rel.items) {
-                    if ($allowedTags -notcontains $item.category) {
-                        Add-Error "Onbekende changelog-categorie '$($item.category)' in release '$($rel.version)'. Gebruik: Toegevoegd, Gewijzigd of Opgelost."
+                $allowedTags = @('Toegevoegd', 'Gewijzigd', 'Opgelost')
+                foreach ($rel in $cl.releases) {
+                    if ($rel.version -notmatch '^v?\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+                        Add-Error "Ongeldige SemVer in changelog release: '$($rel.version)'"
                     }
-                    if ([string]::IsNullOrWhiteSpace($item.text)) {
-                        Add-Error "Lege changelog-beschrijving in release '$($rel.version)'."
+                    if ($rel.date -notmatch '^\d{2}-\d{2}-\d{4}$') {
+                        Add-Warn "Datumformaat in release '$($rel.version)' wijkt af van dd-MM-yyyy: '$($rel.date)'"
+                    }
+                    foreach ($item in $rel.items) {
+                        if ($allowedTags -notcontains $item.category) {
+                            Add-Error "Onbekende changelog-categorie '$($item.category)' in release '$($rel.version)'. Gebruik: Toegevoegd, Gewijzigd of Opgelost."
+                        }
+                        if ([string]::IsNullOrWhiteSpace($item.text)) {
+                            Add-Error "Lege changelog-beschrijving in release '$($rel.version)'."
+                        }
                     }
                 }
-            }
 
-            if ($chassis -and $cl.releases[0].version.TrimStart('v') -ne $chassis.version) {
-                Add-Warn "Nieuwste changelog-release ($($cl.releases[0].version)) komt niet overeen met .chassis.json ($($chassis.version))."
+                $chassisVer = [string](Get-JsonProp $chassis 'version' '')
+                if ($chassisVer -and $cl.releases[0].version.TrimStart('v') -ne $chassisVer) {
+                    Add-Warn "Nieuwste changelog-release ($($cl.releases[0].version)) komt niet overeen met .chassis.json ($chassisVer)."
+                }
+            }
+        } catch {
+            Add-Error "Ongeldige JSON in changelog.json: $($_.Exception.Message)"
+        }
+    }
+
+    # 4. Controleer faq.json
+    $faqRel = [string](Get-JsonProp $dataFiles 'faq' '')
+    $faqPath = if ($faqRel) { Join-Path $root $faqRel } else { '' }
+    if (-not $faqPath -or -not (Test-Path $faqPath)) {
+        Add-Error "faq.json niet gevonden ($faqPath)"
+    } else {
+        try {
+            $faq = Get-Content -Raw -Encoding UTF8 $faqPath | ConvertFrom-Json
+            if (-not $faq.categories -or $faq.categories.Count -eq 0) {
+                Add-Error "faq.json moet minstens één categorie bevatten (met 'Alle' vooraan)."
+            } elseif ($faq.categories[0] -ne 'Alle') {
+                Add-Warn "Eerste categorie in faq.json is bij voorkeur 'Alle'."
+            }
+            $seenIds = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)
+            foreach ($art in $faq.articles) {
+                if ([string]::IsNullOrWhiteSpace($art.id)) {
+                    Add-Error "Een artikel in faq.json mist een geldig 'id'."
+                } elseif (-not $seenIds.Add($art.id)) {
+                    Add-Error "Dubbel artikel-id in faq.json: '$($art.id)'"
+                }
+                if ([string]::IsNullOrWhiteSpace($art.summary)) {
+                    Add-Warn "Artikel '$($art.id)' in faq.json mist een korte 'summary'."
+                }
+                if ([string]::IsNullOrWhiteSpace($art.title) -or [string]::IsNullOrWhiteSpace($art.body)) {
+                    Add-Error "Artikel '$($art.id)' in faq.json mist title of body."
+                }
+                if ($faq.categories -and ($faq.categories -notcontains $art.category)) {
+                    Add-Error "Artikel '$($art.id)' gebruikt categorie '$($art.category)' die ontbreekt in faq.categories."
+                }
+            }
+        } catch {
+            Add-Error "Ongeldige JSON in faq.json: $($_.Exception.Message)"
+        }
+    }
+
+    # 5. Controleer Directory.Build.props SemVer-synchronisatie
+    $propsPath = Join-Path $root 'Directory.Build.props'
+    if ($chassis -and (Test-Path $propsPath)) {
+        try {
+            [xml]$propsXml = Get-Content -Raw -Encoding UTF8 $propsPath
+            $prefix = ($propsXml.Project.PropertyGroup.VersionPrefix | Where-Object { $_ } | Select-Object -First 1)
+            $suffix = ($propsXml.Project.PropertyGroup.VersionSuffix | Where-Object { $null -ne $_ } | Select-Object -First 1)
+            if ($prefix) {
+                $prefix = $prefix.Trim()
+                $suffix = if ($suffix) { $suffix.Trim() } else { '' }
+                $propsVersion = if ($suffix) { "$prefix-$suffix" } else { $prefix }
+                $chassisVer = [string](Get-JsonProp $chassis 'version' '')
+                if ($propsVersion -ne $chassisVer) {
+                    Add-Warn "Directory.Build.props versie ($propsVersion) komt niet overeen met .chassis.json ($chassisVer)."
+                }
+            }
+        } catch {
+            Add-Warn "Kon Directory.Build.props niet lezen: $($_.Exception.Message)"
+        }
+    }
+
+    # 6. Controleer .csproj (WinUI 3, .NET 10, AV-veiligheid)
+    $csprojFiles = Get-ChildItem -Path $root -Filter '*.csproj' -Recurse -ErrorAction SilentlyContinue
+    if ($csprojFiles.Count -eq 0) {
+        Add-Error "Geen .csproj-bestand gevonden in $root"
+    } else {
+        foreach ($proj in $csprojFiles) {
+            $xmlText = Get-Content -Raw -Encoding UTF8 $proj.FullName
+            if ($xmlText -notmatch '<TargetFramework>net10\.0-windows') {
+                Add-Warn "$($proj.Name) target geen net10.0-windows*"
+            }
+            if ($xmlText -match '<PublishSingleFile>\s*true\s*</PublishSingleFile>') {
+                Add-Error "$($proj.Name) heeft PublishSingleFile=true aanstaan (verboden i.v.m. AV false positives)."
+            }
+            if ($xmlText -match '<EnableCompressionInSingleFile>\s*true\s*</EnableCompressionInSingleFile>') {
+                Add-Error "$($proj.Name) heeft EnableCompressionInSingleFile=true aanstaan (verboden i.v.m. AV false positives)."
             }
         }
-    } catch {
-        Add-Error "Ongeldige JSON in changelog.json: $($_.Exception.Message)"
     }
-}
-
-# 4. Controleer faq.json
-$faqRel = if ($chassis -and $chassis.dataFiles.faq) { $chassis.dataFiles.faq } else { '' }
-$faqPath = if ($faqRel) { Join-Path $root $faqRel } else { '' }
-if (-not $faqPath -or -not (Test-Path $faqPath)) {
-    Add-Error "faq.json niet gevonden ($faqPath)"
 } else {
-    try {
-        $faq = Get-Content -Raw -Encoding UTF8 $faqPath | ConvertFrom-Json
-        if (-not $faq.categories -or $faq.categories.Count -eq 0) {
-            Add-Error "faq.json moet minstens één categorie bevatten (met 'Alle' vooraan)."
-        } elseif ($faq.categories[0] -ne 'Alle') {
-            Add-Warn "Eerste categorie in faq.json is bij voorkeur 'Alle'."
-        }
-        $seenIds = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)
-        foreach ($art in $faq.articles) {
-            if ([string]::IsNullOrWhiteSpace($art.id)) {
-                Add-Error "Een artikel in faq.json mist een geldig 'id'."
-            } elseif (-not $seenIds.Add($art.id)) {
-                Add-Error "Dubbel artikel-id in faq.json: '$($art.id)'"
-            }
-            if ([string]::IsNullOrWhiteSpace($art.summary)) {
-                Add-Warn "Artikel '$($art.id)' in faq.json mist een korte 'summary'."
-            }
-            if ([string]::IsNullOrWhiteSpace($art.title) -or [string]::IsNullOrWhiteSpace($art.body)) {
-                Add-Error "Artikel '$($art.id)' in faq.json mist title of body."
-            }
-            if ($faq.categories -and ($faq.categories -notcontains $art.category)) {
-                Add-Error "Artikel '$($art.id)' gebruikt categorie '$($art.category)' die ontbreekt in faq.categories."
-            }
-        }
-    } catch {
-        Add-Error "Ongeldige JSON in faq.json: $($_.Exception.Message)"
-    }
-}
+    # Generic (non-WinUI 3): receptgestuurde controles
+    $chassisVer = [string](Get-JsonProp $chassis 'version' '')
+    $changelogMdPath = Join-Path $root 'CHANGELOG.md'
+    $checkSemver = ($recipes -contains 'semver') -or (Test-Path $changelogMdPath)
 
-# 5. Controleer Directory.Build.props SemVer-synchronisatie
-$propsPath = Join-Path $root 'Directory.Build.props'
-if ($chassis -and (Test-Path $propsPath)) {
-    try {
-        [xml]$propsXml = Get-Content -Raw -Encoding UTF8 $propsPath
-        $prefix = ($propsXml.Project.PropertyGroup.VersionPrefix | Where-Object { $_ } | Select-Object -First 1)
-        $suffix = ($propsXml.Project.PropertyGroup.VersionSuffix | Where-Object { $null -ne $_ } | Select-Object -First 1)
-        if ($prefix) {
-            $prefix = $prefix.Trim()
-            $suffix = if ($suffix) { $suffix.Trim() } else { '' }
-            $propsVersion = if ($suffix) { "$prefix-$suffix" } else { $prefix }
-            if ($propsVersion -ne $chassis.version) {
-                Add-Warn "Directory.Build.props versie ($propsVersion) komt niet overeen met .chassis.json ($($chassis.version))."
+    if ($checkSemver) {
+        if (-not (Test-Path $changelogMdPath)) {
+            Add-Error "Ontbrekend bestand: CHANGELOG.md (vereist voor recept 'semver')."
+        } elseif ($chassisVer) {
+            $clText = Get-Content -Raw -Encoding UTF8 $changelogMdPath
+            if ($clText -notmatch [regex]::Escape($chassisVer)) {
+                Add-Warn "CHANGELOG.md bevat de huidige versie '$chassisVer' uit .chassis.json nog niet."
             }
         }
-    } catch {
-        Add-Warn "Kon Directory.Build.props niet lezen: $($_.Exception.Message)"
-    }
-}
 
-# 6. Controleer .csproj (WinUI 3, .NET 10, AV-veiligheid)
-$csprojFiles = Get-ChildItem -Path $root -Filter '*.csproj' -Recurse -ErrorAction SilentlyContinue
-if ($csprojFiles.Count -eq 0) {
-    Add-Error "Geen .csproj-bestand gevonden in $root"
-} else {
-    foreach ($proj in $csprojFiles) {
-        $xmlText = Get-Content -Raw -Encoding UTF8 $proj.FullName
-        if ($xmlText -notmatch '<TargetFramework>net10\.0-windows') {
-            Add-Warn "$($proj.Name) target geen net10.0-windows*"
+        # Manifest-detectie voor SemVer-sync
+        $pkgPath = Join-Path $root 'package.json'
+        $pyprojectPath = Join-Path $root 'pyproject.toml'
+        $cargoPath = Join-Path $root 'Cargo.toml'
+        $versionFilePath = Join-Path $root 'VERSION'
+
+        if ((Test-Path $pkgPath) -and $chassisVer) {
+            try {
+                $pkg = Get-Content -Raw -Encoding UTF8 $pkgPath | ConvertFrom-Json
+                $pkgVer = [string](Get-JsonProp $pkg 'version' '')
+                if ($pkgVer -and $pkgVer -ne $chassisVer) {
+                    Add-Warn "package.json versie ($pkgVer) komt niet overeen met .chassis.json ($chassisVer)."
+                }
+            } catch {
+                Add-Warn "Kon package.json niet lezen: $($_.Exception.Message)"
+            }
+        } elseif ((Test-Path $pyprojectPath) -and $chassisVer) {
+            $pyText = Get-Content -Raw -Encoding UTF8 $pyprojectPath
+            if ($pyText -match '(?m)^version\s*=\s*"([^"]+)"') {
+                $pyVer = $Matches[1].Trim()
+                if ($pyVer -ne $chassisVer) {
+                    Add-Warn "pyproject.toml versie ($pyVer) komt niet overeen met .chassis.json ($chassisVer)."
+                }
+            }
+        } elseif ((Test-Path $cargoPath) -and $chassisVer) {
+            $cargoText = Get-Content -Raw -Encoding UTF8 $cargoPath
+            if ($cargoText -match '(?m)^version\s*=\s*"([^"]+)"') {
+                $cargoVer = $Matches[1].Trim()
+                if ($cargoVer -ne $chassisVer) {
+                    Add-Warn "Cargo.toml versie ($cargoVer) komt niet overeen met .chassis.json ($chassisVer)."
+                }
+            }
+        } elseif ((Test-Path $versionFilePath) -and $chassisVer) {
+            $fileVer = (Get-Content -Raw -Encoding UTF8 $versionFilePath).Trim().TrimStart('v')
+            if ($fileVer -and $fileVer -ne $chassisVer) {
+                Add-Warn "VERSION ($fileVer) komt niet overeen met .chassis.json ($chassisVer)."
+            }
         }
-        if ($xmlText -match '<PublishSingleFile>\s*true\s*</PublishSingleFile>') {
-            Add-Error "$($proj.Name) heeft PublishSingleFile=true aanstaan (verboden i.v.m. AV false positives)."
-        }
-        if ($xmlText -match '<EnableCompressionInSingleFile>\s*true\s*</EnableCompressionInSingleFile>') {
-            Add-Error "$($proj.Name) heeft EnableCompressionInSingleFile=true aanstaan (verboden i.v.m. AV false positives)."
+    }
+
+    $readmePath = Join-Path $root 'README.md'
+    $checkReadme = ($recipes -contains 'readme-structure') -or (Test-Path $readmePath)
+    if ($checkReadme -and (Test-Path $readmePath)) {
+        $readmeText = Get-Content -Raw -Encoding UTF8 $readmePath
+        if ($readmeText -notmatch '> \[!IMPORTANT\]') {
+            Add-Warn "README.md mist het '> [!IMPORTANT]' AI-disclaimerblok volgens de Chassis-standaard."
         }
     }
 }
@@ -178,5 +312,5 @@ if ($errors.Count -gt 0) {
     exit 1
 }
 
-Write-Host "[OK] Chassis-validatie geslaagd voor: $root" -ForegroundColor Green
+Write-Host "[OK] Chassis-validatie ($projectType) geslaagd voor: $root" -ForegroundColor Green
 exit 0

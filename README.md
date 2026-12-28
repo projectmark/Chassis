@@ -4,14 +4,14 @@
 
 # Chassis
 
-**De compacte, lichte Windows 11-appblauwdruk en Antigravity-plugin.**  
-Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2** met **Mica Alt**.
+**De Windows 11-appblauwdruk en universele projectrecepten voor Antigravity.**  
+Native **WinUI 3** op **.NET 10 LTS** (Fluent Design 2 met Mica Alt) én herbruikbare bouwblokken voor elk web-, site- of scriptproject.
 
 <p>
-  <img src="https://img.shields.io/badge/versie-0.2.0-0078D4?style=flat-square" alt="Versie 0.2.0" />
+  <img src="https://img.shields.io/badge/versie-0.3.0-0078D4?style=flat-square" alt="Versie 0.3.0" />
   <img src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11" />
   <img src="https://img.shields.io/badge/WinUI_3-.NET_10_LTS-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="WinUI 3 .NET 10 LTS" />
-  <img src="https://img.shields.io/badge/Design-Fluent_2-00B7C3?style=flat-square" alt="Fluent Design 2" />
+  <img src="https://img.shields.io/badge/Recepten-Universeel-00B7C3?style=flat-square" alt="Universele recepten" />
   <img src="https://img.shields.io/badge/Licentie-GPLv3-2EA44F?style=flat-square" alt="Licentie GPLv3" />
 </p>
 
@@ -27,32 +27,37 @@ Native **WinUI 3** op **.NET 10 LTS**, strikt volgens **Fluent Design 2** met **
 
 ---
 
-**Chassis** helpt je snel lichte Windows 11-desktopapps te bouwen zonder zware frameworks of overbodige standaardcode.
+**Chassis** helpt je snel lichte Windows 11-desktopapps én strak georganiseerde web- of scriptprojecten op te zetten en bij te houden.
 
 > [!IMPORTANT]
 > **Disclaimer AI-ontwikkeling:** **Chassis** en de apps die je ermee bouwt, komen hoofdzakelijk tot stand met AI (**Antigravity**). Door AI gegenereerde code kan onvoorziene fouten, logicafouten of beveiligingsrisico's bevatten. Test alle functies eerst in een veilige omgeving voordat je ze in productie gebruikt. De ontwikkelaar aanvaardt geen aansprakelijkheid voor systeeminstabiliteit of gegevensverlies door gebruik van deze software.
 
 ## 🌟 Highlights
 
-- **Tweelaagse, compacte Mica Alt-shell** — Aangepaste titelbalk met app-icoon, versie- en statusbadge, `?`-knop (`F1`), navigatieknoppen en directe schakeling tussen licht, donker en systeemthema zonder flitsen.
-- **Kennisbank, Changelog en Instellingen standaard inbegrepen** — Doorzoekbare artikelen, een verticale versietijdlijn in helder Nederlands voor eindgebruikers en basisinstellingen inclusief vensterpositie en -grootte.
-- **Zeven gerichte slashcommando's** — Volledige werkwijzen van projectopzet tot Kennisbank, changelog met semantische versienummering (SemVer), README, controle van de instellingenpagina en optionele Windows 11-recepten.
-- **Veilig voor virusscanners en klaar voor de Store** — Standaard een los uitvoerbaar bestand (`.exe`) zonder verpakking in één bestand of versluiering (obfuscatie), met volledige bestandsgegevens (PE-metadata) en klaar voor latere verspreiding via **MSIX en de Microsoft Store**.
-- **Zuinig tokengebruik** — Afgebakende Antigravity-regels (alleen actief in Chassis- en WinUI 3-projecten) en een compact overdrachtsbestand (`AGENTS.md`) per app.
+- **Windows 11 én universele projecten** — Kies met `/chassis-new-app` tussen een volledige WinUI 3-template (Mica Alt, Kennisbank, Changelog en Instellingen) of een lichte opzet voor web-, site- en overige projecten zonder dat WinUI 3-regels meelekken.
+- **Vijf universele projectrecepten** — Voeg via `/chassis-recipes` losse bouwblokken toe aan elk project: semantische versienummering (`SemVer`), automatische lokale Git-commits, licentiebeheer (`Set-License`), een GitHub-feedbackknop en de vaste README-indeling.
+- **Slimme README's in Nederlands, Engels of beide** — `/chassis-update-readme` past badges en logo aan de echte stack aan, behoudt de verplichte AI-disclaimer en schakelt voor Nederlands automatisch **[BetterDutchie](https://github.com/projectmark/BetterDutchie)** in zodra die plugin aanwezig is.
+- **Veilig voor virusscanners en klaar voor de Store** — WinUI 3-apps bouwen als los uitvoerbaar bestand (`.exe`) zonder verpakking in één bestand of versluiering (obfuscatie), met volledige bestandsgegevens (PE-metadata) en klaar voor **MSIX en de Microsoft Store**.
+- **Zuinig tokengebruik** — Afgebakende Antigravity-regels en een compact overdrachtsbestand (`AGENTS.md`) met actieve projectregels per map.
 
 ## ℹ️ Overzicht
 
-Wie een native Windows 11-app wil bouwen, verliest vaak tijd aan projectopzet, themasynchronisatie, titelbalkindeling en versiebeheer. **Chassis** bundelt één vast, direct te compileren startsjabloon voor WinUI 3 (`templates/winui3-app/`), afgebakende Antigravity-regels (`rules/AGENTS.md`), zeven skills (`skills/`) en PowerShell-scripts (`scripts/`). Zo start elk nieuw project meteen met een kloppende basis.
+Wie een nieuwe app of website bouwt, verliest vaak tijd aan herhaalde randzaken: versiebeheer, changelog, licentie, Git-werkwijze, feedbacklinks en een verzorgde README. **Chassis** bundelt één vast WinUI 3-startsjabloon (`templates/winui3-app/`), afgebakende Antigravity-regels (`rules/AGENTS.md`), zeven commando's (`skills/`) en PowerShell-scripts (`scripts/`).
 
-| Commando | Doel |
-| :--- | :--- |
-| **`/chassis-new-app`** | Zet een nieuw Windows 11-project op met Git-repository, GPLv3-licentie en eerste commit. |
-| **`/chassis-update-project`** | Voert een volledige release uit: verhoogt het versienummer (SemVer), werkt `changelog.json`, `faq.json` en `AGENTS.md` bij en controleert het project. |
-| **`/chassis-update-kb`** | Analyseert de app-functies en werkt `faq.json` bij in leesbaar, doorzoekbaar Nederlands. |
-| **`/chassis-update-changelog`** | Werkt `changelog.json` bij en vraagt vooraf of je het versienummer (SemVer) automatisch wilt verhogen. |
-| **`/chassis-update-readme`** | Schrijft of werkt `README.md` bij in de Chassis-indeling met gecentreerde kop en AI-disclaimer. |
-| **`/chassis-review-settings`** | Loopt `SettingsPage.xaml` na op categorieën, uitlijning op het 4 px-raster, toegankelijkheid en Fluent 2. |
-| **`/chassis-recipes`** | Toont een keuzemenu met optionele bouwblokken (systeemvakicoon, opstarten met Windows, MSIX/Store en veilig publiceren voor virusscanners). |
+| Commando | Doel | Projecttype |
+| :--- | :--- | :--- |
+| **`/chassis-new-app`** | Zet een nieuwe Windows 11 WinUI 3-app of een universeel/webproject op met gekozen recepten. | Alle projecten |
+| **`/chassis-recipes`** | Toont een keuzemenu met universele recepten en (alleen bij WinUI 3) Windows 11-recepten. | Alle projecten |
+| **`/chassis-update-readme`** | Schrijft of werkt `README.md` (en optioneel `README.en.md`) bij met dynamische badges en AI-disclaimer. | Alle projecten |
+| **`/chassis-update-changelog`** | Werkt `Data/changelog.json` of `CHANGELOG.md` bij met automatische SemVer-detectie en keuze voor versieverhoging. | Alle projecten |
+| **`/chassis-update-project`** | Voert een volledige release uit: versiebump, changelog, README-badge, `AGENTS.md` (en `faq.json` bij WinUI 3) en validatie. | Alle projecten |
+| **`/chassis-update-kb`** | Analyseert de app-functies en werkt `faq.json` bij in leesbaar, doorzoekbaar Nederlands. | WinUI 3 |
+| **`/chassis-review-settings`** | Loopt `SettingsPage.xaml` na op categorieën, uitlijning op het 4 px-raster, toegankelijkheid en Fluent 2. | WinUI 3 |
+
+### Beschikbare recepten (`/chassis-recipes`)
+
+- **Universeel:** `SemVer & Changelog`, `Git-workflow & automatisch committen`, `Licentie instellen (Set-License)`, `GitHub Feedback-knop` en `README-structuur & AI-disclaimer`.
+- **Windows 11 / WinUI 3:** `Systeemvakicoon`, `Opstarten met Windows`, `MSIX / Microsoft Store-upgrade` en `Veilig publiceren voor virusscanners`.
 
 ### ✍️ Auteurs
 
@@ -60,11 +65,11 @@ Wie een native Windows 11-app wil bouwen, verliest vaak tijd aan projectopzet, t
 
 ## 🚀 Gebruik
 
-Vraag in Antigravity om een nieuwe app met `/chassis-new-app` (of in gewone taal):
+Start in Antigravity met `/chassis-new-app` voor een nieuw project of `/chassis-recipes` om bouwblokken toe te voegen aan een bestaand project:
 
-> *'Maak met Chassis een nieuwe Windows 11-app met de naam MijnApp.'*
+> *'Voeg met /chassis-recipes SemVer, Git-workflow en README-structuur toe aan deze webapp.'*
 
-Of start het opzetscript direct in PowerShell:
+Of zet direct een nieuwe Windows 11 WinUI 3-app op met PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\new-chassis-app.ps1 -AppName MijnApp -DisplayName "Mijn App" -TargetDir "C:\Pad\Naar\MijnApp"
@@ -80,7 +85,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-plugin.ps1
 
 Zie je de plugin niet meteen? Heropen dan de weergave Plugins in Antigravity.
 
-**Systeemvereisten:** Windows 11 (x64), Antigravity en de .NET 10 SDK (voor het bouwen van WinUI 3-apps).
+**Aanbevolen voor Nederlandse teksten:** installeer ook [BetterDutchie](https://github.com/projectmark/BetterDutchie) zodat Chassis de 37 Nederlandse schrijfregels automatisch kan toepassen.
+
+**Systeemvereisten:** Windows 11 (x64) en Antigravity. Voor het compileren van WinUI 3-apps is de .NET 10 SDK vereist.
 
 ## 💭 Feedback en bijdragen
 
