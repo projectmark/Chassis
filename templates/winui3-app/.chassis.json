@@ -8,6 +8,10 @@
   "blueprintVersion": "__CHASSIS_VERSION__",
   "packaging": "unpackaged",
   "language": "nl-NL",
+  "languages": [
+    "nl-NL",
+    "en-US"
+  ],
   "recipes": [
     "semver",
     "git-workflow",

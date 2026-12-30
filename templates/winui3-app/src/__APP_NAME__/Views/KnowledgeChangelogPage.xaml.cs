@@ -32,6 +32,11 @@ public sealed partial class KnowledgeChangelogPage : Page
 
     private void OnPageLoaded(object sender, RoutedEventArgs e)
     {
+        if (_faq.Categories.Count > 0)
+        {
+            _selectedCategory = _faq.Categories[0];
+        }
+
         BuildCategoryFilters();
         ApplyFaqFilter();
         BuildChangelogTimeline();
@@ -116,6 +121,7 @@ public sealed partial class KnowledgeChangelogPage : Page
         var filtered = _faq.Articles.Where(article =>
         {
             bool categoryOk = string.Equals(_selectedCategory, "Alle", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(_selectedCategory, "All", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(article.Category, _selectedCategory, StringComparison.OrdinalIgnoreCase);
 
             if (!categoryOk)
@@ -366,8 +372,8 @@ public sealed partial class KnowledgeChangelogPage : Page
     {
         return category.Trim().ToLowerInvariant() switch
         {
-            "toegevoegd" => ("TagAddedForegroundBrush", "TagAddedBorderBrush", "TagAddedBackgroundBrush"),
-            "opgelost" => ("TagFixedForegroundBrush", "TagFixedBorderBrush", "TagFixedBackgroundBrush"),
+            "toegevoegd" or "added" => ("TagAddedForegroundBrush", "TagAddedBorderBrush", "TagAddedBackgroundBrush"),
+            "opgelost" or "fixed" => ("TagFixedForegroundBrush", "TagFixedBorderBrush", "TagFixedBackgroundBrush"),
             _ => ("TagChangedForegroundBrush", "TagChangedBorderBrush", "TagChangedBackgroundBrush")
         };
     }

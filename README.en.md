@@ -10,7 +10,7 @@
 Native **WinUI 3** on **.NET 10 LTS** (Fluent 2 with Mica Alt) plus reusable building blocks for any web, site, or script project.
 
 <p>
-  <img src="https://img.shields.io/badge/version-0.6.1-0078D4?style=flat-square" alt="Version 0.6.1" />
+  <img src="https://img.shields.io/badge/version-0.6.2-0078D4?style=flat-square" alt="Version 0.6.2" />
   <img src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11" />
   <img src="https://img.shields.io/badge/WinUI_3-.NET_10_LTS-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="WinUI 3 .NET 10 LTS" />
   <img src="https://img.shields.io/badge/Recipes-Universal-00B7C3?style=flat-square" alt="Universal recipes" />
@@ -54,7 +54,7 @@ Building a new app or website often means repeating the same boilerplate: versio
 | **`/chassis-update-readme`** | Creates or updates `README.md` (and optionally `README.en.md`) with dynamic badges and the AI disclaimer. | All projects |
 | **`/chassis-update-changelog`** | Updates `Data/changelog.json` or `CHANGELOG.md` with automatic SemVer detection and a version bump prompt. | All projects |
 | **`/chassis-update-project`** | Runs a full release: version bump, changelog, README badge, `AGENTS.md` (plus `faq.json` for WinUI 3), and validation. | All projects |
-| **`/chassis-update-kb`** | Analyzes app features and updates `faq.json` in readable, searchable Dutch. | WinUI 3 |
+| **`/chassis-update-kb`** | Analyzes app features and updates `faq.json` in readable, searchable Dutch and English. | WinUI 3 |
 | **`/chassis-check-fluent`** | Audits the full WinUI 3 front-end against Fluent 2 Design (`fluent2.microsoft.design`), the 4 px grid, accessibility, and the Chassis shell. | WinUI 3 |
 
 ### Available recipes (`/chassis-recipes`)

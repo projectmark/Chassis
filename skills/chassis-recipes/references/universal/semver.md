@@ -6,7 +6,7 @@ Voegt semantische versienummering (`MAJOR.MINOR.PATCH`) en een eindgebruikers-ch
 1. **Versiebestand (volgorde):** `Directory.Build.props` (`VersionPrefix`/`VersionSuffix`), `package.json`, `pyproject.toml`, `Cargo.toml`, of maak `VERSION` (`0.1.0`) in de root.
 2. **Changelog:**
    - **WinUI 3:** behoud `src/<AppName>/Data/changelog.json`.
-   - **Universeel:** maak `CHANGELOG.md` in eindgebruikers-Nederlands (datum `dd-MM-yyyy`, kopjes `Toegevoegd`/`Gewijzigd`/`Opgelost`; gebruik `dutch-style-guide` indien beschikbaar):
+   - **Universeel:** maak `CHANGELOG.md` in eindgebruikerstaal (NL: `Toegevoegd`/`Gewijzigd`/`Opgelost` met `dutch-style-guide`, of EN: `Added`/`Changed`/`Fixed`; datum `dd-MM-yyyy`):
      ```markdown
      # Changelog
 

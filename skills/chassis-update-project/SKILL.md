@@ -18,9 +18,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\check
 - Toon de voorgestelde NL changelog-items + `<huidige> → <voorgestelde>` en de reden in 1 zin. Vraag daarna (tenzij exact opgegeven) via `ask_question`: **(Recommended) `<voorgestelde>`**, overige relevante SemVer-opties, of **Zonder versiebump (`<huidige>` aanvullen)**.
 
 ## 2. Changelog & Kennisbank (datum `dd-MM-yyyy`)
-- Eindgebruikers-Nederlands (`dutch-style-guide` indien beschikbaar); geen hashes, PR-nummers of code-identifiers. Tags: `Toegevoegd`, `Gewijzigd`, `Opgelost`.
+- Eindgebruikerstaal (NL+EN; `dutch-style-guide` voor NL); geen hashes/PR's/code-identifiers. Tags: `Toegevoegd`/`Gewijzigd`/`Opgelost` (NL) of `Added`/`Changed`/`Fixed` (EN).
 - **WinUI 3:** `Data/changelog.json` (bovenste `isCurrent: true`). **Universeel:** `CHANGELOG.md` als `## [v<versie>] — dd-MM-yyyy`.
-- **Kennisbank (alleen WinUI 3 — `Data/faq.json`):** `categories` begint met `"Alle"`; elke `article.category` staat erin; unieke kebab-case `id`; korte `summary` (1 zin); `body` met `\n\n` en `•`; `referenceLabel`/`referenceValue` beide `null` tenzij kopieerbaar pad/commando/endpoint.
+- **Kennisbank (WinUI 3 — `Data/faq.json`, evt. `*.en.json`):** `categories` begint met `"Alle"`/`"All"`; elke `category` staat erin; uniek kebab-case `id`; `summary` (1 zin); `body` met `\n\n` en `•`; `referenceLabel`/`Value` beide `null` tenzij kopieerbaar.
 
 ## 3. Versie synchroon houden
 

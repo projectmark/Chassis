@@ -15,14 +15,14 @@ Via `ask_question`:
 - **Universeel / Web / Overig** — licht `.chassis.json` + `AGENTS.md` met recepten.
 
 ## Route A — WinUI 3
-1. **Gegevens & opties:** vraag alleen wat ontbreekt: `AppName` (PascalCase), `TargetDir` (of `.\<AppName>`), `Description` (1 NL zin). Defaults: `DisplayName = AppName`, `Author = git config user.name` (fallback `Mark Tapking`), `Version = 0.1.0`.
-   Vraag via `ask_question` (`is_multi_select: true`) eventuele extra recepten (lees geen `.md` vooraf): `feedback-button`, `readme-structure`, `tray-icon`, `startup-windows`, `msix-store-upgrade`, `set-license`. (`semver`, `git-workflow`, GPLv3, `av-safe-release` al in template.)
+1. **Gegevens & opties:** vraag alleen wat ontbreekt: `AppName` (PascalCase), `TargetDir` (of `.\<AppName>`), `Description` (1 zin, NL/EN). Default: `DisplayName = AppName`, `Author = git config user.name` (fallback `Mark Tapking`), `Version = 0.1.0`.
+   Vraag via `ask_question` (`is_multi_select: true`) extra recepten (lees geen `.md` vooraf): `feedback-button`, `readme-structure`, `tray-icon`, `startup-windows`, `msix-store-upgrade`, `set-license`. (`semver`, `git-workflow`, GPLv3, `av-safe-release` al in template.)
 2. **Scaffold:**
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\new-chassis-app.ps1" -AppName "<AppName>" -DisplayName "<DisplayName>" -TargetDir "<TargetDir>" -Description "<Description>" -Version "<Version>"
    ```
 3. **Extra recepten:** lees en pas alleen gekozen recepten toe (vóór de build).
-4. **Domein & check:** vervang placeholder in `Views/HomePage.xaml`, draai:
+4. **Domein & check:** vul `Views/HomePage.xaml`, ondersteun NL+EN in UI en `Data/*.json`, draai:
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\validate-chassis.ps1" -ProjectDir "<TargetDir>" -WithFluent
    $env:DOTNET_CLI_TELEMETRY_OPTOUT='1'; dotnet build "<TargetDir>\<AppName>.sln" -c Debug -p:Platform=x64 -nologo -v quiet

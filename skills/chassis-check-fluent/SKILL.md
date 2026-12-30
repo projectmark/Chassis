@@ -14,7 +14,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\audit
 
 ## 2. Gerichte beoordeling
 - Lees alleen door de scan geraakte UI-bestanden + `MainWindow.xaml` en `Themes/ChassisTheme.xaml`. Open `./references/fluent2-windows.md` alleen bij twijfel over een norm.
-- Beoordeel kort op `fluent2.microsoft.design`: rustige oppervlakken (`strokes` boven schaduwen), hiërarchie, contrast (WCAG AA in licht/donker/hoog contrast), toetsenbordnavigatie, helder Nederlands (`dutch-style-guide` indien aanwezig) en categorievolgorde in `SettingsPage.xaml` (*Weergave*, *Venster & Gedrag*, domeinopties, *Gegevens & Opslag*, *Over & Licentie*).
+- Beoordeel kort op `fluent2.microsoft.design`: rustige oppervlakken (`strokes` boven schaduwen), hiërarchie, contrast (WCAG AA in licht/donker/hoog contrast), toetsenbordnavigatie, heldere NL+EN UI-teksten (`dutch-style-guide` voor NL indien aanwezig) en categorievolgorde in `SettingsPage.xaml` (*Weergave*, *Venster & Gedrag*, domeinopties, *Gegevens & Opslag*, *Over & Licentie*).
 
 ## 3. Rapport & keuze (VERPLICHT vóór wijzigingen)
 - 0 bevindingen en `MainWindow.xaml`/`ChassisTheme.xaml` akkoord? Rond direct af als *reeds conform* zonder wijzigingen of commit.

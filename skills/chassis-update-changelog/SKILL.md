@@ -1,6 +1,6 @@
 ---
 name: chassis-update-changelog
-description: Update changelog.json or CHANGELOG.md in Dutch, following SemVer with a mandatory version suggestion.
+description: Update changelog.json or CHANGELOG.md (NL/EN), following SemVer with a mandatory version suggestion.
 ---
 
 # Chassis — Changelog bijwerken (`/chassis-update-changelog`)
@@ -12,7 +12,7 @@ description: Update changelog.json or CHANGELOG.md in Dutch, following SemVer wi
 powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\check-chassis-state.ps1" -ProjectDir "<ProjectDir>" -IncludeChanges
 ```
 - `+0 commits`, `dirty=nee` en `verSync=ja`? Meld dat de changelog al bij is en stop zonder wijzigingen of commit.
-- Gebruik `[Changes]` (en alleen gericht `git diff` indien nodig) om eindgebruikers-items op te stellen onder `Toegevoegd`, `Gewijzigd` en `Opgelost` (geen hashes, PR-nummers of code-identifiers; gebruik `dutch-style-guide` indien beschikbaar).
+- Gebruik `[Changes]` (en alleen gericht `git diff` indien nodig) om eindgebruikers-items op te stellen in NL én EN (`Toegevoegd`/`Gewijzigd`/`Opgelost` voor NL, `Added`/`Changed`/`Fixed` voor EN; geen hashes, PR-nummers of code-identifiers; `dutch-style-guide` voor NL indien beschikbaar).
 
 ## 2. Verplichte SemVer-keuze
 - **Patch (`x.y.Z+1`):** bugfixes, tekst- of kleine verfijningen.
@@ -25,7 +25,7 @@ Toon **direct** de voorgestelde changelog-items plus `<huidige> → <voorgesteld
 - **Zonder versiebump (`<huidige>` aanvullen)** — items toevoegen, datum naar vandaag (`dd-MM-yyyy`).
 
 ## 3. Bijwerken & synchroniseren (datum `dd-MM-yyyy`)
-- **WinUI 3:** `Data/changelog.json` (bovenste release `isCurrent: true`). **Universeel:** `CHANGELOG.md` als `## [v<versie>] — dd-MM-yyyy`.
+- **WinUI 3:** `Data/changelog.json` (en `Data/changelog.en.json` indien tweetalig; bovenste release `isCurrent: true`). **Universeel:** `CHANGELOG.md` als `## [v<versie>] — dd-MM-yyyy`.
 - Synchroniseer bij bump:
 
 | WinUI 3 | Universeel |

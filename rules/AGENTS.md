@@ -16,5 +16,5 @@
 
 ## Fluent 2 & Shell (WinUI 3)
 - `<MicaBackdrop Kind="BaseAlt" />`, 2-laags topbar (geen sidebar), `ChassisCardStyle`, **4 px-raster**, **`4/8 px` hoeken**, **Type Ramp**, **Segoe UI Variable** + **Segoe Fluent Icons** (geen emoji's).
-- NL UI, `Light`/`Dark`/`HighContrast`, `TextFillColorSecondaryBrush`, synchroon thema+titelbalk, WCAG AA, `KeyboardAccelerators`, `AutomationProperties.Name`.
+- NL+EN UI, `Light`/`Dark`/`HighContrast`, `TextFillColorSecondaryBrush`, synchroon thema+titelbalk, WCAG AA, `KeyboardAccelerators`, `AutomationProperties.Name`.
 - Shell: Kennisbank/Changelog (`faq.json`+`changelog.json`), Instellingen.

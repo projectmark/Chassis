@@ -223,7 +223,7 @@ if ($projectType -eq 'winui3') {
                     Add-Error "changelog.json moet de bovenste release als isCurrent=true hebben."
                 }
 
-                $allowedTags = @('Toegevoegd', 'Gewijzigd', 'Opgelost')
+                $allowedTags = @('Toegevoegd', 'Gewijzigd', 'Opgelost', 'Added', 'Changed', 'Fixed')
                 foreach ($rel in $cl.releases) {
                     if ($rel.version -notmatch '^v?\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
                         Add-Error "Ongeldige SemVer in changelog release: '$($rel.version)'"
@@ -233,7 +233,7 @@ if ($projectType -eq 'winui3') {
                     }
                     foreach ($item in $rel.items) {
                         if ($allowedTags -notcontains $item.category) {
-                            Add-Error "Onbekende changelog-categorie '$($item.category)' in release '$($rel.version)'. Gebruik: Toegevoegd, Gewijzigd of Opgelost."
+                            Add-Error "Onbekende changelog-categorie '$($item.category)' in release '$($rel.version)'. Gebruik: Toegevoegd/Gewijzigd/Opgelost (NL) of Added/Changed/Fixed (EN)."
                         }
                         if ([string]::IsNullOrWhiteSpace($item.text)) {
                             Add-Error "Lege changelog-beschrijving in release '$($rel.version)'."
@@ -260,9 +260,9 @@ if ($projectType -eq 'winui3') {
         try {
             $faq = Get-Content -Raw -Encoding UTF8 $faqPath | ConvertFrom-Json
             if (-not $faq.categories -or $faq.categories.Count -eq 0) {
-                Add-Error "faq.json moet minstens één categorie bevatten (met 'Alle' vooraan)."
-            } elseif ($faq.categories[0] -ne 'Alle') {
-                Add-Warn "Eerste categorie in faq.json is bij voorkeur 'Alle'."
+                Add-Error "faq.json moet minstens één categorie bevatten (met 'Alle' of 'All' vooraan)."
+            } elseif ($faq.categories[0] -notin @('Alle', 'All')) {
+                Add-Warn "Eerste categorie in faq.json is bij voorkeur 'Alle' (NL) of 'All' (EN)."
             }
             $seenIds = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)
             foreach ($art in $faq.articles) {

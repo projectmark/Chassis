@@ -625,8 +625,8 @@ if (Test-Path -LiteralPath $settingsXamlPath -PathType Leaf) {
 
     $requiredSections = @(
         @{ Name = 'Thema'; Pattern = 'Theme|Thema' },
-        @{ Name = 'Venstergedrag'; Pattern = 'RememberBounds|Venster' },
-        @{ Name = 'Lokale opslag'; Pattern = 'DataFolder|instellingenmap|datamap' },
+        @{ Name = 'Venstergedrag'; Pattern = 'RememberBounds|Venster|Window' },
+        @{ Name = 'Lokale opslag'; Pattern = 'DataFolder|instellingenmap|datamap|Storage|Folder' },
         @{ Name = 'Over & Licentie'; Pattern = 'About|Over' }
     )
     foreach ($sec in $requiredSections) {

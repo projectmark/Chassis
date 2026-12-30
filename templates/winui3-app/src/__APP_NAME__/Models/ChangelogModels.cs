@@ -19,7 +19,7 @@ public sealed class ChangelogRelease
 
 public sealed class ChangelogItem
 {
-    /// <summary>Verwachte eindgebruikerstags: Toegevoegd, Gewijzigd, Opgelost.</summary>
+    /// <summary>Verwachte eindgebruikerstags: Toegevoegd/Gewijzigd/Opgelost (NL) of Added/Changed/Fixed (EN).</summary>
     public string Category { get; set; } = "Gewijzigd";
     public string Text { get; set; } = string.Empty;
 }
