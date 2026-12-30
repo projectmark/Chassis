@@ -26,6 +26,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\audit
 ## 4. Uitvoeren & controleren
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\validate-chassis.ps1" -ProjectDir "<ProjectDir>" -WithFluent
-dotnet build "<SlnOfCsproj>" -c Debug -p:Platform=x64 -nologo -v quiet
+$env:DOTNET_CLI_TELEMETRY_OPTOUT='1'; dotnet build "<SlnOfCsproj>" -c Debug -p:Platform=x64 -nologo -v quiet
 ```
 Werk bij zichtbare wijzigingen `Data/changelog.json` (evt. `Data/faq.json`) bij en commit als `refactor(ui): conformeer front-end aan Fluent 2 Design`.

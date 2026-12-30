@@ -17,6 +17,8 @@ param(
 
     [string]$LicenseId = 'GPL-3.0-or-later',
 
+    [string]$Version = '0.1.0',
+
     [string]$ProjectSubDir = ''
 )
 
@@ -109,11 +111,14 @@ $tokens = @{
     '__APP_NAME__'     = $AppName
     '__DISPLAY_NAME__' = $DisplayName
     '__AUTHOR__'       = $Author
+    '__APP_VERSION__'  = $Version
     '__YEAR__'         = (Get-Date).ToString('yyyy')
+    '__RELEASE_DATE__' = (Get-Date).ToString('dd-MM-yyyy')
 }
 
 $shellFiles = @(
     'Themes/ChassisTheme.xaml',
+    'Models/AppSettings.cs',
     'Models/ChangelogModels.cs',
     'Models/FaqModels.cs',
     'Services/AppPaths.cs',
@@ -122,7 +127,11 @@ $shellFiles = @(
     'Services/ThemeService.cs',
     'Services/WindowStateService.cs',
     'Views/KnowledgeChangelogPage.xaml',
-    'Views/KnowledgeChangelogPage.xaml.cs'
+    'Views/KnowledgeChangelogPage.xaml.cs',
+    'Views/SettingsPage.xaml',
+    'Views/SettingsPage.xaml.cs',
+    'Data/changelog.json',
+    'Data/faq.json'
 )
 
 $assetMap = [ordered]@{

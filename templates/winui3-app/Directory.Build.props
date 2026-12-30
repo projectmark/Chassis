@@ -3,8 +3,8 @@
     <!-- Centrale SemVer-versie (synchroniseer met Data/changelog.json) -->
     <VersionPrefix>__APP_VERSION_CORE__</VersionPrefix>
     <VersionSuffix>__APP_VERSION_SUFFIX__</VersionSuffix>
-    <AssemblyVersion>__APP_VERSION_CORE__.0</AssemblyVersion>
-    <FileVersion>__APP_VERSION_CORE__.0</FileVersion>
+    <AssemblyVersion>$(VersionPrefix).0</AssemblyVersion>
+    <FileVersion>$(VersionPrefix).0</FileVersion>
 
     <!-- Volledige PE-metadata voorkomt AV/Defender false positives op unpackaged .exe -->
     <Product>__DISPLAY_NAME__</Product>

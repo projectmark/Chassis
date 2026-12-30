@@ -10,7 +10,7 @@
 Native **WinUI 3** on **.NET 10 LTS** (Fluent 2 with Mica Alt) plus reusable building blocks for any web, site, or script project.
 
 <p>
-  <img src="https://img.shields.io/badge/version-0.6.0-0078D4?style=flat-square" alt="Version 0.6.0" />
+  <img src="https://img.shields.io/badge/version-0.6.1-0078D4?style=flat-square" alt="Version 0.6.1" />
   <img src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11" />
   <img src="https://img.shields.io/badge/WinUI_3-.NET_10_LTS-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="WinUI 3 .NET 10 LTS" />
   <img src="https://img.shields.io/badge/Recipes-Universal-00B7C3?style=flat-square" alt="Universal recipes" />
@@ -94,7 +94,7 @@ If the plugin does not appear immediately, reopen the Plugins view in Antigravit
 
 ## 💭 Feedback & contributing
 
-Questions, ideas, or found a bug? Share them in [Discussions](https://github.com/projectmark/Chassis-Antigravity/discussions) or open an [Issue](https://github.com/projectmark/Chassis-Antigravity/issues). Contributions are welcome via pull request.
+Questions, ideas, or found a bug? Share them in [Discussions](https://github.com/projectmark/Chassis/discussions) or open an [Issue](https://github.com/projectmark/Chassis/issues). Contributions are welcome via pull request.
 
 ## License
 

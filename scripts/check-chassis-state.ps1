@@ -431,6 +431,7 @@ $lastClHash = ''
 $kbUiCommits = $null
 $kbUiDirty = $false
 $readmeCommits = $null
+$readmeEnCommits = $null
 $changeLogLines = New-Object System.Collections.Generic.List[string]
 
 if ($isGitRepo) {
@@ -500,18 +501,29 @@ if ($isGitRepo) {
             }
         }
     }
+
+    if ($hasReadmeEn) {
+        $lastRmEn = Invoke-GitSafe @('log', '-n', '1', '--format=%H', '--', 'README.en.md')
+        if ($lastRmEn.ExitCode -eq 0 -and $lastRmEn.Output.Count -gt 0 -and -not [string]::IsNullOrWhiteSpace("$($lastRmEn.Output[0])")) {
+            $hash = "$($lastRmEn.Output[0])".Trim()
+            $cnt = Invoke-GitSafe @('rev-list', '--count', "$hash..HEAD")
+            if ($cnt.ExitCode -eq 0 -and $cnt.Output.Count -gt 0) {
+                $readmeEnCommits = [int]("$($cnt.Output[0])".Trim())
+            }
+        }
+    }
 }
 
 # 7. Receptstatus (ACTIVE / PARTIAL / NONE)
 $recipeStates = New-Object System.Collections.Generic.List[object]
 
-function Add-RecipeState([string]$id, [string]$label, [hashtable]$checks) {
+function Add-RecipeState([string]$id, [string]$label, [hashtable]$checks, [bool]$ForceNone = $false) {
     $present = 0
     $missing = New-Object System.Collections.Generic.List[string]
     foreach ($k in $checks.Keys) {
         if ($checks[$k]) { $present++ } else { $missing.Add($k) }
     }
-    $status = if ($missing.Count -eq 0) { 'ACTIVE' } elseif ($present -gt 0) { 'PARTIAL' } else { 'NONE' }
+    $status = if ($ForceNone) { 'NONE' } elseif ($missing.Count -eq 0) { 'ACTIVE' } elseif ($present -gt 0) { 'PARTIAL' } else { 'NONE' }
     $recipeStates.Add([pscustomobject]@{
         id      = $id
         label   = $label
@@ -534,7 +546,8 @@ $semverChecks = [ordered]@{
     'changelog' = ($null -ne $changelogPath)
 }
 if ($projectType -eq 'generic') { $semverChecks['AGENTS'] = (Test-AgentRule 'SemVer') }
-Add-RecipeState 'semver' 'semver' $semverChecks
+$hasSemverSignal = (Has-Recipe 'semver') -or ($null -ne $changelogPath) -or ($projectType -eq 'generic' -and (Test-AgentRule 'SemVer'))
+Add-RecipeState 'semver' 'semver' $semverChecks -ForceNone (-not $hasSemverSignal)
 
 # Universeel: git-workflow
 $gitChecks = [ordered]@{
@@ -654,6 +667,7 @@ if ($AsJson) {
             hasReadmeEn         = $hasReadmeEn
             readmeEnDisclaimer  = $readmeEnHasDisclaimer
             readmeEnVerMatch    = $readmeEnVerMatch
+            readmeEnCommits     = $readmeEnCommits
         }
         recipes         = $recipeStates.ToArray()
         duplicates      = [pscustomobject]@{
@@ -692,7 +706,8 @@ $rmEnPart = ''
 if ($trackReadmeEn) {
     $rmEnDelta = if (-not $hasReadmeEn) { 'ontbreekt' } else {
         $deStr = if ($readmeEnHasDisclaimer) { 'ja' } else { 'nee' }
-        "disclaimer=$deStr, verMatch=$readmeEnVerMatch"
+        $ceStr = if ($isGitRepo -and $null -ne $readmeEnCommits) { ", +$readmeEnCommits commits" } else { '' }
+        "disclaimer=$deStr, verMatch=$readmeEnVerMatch$ceStr"
     }
     $rmEnPart = " | readmeEn=$rmEnDelta"
 }

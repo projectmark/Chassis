@@ -1,7 +1,7 @@
 # Chassis — Rules
 
 ## Scope (strikt)
-- **WinUI 3 / `.NET 10` / Fluent 2:** alleen bij `"projectType": "winui3"` (of ontbrekend), `<UseWinUI>true</UseWinUI>`, of WinUI 3-vraag.
+- **WinUI 3 / `.NET 10` / Fluent 2:** alleen bij `.chassis.json` (`"winui3"`/zonder type), `<UseWinUI>true</UseWinUI>`, of WinUI 3-vraag.
 - **`"generic"`:** negeer WinUI 3/Fluent 2; volg `## Actieve Chassis-regels` in `AGENTS.md` + command.
 - **Overig:** negeer tenzij een Chassis-command wordt aangeroepen.
 

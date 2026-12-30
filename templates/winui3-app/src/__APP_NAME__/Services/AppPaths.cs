@@ -8,7 +8,7 @@ namespace __APP_NAME__.Services;
 /// Lost app-data en installatiemappen consistent op voor zowel Unpackaged (.exe)
 /// als latere MSIX / Microsoft Store-distributie.
 /// </summary>
-public static class AppPaths
+public static partial class AppPaths
 {
     private const int AppModelErrorNoPackage = 15700;
 
@@ -39,8 +39,8 @@ public static class AppPaths
 
     public static string FaqFilePath => Path.Combine(AppDirectory, "Data", "faq.json");
 
-    [DllImport("kernel32.dll", EntryPoint = "GetCurrentPackageFullName", ExactSpelling = true, SetLastError = false)]
-    private static extern int GetCurrentPackageFullName(ref uint packageFullNameLength, nint packageFullName);
+    [LibraryImport("kernel32.dll", EntryPoint = "GetCurrentPackageFullName")]
+    private static partial int GetCurrentPackageFullName(ref uint packageFullNameLength, nint packageFullName);
 
     private static bool DetectPackageIdentity()
     {

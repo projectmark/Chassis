@@ -44,56 +44,57 @@
                 </Grid>
             </Border>
 
-            <!-- Venster & Opslag -->
+            <!-- Venster & Gedrag -->
             <Border Style="{StaticResource ChassisCardStyle}">
-                <StackPanel Spacing="16">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-                        <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
-                            <TextBlock
-                                Text="Vensterpositie en -grootte onthouden"
-                                Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            <TextBlock
-                                Text="Opent de app bij de volgende start weer op dezelfde plek en afmeting."
-                                Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                TextWrapping="Wrap" />
-                        </StackPanel>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                        <TextBlock
+                            Text="Vensterpositie en -grootte onthouden"
+                            Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Text="Opent de app bij de volgende start weer op dezelfde plek en afmeting."
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
 
-                        <ToggleSwitch
-                            x:Name="RememberBoundsToggle"
-                            Grid.Column="1"
-                            MinWidth="0"
-                            HorizontalAlignment="Right"
-                            OnContent="Aan"
-                            OffContent="Uit"
-                            AutomationProperties.Name="Vensterpositie en -grootte onthouden"
-                            Toggled="OnRememberBoundsToggled"
-                            VerticalAlignment="Center" />
-                    </Grid>
+                    <ToggleSwitch
+                        x:Name="RememberBoundsToggle"
+                        Grid.Column="1"
+                        MinWidth="0"
+                        HorizontalAlignment="Right"
+                        OnContent="Aan"
+                        OffContent="Uit"
+                        AutomationProperties.Name="Vensterpositie en -grootte onthouden"
+                        Toggled="OnRememberBoundsToggled"
+                        VerticalAlignment="Center" />
+                </Grid>
+            </Border>
 
-                    <Rectangle Height="1" Fill="{ThemeResource ChassisSubtleDividerBrush}" />
+            <!-- Domeinopties kunnen hier tussen Venster & Gedrag en Gegevens & Opslag geplaatst worden -->
 
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-                        <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
-                            <TextBlock
-                                Text="Lokale instellingenmap"
-                                Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            <TextBlock
-                                x:Name="DataFolderText"
-                                FontFamily="Cascadia Mono, Consolas"
-                                Style="{StaticResource CaptionTextBlockStyle}"
-                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                IsTextSelectionEnabled="True"
-                                TextWrapping="Wrap" />
-                        </StackPanel>
+            <!-- Gegevens & Opslag -->
+            <Border Style="{StaticResource ChassisCardStyle}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                        <TextBlock
+                            Text="Lokale instellingenmap"
+                            Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            x:Name="DataFolderText"
+                            FontFamily="Cascadia Mono, Consolas"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            IsTextSelectionEnabled="True"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
 
-                        <Button
-                            Grid.Column="1"
-                            Content="Open map"
-                            Click="OnOpenDataFolderClick"
-                            VerticalAlignment="Center" />
-                    </Grid>
-                </StackPanel>
+                    <Button
+                        Grid.Column="1"
+                        Content="Open map"
+                        Click="OnOpenDataFolderClick"
+                        VerticalAlignment="Center" />
+                </Grid>
             </Border>
 
             <!-- Over & Licentie -->

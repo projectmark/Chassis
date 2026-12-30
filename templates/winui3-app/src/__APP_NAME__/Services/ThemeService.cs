@@ -4,6 +4,7 @@ using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Windows.UI;
+using Windows.UI.ViewManagement;
 using __APP_NAME__.Models;
 
 namespace __APP_NAME__.Services;
@@ -14,6 +15,8 @@ namespace __APP_NAME__.Services;
 /// </summary>
 public sealed class ThemeService
 {
+    private static readonly AccessibilitySettings Accessibility = new();
+
     private FrameworkElement? _rootElement;
     private AppWindow? _appWindow;
 
@@ -23,9 +26,17 @@ public sealed class ThemeService
 
     public void Attach(FrameworkElement rootElement, AppWindow appWindow, AppThemePreference initialPreference)
     {
+        if (_rootElement is not null)
+        {
+            _rootElement.ActualThemeChanged -= OnRootActualThemeChanged;
+        }
+
         _rootElement = rootElement;
         _appWindow = appWindow;
         _rootElement.ActualThemeChanged += OnRootActualThemeChanged;
+
+        Accessibility.HighContrastChanged -= OnHighContrastChanged;
+        Accessibility.HighContrastChanged += OnHighContrastChanged;
 
         Apply(initialPreference);
     }
@@ -52,7 +63,7 @@ public sealed class ThemeService
 
     public static Microsoft.UI.Xaml.Media.Brush GetThemeBrush(FrameworkElement scope, string resourceKey)
     {
-        bool isHighContrast = new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast;
+        bool isHighContrast = Accessibility.HighContrast;
         string fallbackThemeKey = scope.ActualTheme == ElementTheme.Dark ? "Dark" : "Light";
         string[] candidateKeys = isHighContrast
             ? ["HighContrast", fallbackThemeKey]
@@ -105,6 +116,18 @@ public sealed class ThemeService
         return false;
     }
 
+    private void OnHighContrastChanged(AccessibilitySettings sender, object args)
+    {
+        _rootElement?.DispatcherQueue?.TryEnqueue(() =>
+        {
+            if (_rootElement is not null)
+            {
+                SyncTitleBarColors(_rootElement.ActualTheme);
+                ActualThemeChanged?.Invoke(this, _rootElement.ActualTheme);
+            }
+        });
+    }
+
     private void OnRootActualThemeChanged(FrameworkElement sender, object args)
     {
         SyncTitleBarColors(sender.ActualTheme);
@@ -121,6 +144,17 @@ public sealed class ThemeService
         var titleBar = _appWindow.TitleBar;
         titleBar.ButtonBackgroundColor = Colors.Transparent;
         titleBar.ButtonInactiveBackgroundColor = Colors.Transparent;
+
+        if (Accessibility.HighContrast)
+        {
+            titleBar.ButtonForegroundColor = null;
+            titleBar.ButtonHoverForegroundColor = null;
+            titleBar.ButtonHoverBackgroundColor = null;
+            titleBar.ButtonPressedForegroundColor = null;
+            titleBar.ButtonPressedBackgroundColor = null;
+            titleBar.ButtonInactiveForegroundColor = null;
+            return;
+        }
 
         if (actualTheme == ElementTheme.Dark)
         {

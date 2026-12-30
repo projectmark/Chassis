@@ -7,7 +7,7 @@ description: Scaffold a new WinUI 3 (.NET 10) app or universal/web project with 
 
 `<plugin-root>` = twee mappen omhoog.
 
-**Preflight:** huidige map niet leeg en geen `TargetDir` genoemd? Stel `.\<AppName>` voor. Verwijs alleen naar `/chassis-adopt` (WinUI 3) of `/chassis-recipes` (overig) als de gebruiker het bestaande project wil omzetten. Overschrijf nooit een niet-lege map.
+**Preflight:** draai `powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\check-chassis-state.ps1" -ProjectDir "<TargetDir>"` (geeft `nonEmpty`, `pluginVer`). Niet leeg zonder `TargetDir`? Stel `.\<AppName>` voor (overschrijf nooit). Verwijs alleen naar `/chassis-adopt` (WinUI 3) of `/chassis-recipes` (overig) bij omzetten.
 
 ## 1. Projecttype (tenzij genoemd)
 Via `ask_question`:
@@ -16,7 +16,7 @@ Via `ask_question`:
 
 ## Route A — WinUI 3
 1. **Gegevens & opties:** vraag alleen wat ontbreekt: `AppName` (PascalCase), `TargetDir` (of `.\<AppName>`), `Description` (1 NL zin). Defaults: `DisplayName = AppName`, `Author = git config user.name` (fallback `Mark Tapking`), `Version = 0.1.0`.
-   Vraag via `ask_question` (`is_multi_select: true`) eventuele extra recepten (lees geen `.md`-bestanden vooraf): `feedback-button`, `readme-structure`, `tray-icon`, `startup-windows`, `msix-store-upgrade`, `set-license`. (`semver`, `git-workflow`, GPLv3 en `av-safe-release` zitten al in de template.)
+   Vraag via `ask_question` (`is_multi_select: true`) eventuele extra recepten (lees geen `.md` vooraf): `feedback-button`, `readme-structure`, `tray-icon`, `startup-windows`, `msix-store-upgrade`, `set-license`. (`semver`, `git-workflow`, GPLv3, `av-safe-release` al in template.)
 2. **Scaffold:**
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\new-chassis-app.ps1" -AppName "<AppName>" -DisplayName "<DisplayName>" -TargetDir "<TargetDir>" -Description "<Description>" -Version "<Version>"
@@ -25,11 +25,11 @@ Via `ask_question`:
 4. **Domein & check:** vervang placeholder in `Views/HomePage.xaml`, draai:
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin-root>\scripts\validate-chassis.ps1" -ProjectDir "<TargetDir>" -WithFluent
-   dotnet build "<TargetDir>\<AppName>.sln" -c Debug -p:Platform=x64 -nologo -v quiet
+   $env:DOTNET_CLI_TELEMETRY_OPTOUT='1'; dotnet build "<TargetDir>\<AppName>.sln" -c Debug -p:Platform=x64 -nologo -v quiet
    ```
    Werk `Data/changelog.json` + `AGENTS.md` zo nodig bij en commit.
 
 ## Route B — Universeel / Web / Overig
 1. **Gegevens:** vraag alleen wat ontbreekt (`DisplayName`, `TargetDir`, `Description`; default `Version = 0.1.0`).
-2. **Basis:** maak `.chassis.json` (`chassis/v1`, `projectType: "generic"`, `displayName`, `version`, `blueprintVersion` uit `check-chassis-state.ps1` `pluginVer`, `recipes: []`) en compact `AGENTS.md` met `## Actieve Chassis-regels`.
+2. **Basis:** maak `.chassis.json` (`chassis/v1`, `projectType: "generic"`, `displayName`, `version`, `blueprintVersion: <pluginVer>`, `recipes: []`) en compact `AGENTS.md` met `## Actieve Chassis-regels`.
 3. **Recepten:** gebruik de `[Universeel]`-index uit `skills/chassis-recipes/SKILL.md` via `ask_question` (`is_multi_select: true`). Lees alleen gekozen recepten, valideer met `scripts\validate-chassis.ps1` en commit (indien Git actief).

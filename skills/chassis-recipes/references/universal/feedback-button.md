@@ -3,7 +3,7 @@
 Directe feedbackknop naar GitHub Issues (met versie + systeeminformatie) en/of Discussions, zonder API-sleutels of backend.
 
 ## Stappen
-1. **Repo-URL:** draai `git remote get-url origin`; zet SSH (`git@github.com:org/repo.git`) om naar `https://github.com/org/repo`. Geen GitHub-remote? Vraag kort de URL.
+1. **Repo-URL:** gebruik `remote` uit `check-chassis-state.ps1`. Alleen als terugvaloptie: draai `git remote get-url origin` en zet SSH (`git@github.com:org/repo.git`) om naar `https://github.com/org/repo`. Geen GitHub-remote? Vraag kort de URL.
 2. **Keuzes via `ask_question`:**
    - **Plaatsing (`is_multi_select: true`):** WinUI 3: TitleBar naast `?`, *Kennisbank & Changelog*, *Over*-kaart in *Instellingen*. Web/overig: header/nav, footer, zwevende knop rechtsonder.
    - **Issue-sjablonen (ja/nee):** `.github/ISSUE_TEMPLATE/bug_report.yml` en `feature_request.yml`.

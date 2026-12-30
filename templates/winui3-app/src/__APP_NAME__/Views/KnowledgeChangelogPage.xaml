@@ -134,7 +134,7 @@
                             <TextBlock
                                 x:Name="ArticleBodyText"
                                 Style="{StaticResource BodyTextBlockStyle}"
-                                LineHeight="22"
+                                LineHeight="20"
                                 TextWrapping="Wrap"
                                 IsTextSelectionEnabled="True" />
 

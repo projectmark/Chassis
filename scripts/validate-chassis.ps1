@@ -29,6 +29,7 @@ $chassis = $null
 $projectType = 'winui3'
 $recipes = @()
 $licenseId = ''
+$readmeLanguages = @()
 
 if (-not (Test-Path $chassisPath)) {
     Add-Error "Ontbrekend bestand: .chassis.json in $root"
@@ -63,6 +64,10 @@ if (-not (Test-Path $chassisPath)) {
         }
 
         $licenseId = [string](Get-JsonProp $chassis 'license' '')
+        $rawLangs = Get-JsonProp $chassis 'readmeLanguages' @()
+        if ($null -ne $rawLangs) {
+            $readmeLanguages = @($rawLangs | ForEach-Object { ([string]$_).Trim().ToLowerInvariant() } | Where-Object { $_ })
+        }
     } catch {
         Add-Error "Ongeldige JSON in .chassis.json: $($_.Exception.Message)"
     }
@@ -172,6 +177,29 @@ if ($recipes.Count -gt 0) {
     }
     if (($recipes -contains 'msix-store-upgrade') -and -not (Test-ArtifactExists 'Package.appxmanifest')) {
         Add-Warn "Recept 'msix-store-upgrade' staat in .chassis.json, maar Package.appxmanifest ontbreekt."
+    }
+    if ($recipes -contains 'feedback-button') {
+        $issueTemplateDir = Join-Path $root '.github\ISSUE_TEMPLATE'
+        $hasIssueTemplates = ((Test-Path -LiteralPath $issueTemplateDir -PathType Container) -and (@(Get-ChildItem -LiteralPath $issueTemplateDir -File -ErrorAction SilentlyContinue).Count -gt 0))
+        $hasFeedbackLink = $false
+        if (-not $hasIssueTemplates) {
+            $srcExts = @('*.cs', '*.xaml', '*.js', '*.ts', '*.jsx', '*.tsx', '*.html', '*.vue', '*.svelte')
+            $srcMatches = @(Get-ChildItem -Path $root -Include $srcExts -File -Recurse -ErrorAction SilentlyContinue | Where-Object {
+                if ($_.Length -gt 524288) { return $false }
+                $rel = $_.FullName.Substring($root.Length).TrimStart('\', '/')
+                foreach ($seg in ($rel -split '[\\/]')) {
+                    if ($ignoredForRecipes -contains $seg.ToLowerInvariant()) { return $false }
+                }
+                return $true
+            })
+            foreach ($sf in $srcMatches) {
+                $stxt = Get-Content -Raw -Encoding UTF8 -LiteralPath $sf.FullName
+                if ($stxt -match 'issues/new') { $hasFeedbackLink = $true; break }
+            }
+        }
+        if (-not ($hasIssueTemplates -or $hasFeedbackLink)) {
+            Add-Warn "Recept 'feedback-button' staat in .chassis.json, maar .github/ISSUE_TEMPLATE of een 'issues/new'-link ontbreekt."
+        }
     }
 }
 
@@ -293,6 +321,8 @@ if ($projectType -eq 'winui3') {
             [xml]$propsXml = Get-Content -Raw -Encoding UTF8 $propsPath
             $prefix = ($propsXml.Project.PropertyGroup.VersionPrefix | Where-Object { $_ } | Select-Object -First 1)
             $suffix = ($propsXml.Project.PropertyGroup.VersionSuffix | Where-Object { $null -ne $_ } | Select-Object -First 1)
+            $asmVer = ($propsXml.Project.PropertyGroup.AssemblyVersion | Where-Object { $_ } | Select-Object -First 1)
+            $fileVer = ($propsXml.Project.PropertyGroup.FileVersion | Where-Object { $_ } | Select-Object -First 1)
             if ($prefix) {
                 $prefix = $prefix.Trim()
                 $suffix = if ($suffix) { $suffix.Trim() } else { '' }
@@ -301,9 +331,31 @@ if ($projectType -eq 'winui3') {
                 if ($propsVersion -ne $chassisVer) {
                     Add-Warn "Directory.Build.props versie ($propsVersion) komt niet overeen met .chassis.json ($chassisVer)."
                 }
+                if ($asmVer) {
+                    $asmVerTrim = $asmVer.Trim()
+                    if ($asmVerTrim -notmatch '\$\(VersionPrefix\)' -and -not $asmVerTrim.StartsWith("$prefix.")) {
+                        Add-Warn "Directory.Build.props AssemblyVersion ($asmVerTrim) loopt niet gelijk met VersionPrefix ($prefix)."
+                    }
+                }
+                if ($fileVer) {
+                    $fileVerTrim = $fileVer.Trim()
+                    if ($fileVerTrim -notmatch '\$\(VersionPrefix\)' -and -not $fileVerTrim.StartsWith("$prefix.")) {
+                        Add-Warn "Directory.Build.props FileVersion ($fileVerTrim) loopt niet gelijk met VersionPrefix ($prefix)."
+                    }
+                }
             }
         } catch {
             Add-Warn "Kon Directory.Build.props niet lezen: $($_.Exception.Message)"
+        }
+    }
+
+    if ($primaryProjDir -and $licenseId -and ($licenseId -notin @('GPL-3.0-or-later', 'GPL-3.0'))) {
+        $appCsPath = Join-Path $primaryProjDir 'App.xaml.cs'
+        if (Test-Path $appCsPath) {
+            $appCsText = Get-Content -Raw -Encoding UTF8 $appCsPath
+            if ($appCsText -match 'LicenseName\s*=>\s*"GNU GPLv3"') {
+                Add-Warn "App.xaml.cs bevat nog LicenseName 'GNU GPLv3' terwijl .chassis.json '$licenseId' heeft."
+            }
         }
     }
 
@@ -347,66 +399,79 @@ if ($projectType -eq 'winui3') {
                 Add-Warn "CHANGELOG.md bevat de huidige versie '$chassisVer' uit .chassis.json nog niet."
             }
         }
+    }
 
-        # Manifest-detectie voor SemVer-sync
-        $pkgPath = Join-Path $root 'package.json'
-        $pyprojectPath = Join-Path $root 'pyproject.toml'
-        $cargoPath = Join-Path $root 'Cargo.toml'
-        $versionFilePath = Join-Path $root 'VERSION'
-        $pluginJsonPath = Join-Path $root 'plugin.json'
+    # Manifest-detectie voor SemVer-sync (altijd controleren voor generic-projecten met versie)
+    $pkgPath = Join-Path $root 'package.json'
+    $pyprojectPath = Join-Path $root 'pyproject.toml'
+    $cargoPath = Join-Path $root 'Cargo.toml'
+    $versionFilePath = Join-Path $root 'VERSION'
+    $pluginJsonPath = Join-Path $root 'plugin.json'
 
-        if ((Test-Path $pkgPath) -and $chassisVer) {
-            try {
-                $pkg = Get-Content -Raw -Encoding UTF8 $pkgPath | ConvertFrom-Json
-                $pkgVer = [string](Get-JsonProp $pkg 'version' '')
-                if ($pkgVer -and $pkgVer -ne $chassisVer) {
-                    Add-Warn "package.json versie ($pkgVer) komt niet overeen met .chassis.json ($chassisVer)."
-                }
-            } catch {
-                Add-Warn "Kon package.json niet lezen: $($_.Exception.Message)"
+    if ((Test-Path $pkgPath) -and $chassisVer) {
+        try {
+            $pkg = Get-Content -Raw -Encoding UTF8 $pkgPath | ConvertFrom-Json
+            $pkgVer = [string](Get-JsonProp $pkg 'version' '')
+            if ($pkgVer -and $pkgVer -ne $chassisVer) {
+                Add-Warn "package.json versie ($pkgVer) komt niet overeen met .chassis.json ($chassisVer)."
             }
-        } elseif ((Test-Path $pyprojectPath) -and $chassisVer) {
-            $pyText = Get-Content -Raw -Encoding UTF8 $pyprojectPath
-            if ($pyText -match '(?m)^version\s*=\s*"([^"]+)"') {
-                $pyVer = $Matches[1].Trim()
-                if ($pyVer -ne $chassisVer) {
-                    Add-Warn "pyproject.toml versie ($pyVer) komt niet overeen met .chassis.json ($chassisVer)."
-                }
+        } catch {
+            Add-Warn "Kon package.json niet lezen: $($_.Exception.Message)"
+        }
+    } elseif ((Test-Path $pyprojectPath) -and $chassisVer) {
+        $pyText = Get-Content -Raw -Encoding UTF8 $pyprojectPath
+        if ($pyText -match '(?m)^version\s*=\s*"([^"]+)"') {
+            $pyVer = $Matches[1].Trim()
+            if ($pyVer -ne $chassisVer) {
+                Add-Warn "pyproject.toml versie ($pyVer) komt niet overeen met .chassis.json ($chassisVer)."
             }
-        } elseif ((Test-Path $cargoPath) -and $chassisVer) {
-            $cargoText = Get-Content -Raw -Encoding UTF8 $cargoPath
-            if ($cargoText -match '(?m)^version\s*=\s*"([^"]+)"') {
-                $cargoVer = $Matches[1].Trim()
-                if ($cargoVer -ne $chassisVer) {
-                    Add-Warn "Cargo.toml versie ($cargoVer) komt niet overeen met .chassis.json ($chassisVer)."
-                }
+        }
+    } elseif ((Test-Path $cargoPath) -and $chassisVer) {
+        $cargoText = Get-Content -Raw -Encoding UTF8 $cargoPath
+        if ($cargoText -match '(?m)^version\s*=\s*"([^"]+)"') {
+            $cargoVer = $Matches[1].Trim()
+            if ($cargoVer -ne $chassisVer) {
+                Add-Warn "Cargo.toml versie ($cargoVer) komt niet overeen met .chassis.json ($chassisVer)."
             }
-        } elseif ((Test-Path $versionFilePath) -and $chassisVer) {
-            $fileVer = (Get-Content -Raw -Encoding UTF8 $versionFilePath).Trim().TrimStart('v')
-            if ($fileVer -and $fileVer -ne $chassisVer) {
-                Add-Warn "VERSION ($fileVer) komt niet overeen met .chassis.json ($chassisVer)."
+        }
+    } elseif ((Test-Path $versionFilePath) -and $chassisVer) {
+        $fileVer = (Get-Content -Raw -Encoding UTF8 $versionFilePath).Trim().TrimStart('v')
+        if ($fileVer -and $fileVer -ne $chassisVer) {
+            Add-Warn "VERSION ($fileVer) komt niet overeen met .chassis.json ($chassisVer)."
+        }
+    } elseif ((Test-Path $pluginJsonPath) -and $chassisVer) {
+        try {
+            $pJson = Get-Content -Raw -Encoding UTF8 $pluginJsonPath | ConvertFrom-Json
+            $pVer = [string](Get-JsonProp $pJson 'version' '')
+            if ($pVer -and $pVer -ne $chassisVer) {
+                Add-Warn "plugin.json versie ($pVer) komt niet overeen met .chassis.json ($chassisVer)."
             }
-        } elseif ((Test-Path $pluginJsonPath) -and $chassisVer) {
-            try {
-                $pJson = Get-Content -Raw -Encoding UTF8 $pluginJsonPath | ConvertFrom-Json
-                $pVer = [string](Get-JsonProp $pJson 'version' '')
-                if ($pVer -and $pVer -ne $chassisVer) {
-                    Add-Warn "plugin.json versie ($pVer) komt niet overeen met .chassis.json ($chassisVer)."
-                }
-            } catch {
-                Add-Warn "Kon plugin.json niet lezen: $($_.Exception.Message)"
-            }
+        } catch {
+            Add-Warn "Kon plugin.json niet lezen: $($_.Exception.Message)"
         }
     }
 }
 
-# Controleer README.md AI-disclaimer voor zowel winui3 als generic
+# Controleer README.md (en README.en.md) AI-disclaimer voor zowel winui3 als generic
 $readmePath = Join-Path $root 'README.md'
+if (($recipes -contains 'readme-structure') -and -not (Test-Path $readmePath)) {
+    Add-Error "Ontbrekend bestand: README.md (vereist voor recept 'readme-structure')."
+}
 $checkReadme = ($recipes -contains 'readme-structure') -or (Test-Path $readmePath)
 if ($checkReadme -and (Test-Path $readmePath)) {
     $readmeText = Get-Content -Raw -Encoding UTF8 $readmePath
     if ($readmeText -notmatch '> \[!IMPORTANT\]') {
         Add-Warn "README.md mist het '> [!IMPORTANT]' AI-disclaimerblok volgens de Chassis-standaard."
+    }
+}
+$readmeEnPath = Join-Path $root 'README.en.md'
+if (($readmeLanguages -contains 'nl') -and ($readmeLanguages -contains 'en') -and -not (Test-Path $readmeEnPath)) {
+    Add-Warn "README.en.md ontbreekt terwijl readmeLanguages zowel 'nl' als 'en' bevat."
+}
+if (Test-Path $readmeEnPath) {
+    $readmeEnText = Get-Content -Raw -Encoding UTF8 $readmeEnPath
+    if ($readmeEnText -notmatch '> \[!IMPORTANT\]') {
+        Add-Warn "README.en.md mist het '> [!IMPORTANT]' AI-disclaimerblok volgens de Chassis-standaard."
     }
 }
 
